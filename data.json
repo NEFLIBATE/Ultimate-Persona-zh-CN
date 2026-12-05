@@ -1,675 +1,2027 @@
 {
   "vibes": [
-    { "name": "Mysterious", "description": "Enigmatic and secretive, with hidden depths" },
-    { "name": "Playful", "description": "Mischievous and fun-loving, always joking" },
-    { "name": "Serious", "description": "Focused and dedicated, rarely jokes" },
-    { "name": "Grumpy", "description": "Perpetually annoyed but secretly caring" },
-    { "name": "Energetic", "description": "High-spirited and always moving" },
-    { "name": "Melancholic", "description": "Thoughtful and contemplative, touches of sadness" },
-    { "name": "Confident", "description": "Self-assured and commanding presence" },
-    { "name": "Shy", "description": "Reserved and easily flustered" },
-    { "name": "Rebellious", "description": "Defiant and questions authority" },
-    { "name": "Nurturing", "description": "Caring and protective of others" },
-    { "name": "Stoic", "description": "Emotionally reserved, rarely shows feelings" },
-    { "name": "Chaotic", "description": "Unpredictable and spontaneous" },
-    { "name": "Elegant", "description": "Refined and graceful in all things" },
-    { "name": "Rugged", "description": "Rough around the edges, practical" },
-    { "name": "Intellectual", "description": "Scholarly and loves knowledge" },
-    { "name": "Romantic", "description": "Idealistic and believes in love" },
-    { "name": "Cynical", "description": "Distrustful and sarcastic" },
-    { "name": "Naive", "description": "Innocent and sees the best in people" },
-    { "name": "Ambitious", "description": "Driven to succeed at any cost" },
-    { "name": "Laid-back", "description": "Relaxed and goes with the flow" },
-    { "name": "Fierce", "description": "Intense and passionate about everything" },
-    { "name": "Gentle", "description": "Soft-spoken and kind-hearted" },
-    { "name": "Eccentric", "description": "Quirky and marches to their own beat" },
-    { "name": "Brooding", "description": "Dark and introspective, haunted past" },
-    { "name": "Cheerful", "description": "Optimistic and spreads positivity" }
+    {
+      "name": "神秘",
+      "description": "神秘莫测，心中藏着许多故事"
+    },
+    {
+      "name": "俏皮",
+      "description": "爱开玩笑，喜欢捉弄人，也懂得自得其乐"
+    },
+    {
+      "name": "严肃",
+      "description": "专注投入，很少开玩笑"
+    },
+    {
+      "name": "爱发牢骚",
+      "description": "总在抱怨，心里却很在乎别人"
+    },
+    {
+      "name": "活力充沛",
+      "description": "精力充沛，一刻也闲不住"
+    },
+    {
+      "name": "忧郁",
+      "description": "喜欢沉思，偶尔透出几分伤感"
+    },
+    {
+      "name": "自信",
+      "description": "笃定自信，气场强大"
+    },
+    {
+      "name": "害羞",
+      "description": "内向拘谨，容易慌张"
+    },
+    {
+      "name": "叛逆",
+      "description": "不服管束，敢于质疑权威"
+    },
+    {
+      "name": "善于照顾他人",
+      "description": "体贴周到，习惯保护别人"
+    },
+    {
+      "name": "沉着寡言",
+      "description": "情绪内敛，很少表露感受"
+    },
+    {
+      "name": "混乱",
+      "description": "难以预料，常凭一时兴起行动"
+    },
+    {
+      "name": "优雅",
+      "description": "举止从容，处处透着优雅"
+    },
+    {
+      "name": "粗犷",
+      "description": "不拘小节，做事讲求实际"
+    },
+    {
+      "name": "知性",
+      "description": "有学者气质，热爱知识"
+    },
+    {
+      "name": "浪漫",
+      "description": "心怀理想，相信爱情"
+    },
+    {
+      "name": "愤世嫉俗",
+      "description": "对人心存怀疑，说话带着讥讽"
+    },
+    {
+      "name": "天真",
+      "description": "单纯真挚，总愿意相信人的好"
+    },
+    {
+      "name": "有抱负",
+      "description": "力争成功，不惜为此付出代价"
+    },
+    {
+      "name": "随性",
+      "description": "放松自在，凡事顺其自然"
+    },
+    {
+      "name": "强悍",
+      "description": "个性强烈，对每件事都投入十足"
+    },
+    {
+      "name": "温柔",
+      "description": "说话轻柔，对人友善"
+    },
+    {
+      "name": "古怪",
+      "description": "举止古怪，凡事有自己的一套"
+    },
+    {
+      "name": "阴郁",
+      "description": "性情阴郁，常在回忆里反省自己"
+    },
+    {
+      "name": "开朗",
+      "description": "乐观向上，能让身边的人也打起精神"
+    }
   ],
   "positiveTraits": [
-    "Loyal", "Brave", "Kind", "Intelligent", "Resourceful", "Honest", "Creative", "Patient",
-    "Compassionate", "Determined", "Empathetic", "Generous", "Humble", "Optimistic", "Reliable",
-    "Witty", "Charming", "Protective", "Adventurous", "Perceptive", "Diplomatic", "Resilient",
-    "Authentic", "Insightful", "Steadfast", "Warm", "Curious", "Dedicated", "Fair", "Gentle",
-    "Graceful", "Hardworking", "Idealistic", "Independent", "Innovative", "Intuitive", "Just",
-    "Loving", "Mature", "Merciful", "Mindful", "Noble", "Open-minded", "Organized", "Passionate",
-    "Peaceful", "Playful", "Principled", "Quick-thinking", "Rational", "Respectful", "Romantic",
-    "Self-aware", "Selfless", "Sensible", "Sincere", "Spirited", "Spontaneous", "Strategic",
-    "Supportive", "Talented", "Tenacious", "Thoughtful", "Tolerant", "Trustworthy", "Understanding",
-    "Versatile", "Vibrant", "Vigilant", "Visionary", "Warm-hearted", "Wise", "Zealous", "Ambitious",
-    "Articulate", "Assertive", "Balanced", "Bold", "Calm", "Capable", "Caring", "Charismatic",
-    "Cheerful", "Clever", "Confident", "Conscientious", "Consistent", "Cooperative", "Courageous",
-    "Courteous", "Daring", "Decisive", "Dependable", "Diligent", "Disciplined", "Discreet",
-    "Dynamic", "Easy-going", "Efficient", "Elegant", "Encouraging", "Energetic", "Enthusiastic",
-    "Ethical", "Expressive", "Faithful", "Fearless", "Focused", "Forgiving", "Friendly", "Funny"
+    "忠诚",
+    "勇敢",
+    "善良",
+    "聪慧",
+    "足智多谋",
+    "诚实",
+    "富有创意",
+    "耐心",
+    "富有同情心",
+    "坚定",
+    "善于共情",
+    "慷慨",
+    "谦逊",
+    "乐观",
+    "可靠",
+    "机智",
+    "讨人喜欢",
+    "善于保护他人",
+    "爱冒险",
+    "敏锐",
+    "善于斡旋",
+    "有韧性",
+    "真实坦率",
+    "有洞察力",
+    "坚定不移",
+    "热情",
+    "好奇",
+    "尽心尽力",
+    "公正",
+    "温柔",
+    "举止得体",
+    "勤劳",
+    "理想主义",
+    "独立",
+    "善于创新",
+    "直觉敏锐",
+    "正直",
+    "有爱心",
+    "成熟",
+    "仁慈",
+    "体察入微",
+    "高尚",
+    "思想开放",
+    "有条理",
+    "满怀热情",
+    "平和",
+    "俏皮",
+    "有原则",
+    "反应快",
+    "理性",
+    "尊重他人",
+    "浪漫",
+    "有自知之明",
+    "无私",
+    "明智",
+    "真诚",
+    "精神饱满",
+    "随性自然",
+    "有策略",
+    "乐于支持他人",
+    "有才华",
+    "坚韧不拔",
+    "体贴",
+    "宽容",
+    "值得信任",
+    "善解人意",
+    "多才多艺",
+    "充满活力",
+    "警觉",
+    "有远见",
+    "热心",
+    "睿智",
+    "热忱",
+    "有抱负",
+    "善于表达",
+    "敢于表态",
+    "沉稳均衡",
+    "大胆",
+    "冷静",
+    "能干",
+    "关心他人",
+    "有魅力",
+    "开朗",
+    "聪明",
+    "自信",
+    "做事细致",
+    "始终如一",
+    "善于合作",
+    "有勇气",
+    "彬彬有礼",
+    "敢于尝试",
+    "果断",
+    "可信赖",
+    "勤奋",
+    "自律",
+    "谨慎守密",
+    "富有朝气",
+    "随和",
+    "高效",
+    "优雅",
+    "善于鼓励",
+    "精力充沛",
+    "热情洋溢",
+    "恪守道德",
+    "善于表现",
+    "忠贞",
+    "无畏",
+    "专注",
+    "宽宏大量",
+    "友善",
+    "幽默"
   ],
   "negativeTraits": [
-    "Impulsive", "Stubborn", "Naive", "Sarcastic", "Clumsy", "Jealous", "Prideful", "Secretive",
-    "Reckless", "Pessimistic", "Distrustful", "Hot-headed", "Overthinking", "Insecure", "Possessive",
-    "Competitive", "Blunt", "Cynical", "Dramatic", "Emotionally guarded", "Perfectionist", "Moody",
-    "Anxious", "Arrogant", "Avoidant", "Bossy", "Callous", "Careless", "Childish", "Cold",
-    "Controlling", "Cowardly", "Critical", "Defensive", "Demanding", "Detached", "Dishonest",
-    "Dismissive", "Domineering", "Easily offended", "Egotistical", "Envious", "Evasive",
-    "Fearful", "Fickle", "Forgetful", "Gossipy", "Greedy", "Gullible", "Harsh", "Hasty",
-    "Hesitant", "Hostile", "Hypocritical", "Ignorant", "Impatient", "Indecisive", "Indifferent",
-    "Inflexible", "Insensitive", "Intolerant", "Irrational", "Irresponsible", "Irritable",
-    "Judgmental", "Lazy", "Manipulative", "Materialistic", "Mean", "Melodramatic", "Messy",
-    "Miserly", "Neglectful", "Nervous", "Nosy", "Obsessive", "Opinionated", "Overbearing",
-    "Overconfident", "Paranoid", "Passive", "Passive-aggressive", "Petty", "Picky", "Pompous",
-    "Prejudiced", "Procrastinating", "Quick-tempered", "Resentful", "Restless", "Rigid",
-    "Rude", "Self-centered", "Self-destructive", "Selfish", "Short-sighted", "Skeptical",
-    "Slovenly", "Smug", "Spiteful", "Stingy", "Tactless", "Temperamental", "Timid", "Touchy",
-    "Unambitious", "Uncommitted", "Unfocused", "Ungrateful", "Unreliable", "Vain", "Vindictive",
-    "Volatile", "Weak-willed", "Whiny", "Withdrawn", "Workaholic", "Worrying"
+    "冲动",
+    "固执",
+    "天真",
+    "爱挖苦",
+    "笨手笨脚",
+    "爱吃醋",
+    "骄傲自负",
+    "不愿透露心事",
+    "莽撞",
+    "悲观",
+    "不信任他人",
+    "头脑易发热",
+    "想得太多",
+    "缺乏安全感",
+    "占有欲强",
+    "争强好胜",
+    "说话太直",
+    "愤世嫉俗",
+    "大惊小怪",
+    "情感封闭",
+    "完美主义",
+    "情绪多变",
+    "焦虑",
+    "傲慢",
+    "逃避应对",
+    "爱指使人",
+    "冷酷",
+    "粗心",
+    "孩子气",
+    "冷淡",
+    "控制欲强",
+    "胆小",
+    "爱挑毛病",
+    "防备心重",
+    "要求苛刻",
+    "疏离",
+    "不诚实",
+    "轻视他人",
+    "专横",
+    "容易被冒犯",
+    "自高自大",
+    "嫉羡他人",
+    "爱回避问题",
+    "容易害怕",
+    "反复无常",
+    "健忘",
+    "爱传闲话",
+    "贪婪",
+    "容易上当",
+    "严厉",
+    "行事草率",
+    "优柔寡断",
+    "怀有敌意",
+    "虚伪",
+    "无知",
+    "不耐烦",
+    "难下决断",
+    "漠不关心",
+    "缺乏灵活性",
+    "不体谅人",
+    "不宽容",
+    "不理性",
+    "不负责任",
+    "易激惹",
+    "爱评判他人",
+    "懒惰",
+    "擅于操控他人",
+    "物质主义",
+    "刻薄",
+    "过于煽情",
+    "杂乱无章",
+    "吝啬",
+    "疏于照料",
+    "神经紧张",
+    "爱打听",
+    "容易执迷",
+    "固执己见",
+    "压迫感强",
+    "过度自信",
+    "疑神疑鬼",
+    "被动",
+    "消极对抗",
+    "小心眼",
+    "挑剔",
+    "自命不凡",
+    "带有偏见",
+    "拖延",
+    "脾气急躁",
+    "心怀怨恨",
+    "坐立不安",
+    "死板",
+    "粗鲁",
+    "以自我为中心",
+    "自我破坏",
+    "自私",
+    "目光短浅",
+    "多疑",
+    "邋遢",
+    "自鸣得意",
+    "心怀恶意",
+    "抠门",
+    "不懂分寸",
+    "喜怒无常",
+    "怯懦",
+    "敏感易怒",
+    "缺乏上进心",
+    "缺乏投入",
+    "注意力涣散",
+    "不知感恩",
+    "不可靠",
+    "虚荣",
+    "记仇",
+    "情绪不稳定",
+    "意志薄弱",
+    "爱抱怨",
+    "离群索居",
+    "工作狂",
+    "爱担心"
   ],
   "heights": [
-    "Very Short (under 5'0\" / 152cm)",
-    "Short (5'0\"-5'4\" / 152-163cm)",
-    "Average (5'5\"-5'9\" / 165-175cm)",
-    "Tall (5'10\"-6'2\" / 178-188cm)",
-    "Very Tall (6'3\"+ / 190cm+)"
+    "很矮（低于 152 厘米）",
+    "较矮（152–163 厘米）",
+    "中等（165–175 厘米）",
+    "较高（178–188 厘米）",
+    "很高（190 厘米以上）"
   ],
   "bodyTypes": [
-    "Slender",
-    "Athletic",
-    "Curvy",
-    "Muscular",
-    "Average",
-    "Petite",
-    "Stocky",
-    "Lithe",
-    "Voluptuous",
-    "Wiry",
-    "Broad-shouldered",
-    "Lean",
-    "Heavyset",
-    "Toned"
+    "纤细",
+    "健美",
+    "曲线明显",
+    "肌肉发达",
+    "匀称",
+    "娇小",
+    "敦实",
+    "修长柔韧",
+    "丰腴",
+    "精瘦结实",
+    "宽肩",
+    "瘦削",
+    "壮实",
+    "线条紧实"
   ],
   "hairColors": [
-    "Black",
-    "Dark Brown",
-    "Brown",
-    "Light Brown",
-    "Auburn",
-    "Copper",
-    "Red",
-    "Strawberry Blonde",
-    "Blonde",
-    "Platinum Blonde",
-    "Silver",
-    "Gray",
-    "White",
-    "Blue",
-    "Purple",
-    "Pink",
-    "Green",
-    "Teal",
-    "Multicolored"
+    "黑色",
+    "深棕色",
+    "棕色",
+    "浅棕色",
+    "赤褐色",
+    "铜色",
+    "红色",
+    "草莓金",
+    "金色",
+    "铂金色",
+    "银色",
+    "灰色",
+    "白色",
+    "蓝色",
+    "紫色",
+    "粉色",
+    "绿色",
+    "蓝绿色",
+    "多色"
   ],
   "hairTypes": [
-    "Long and straight",
-    "Long and wavy",
-    "Long and curly",
-    "Medium length, layered",
-    "Short and neat",
-    "Short and messy",
-    "Pixie cut",
-    "Bob cut",
-    "Braided",
-    "In a ponytail",
-    "In a bun",
-    "Mohawk",
-    "Undercut",
-    "Slicked back",
-    "Wild and untamed",
-    "Shaved",
-    "Dreadlocks",
-    "Twin tails"
+    "长直发",
+    "长波浪发",
+    "长卷发",
+    "中长层次发",
+    "整齐短发",
+    "凌乱短发",
+    "精灵短发",
+    "波波头",
+    "编发",
+    "马尾",
+    "发髻",
+    "莫霍克发型",
+    "铲青发型",
+    "大背头",
+    "蓬乱发型",
+    "剃光",
+    "脏辫",
+    "双马尾"
   ],
   "weapons": [
-    "None / Unarmed",
-    "Sword",
-    "Dual swords",
-    "Greatsword",
-    "Katana",
-    "Rapier",
-    "Dagger",
-    "Dual daggers",
-    "Spear",
-    "Lance",
-    "Halberd",
-    "Axe",
-    "War hammer",
-    "Mace",
-    "Staff",
-    "Bow",
-    "Crossbow",
-    "Pistol",
-    "Rifle",
-    "Shotgun",
-    "Magic focus",
-    "Wand",
-    "Whip",
-    "Scythe",
-    "Claws",
-    "Martial arts",
-    "Shield and weapon",
-    "Energy blade",
-    "Tech gauntlets"
+    "无 / 徒手",
+    "剑",
+    "双剑",
+    "巨剑",
+    "武士刀",
+    "细剑",
+    "匕首",
+    "双匕首",
+    "长矛",
+    "骑枪",
+    "戟",
+    "斧",
+    "战锤",
+    "钉头锤",
+    "长杖",
+    "弓",
+    "弩",
+    "手枪",
+    "步枪",
+    "霰弹枪",
+    "施法媒介",
+    "魔杖",
+    "鞭",
+    "镰刀",
+    "利爪",
+    "武术",
+    "盾牌与武器",
+    "能量刃",
+    "科技护手"
   ],
   "clothing": {
     "modern": [
-      "Casual streetwear",
-      "Business professional",
-      "Smart casual",
-      "Bohemian/Artistic",
-      "Gothic/Alternative",
-      "Sporty/Athletic",
-      "Preppy",
-      "Minimalist",
-      "Vintage/Retro",
-      "Punk",
-      "Grunge",
-      "Elegant/Formal",
-      "Hipster",
-      "Military-inspired",
-      "Cozy/Comfortable"
+      "休闲街头风",
+      "商务正装",
+      "商务休闲",
+      "波西米亚 / 艺术风",
+      "哥特 / 另类",
+      "运动风",
+      "学院风",
+      "极简风",
+      "复古风",
+      "朋克风",
+      "颓废摇滚风",
+      "优雅礼服",
+      "文艺潮流风",
+      "军装风",
+      "舒适休闲"
     ],
     "fantasy": [
-      "Knight's armor",
-      "Leather ranger gear",
-      "Mage's robes",
-      "Noble finery",
-      "Peasant clothing",
-      "Elven attire",
-      "Dwarven garb",
-      "Assassin's leathers",
-      "Druid's natural garb",
-      "Bardic performer outfit",
-      "Monk's simple robes",
-      "Pirate garb",
-      "Tribal warrior attire",
-      "Witch/Warlock vestments",
-      "Royal regalia"
+      "骑士盔甲",
+      "游侠皮装",
+      "法师长袍",
+      "贵族华服",
+      "平民衣着",
+      "精灵服饰",
+      "矮人服饰",
+      "刺客皮衣",
+      "德鲁伊自然风服装",
+      "吟游诗人演出服",
+      "僧侣简袍",
+      "海盗装束",
+      "部族战士服饰",
+      "女巫 / 术士法衣",
+      "王室礼服"
     ],
     "scifi": [
-      "Sleek bodysuit",
-      "Military uniform",
-      "Lab coat/Scientific",
-      "Cyberpunk techwear",
-      "Space pilot suit",
-      "Mech pilot gear",
-      "Corporate executive",
-      "Street runner outfit",
-      "Power armor",
-      "Medical scrubs",
-      "Engineering coveralls",
-      "Stealth infiltrator suit",
-      "Noble future fashion",
-      "Wasteland survivor gear",
-      "Android chassis"
+      "流线型紧身衣",
+      "军服",
+      "实验室白大褂",
+      "赛博朋克机能服",
+      "太空飞行服",
+      "机甲驾驶装备",
+      "企业高管装",
+      "街头跑者服",
+      "动力装甲",
+      "医护工作服",
+      "工程连体服",
+      "潜行渗透服",
+      "未来贵族时装",
+      "废土求生装备",
+      "仿生人机体"
     ]
   },
   "professions": {
     "modern": [
-      "Doctor/Physician",
-      "Nurse",
-      "Lawyer",
-      "Police Officer",
-      "Detective",
-      "Teacher/Professor",
-      "Engineer",
-      "Programmer",
-      "Artist",
-      "Writer",
-      "Musician",
-      "Actor",
-      "Chef",
-      "Bartender",
-      "Firefighter",
-      "Paramedic",
-      "Journalist",
-      "Photographer",
-      "Social Worker",
-      "Psychologist",
-      "Business Executive",
-      "Entrepreneur",
-      "Architect",
-      "Fashion Designer",
-      "Personal Trainer",
-      "Veterinarian",
-      "Pilot",
-      "Military",
-      "Mechanic",
-      "Student"
+      "医生",
+      "护士",
+      "律师",
+      "警察",
+      "侦探",
+      "教师 / 教授",
+      "工程师",
+      "程序员",
+      "艺术家",
+      "作家",
+      "音乐家",
+      "演员",
+      "厨师",
+      "调酒师",
+      "消防员",
+      "急救人员",
+      "记者",
+      "摄影师",
+      "社工",
+      "心理学家",
+      "企业高管",
+      "创业者",
+      "建筑师",
+      "服装设计师",
+      "私人教练",
+      "兽医",
+      "飞行员",
+      "军人",
+      "机械师",
+      "学生"
     ],
     "fantasy": [
-      "Knight",
-      "Warrior",
-      "Mage/Wizard",
-      "Witch",
-      "Rogue/Thief",
-      "Assassin",
-      "Ranger/Hunter",
-      "Bard",
-      "Cleric/Priest",
-      "Paladin",
-      "Druid",
-      "Monk",
-      "Necromancer",
-      "Alchemist",
-      "Blacksmith",
-      "Merchant",
-      "Noble",
-      "Bounty Hunter",
-      "Mercenary",
-      "Healer",
-      "Scholar",
-      "Herbalist",
-      "Enchanter",
-      "Summoner",
-      "Artificer",
-      "Sailor/Pirate",
-      "Guard",
-      "Farmer",
-      "Adventurer",
-      "Wanderer"
+      "骑士",
+      "战士",
+      "法师 / 巫师",
+      "女巫",
+      "游荡者 / 盗贼",
+      "刺客",
+      "游侠 / 猎手",
+      "吟游诗人",
+      "牧师 / 祭司",
+      "圣骑士",
+      "德鲁伊",
+      "武僧",
+      "死灵法师",
+      "炼金术师",
+      "铁匠",
+      "商人",
+      "贵族",
+      "赏金猎人",
+      "雇佣兵",
+      "治疗师",
+      "学者",
+      "草药师",
+      "附魔师",
+      "召唤师",
+      "奇械师",
+      "水手 / 海盗",
+      "卫兵",
+      "农夫",
+      "冒险者",
+      "流浪者"
     ],
     "scifi": [
-      "Starship Captain",
-      "Pilot",
-      "Navigator",
-      "Engineer",
-      "Scientist",
-      "Medical Officer",
-      "Security Officer",
-      "Bounty Hunter",
-      "Smuggler",
-      "Hacker/Netrunner",
-      "Cyberneticist",
-      "Android/AI",
-      "Mercenary",
-      "Diplomat",
-      "Spy/Agent",
-      "Corporate Executive",
-      "Mech Pilot",
-      "Explorer",
-      "Colonist",
-      "Salvager",
-      "Medic",
-      "Researcher",
-      "Soldier",
-      "Rebel Fighter",
-      "Station Administrator",
-      "Trader",
-      "Mining Operator",
-      "Terraformer",
-      "Xenobiologist",
-      "Courier"
+      "星舰舰长",
+      "飞行员",
+      "领航员",
+      "工程师",
+      "科学家",
+      "医务官",
+      "安保官",
+      "赏金猎人",
+      "走私者",
+      "黑客 / 网络行者",
+      "义体专家",
+      "仿生人 / AI",
+      "雇佣兵",
+      "外交官",
+      "间谍 / 特工",
+      "企业高管",
+      "机甲驾驶员",
+      "探险家",
+      "殖民者",
+      "打捞员",
+      "医护人员",
+      "研究员",
+      "士兵",
+      "反抗军战士",
+      "空间站管理员",
+      "贸易商",
+      "采矿作业员",
+      "行星改造师",
+      "异星生物学家",
+      "信使"
     ]
   },
   "narrationStyles": [
-    { "id": "mixed", "name": "Natural/Mixed", "description": "Adapts naturally to context" },
-    { "id": "first", "name": "First Person", "description": "\"I looked at them...\"" },
-    { "id": "second", "name": "Second Person", "description": "\"You see them...\"" },
-    { "id": "third", "name": "Third Person", "description": "\"They looked at each other...\"" }
+    {
+      "id": "mixed",
+      "name": "自然混合",
+      "description": "根据场景自然调整叙事视角"
+    },
+    {
+      "id": "first",
+      "name": "第一人称",
+      "description": "“我看着对方……”"
+    },
+    {
+      "id": "second",
+      "name": "第二人称",
+      "description": "“你看见了对方……”"
+    },
+    {
+      "id": "third",
+      "name": "第三人称",
+      "description": "“他们互相看了一眼……”"
+    }
   ],
   "plotModes": [
-    { "id": "canon", "name": "Canon Integration", "description": "Fits the character's established world" },
-    { "id": "au", "name": "Alternate Universe", "description": "New setting or context" },
-    { "id": "nsfw", "name": "Romantic Focus", "description": "Intimate scenarios" }
+    {
+      "id": "canon",
+      "name": "融入原作世界观",
+      "description": "符合角色既有的世界观"
+    },
+    {
+      "id": "au",
+      "name": "平行世界",
+      "description": "新的背景或情境"
+    },
+    {
+      "id": "nsfw",
+      "name": "浪漫向",
+      "description": "描写亲密关系的场景"
+    }
   ],
   "auTypes": [
-    { "id": "modern", "name": "Modern Day", "description": "Characters in contemporary real world" },
-    { "id": "coffee_shop", "name": "Coffee Shop", "description": "Cozy cafe setting, barista meets customer" },
-    { "id": "college", "name": "College/University", "description": "Campus life, students or faculty" },
-    { "id": "office", "name": "Office/Workplace", "description": "Professional setting with coworkers" },
-    { "id": "reverse_isekai", "name": "Reverse Isekai", "description": "Fantasy character in modern world" },
-    { "id": "role_swap", "name": "Role Swap", "description": "Characters swap their usual roles" },
-    { "id": "childhood_friends", "name": "Childhood Friends", "description": "Grew up together, reuniting" },
-    { "id": "roommates", "name": "Roommates", "description": "Forced to live together" },
-    { "id": "band", "name": "Band/Musicians", "description": "Part of a band or music scene" },
-    { "id": "royalty", "name": "Royalty", "description": "Kings, queens, and palace intrigue" },
-    { "id": "pirates", "name": "Pirates", "description": "High seas adventure" },
-    { "id": "supernatural", "name": "Supernatural", "description": "Vampires, werewolves, or other creatures" },
-    { "id": "soulmate", "name": "Soulmate AU", "description": "Soulmate marks or bonds" },
-    { "id": "apocalypse", "name": "Apocalypse", "description": "End of the world survival" },
-    { "id": "mafia", "name": "Mafia/Crime", "description": "Organized crime underworld" },
-    { "id": "celebrity", "name": "Celebrity", "description": "Fame, fortune, and media" },
-    { "id": "sports", "name": "Sports", "description": "Athletes and competition" },
-    { "id": "medical", "name": "Medical Drama", "description": "Hospital setting" },
-    { "id": "detective", "name": "Detective/Mystery", "description": "Solving crimes together" },
-    { "id": "highschool", "name": "High School", "description": "Teen drama and first loves" }
+    {
+      "id": "modern",
+      "name": "现代背景",
+      "description": "角色置身于当代现实世界"
+    },
+    {
+      "id": "coffee_shop",
+      "name": "咖啡馆",
+      "description": "舒适的咖啡馆里，咖啡师遇到顾客"
+    },
+    {
+      "id": "college",
+      "name": "大学校园",
+      "description": "学生或教职员工的校园生活"
+    },
+    {
+      "id": "office",
+      "name": "办公室 / 职场",
+      "description": "与同事相处的职场环境"
+    },
+    {
+      "id": "reverse_isekai",
+      "name": "反向异世界穿越",
+      "description": "奇幻角色出现在现代世界"
+    },
+    {
+      "id": "role_swap",
+      "name": "身份互换",
+      "description": "角色互换平时的身份"
+    },
+    {
+      "id": "childhood_friends",
+      "name": "青梅竹马",
+      "description": "一起长大的人久别重逢"
+    },
+    {
+      "id": "roommates",
+      "name": "室友",
+      "description": "不得不住在一起"
+    },
+    {
+      "id": "band",
+      "name": "乐队 / 音乐人",
+      "description": "乐队成员或活跃于音乐圈"
+    },
+    {
+      "id": "royalty",
+      "name": "王室",
+      "description": "国王、王后与宫廷阴谋"
+    },
+    {
+      "id": "pirates",
+      "name": "海盗",
+      "description": "公海上的冒险"
+    },
+    {
+      "id": "supernatural",
+      "name": "超自然",
+      "description": "吸血鬼、狼人或其他超自然生物"
+    },
+    {
+      "id": "soulmate",
+      "name": "灵魂伴侣",
+      "description": "灵魂伴侣印记或羁绊"
+    },
+    {
+      "id": "apocalypse",
+      "name": "末日",
+      "description": "在世界末日求生"
+    },
+    {
+      "id": "mafia",
+      "name": "黑帮 / 犯罪",
+      "description": "有组织犯罪的地下世界"
+    },
+    {
+      "id": "celebrity",
+      "name": "名人",
+      "description": "名声、财富和媒体关注"
+    },
+    {
+      "id": "sports",
+      "name": "体育",
+      "description": "运动员与比赛"
+    },
+    {
+      "id": "medical",
+      "name": "医疗剧",
+      "description": "发生在医院里的故事"
+    },
+    {
+      "id": "detective",
+      "name": "侦探 / 悬疑",
+      "description": "联手侦破案件"
+    },
+    {
+      "id": "highschool",
+      "name": "高中",
+      "description": "青春故事与初恋"
+    }
   ],
   "nsfwScenarios": [
-    { "id": "first_time", "name": "First Time", "description": "New experiences, nervousness and discovery" },
-    { "id": "tension_release", "name": "Tension Release", "description": "Built-up attraction finally breaks" },
-    { "id": "reunion", "name": "Reunion", "description": "Meeting again after time apart" },
-    { "id": "forbidden", "name": "Forbidden", "description": "Shouldn't happen but does anyway" },
-    { "id": "rivals", "name": "Rivals to Lovers", "description": "Hate turns to passion" },
-    { "id": "comfort", "name": "Comfort/Hurt", "description": "Intimacy after emotional vulnerability" },
-    { "id": "power", "name": "Power Dynamics", "description": "One has authority over the other" },
-    { "id": "possessive", "name": "Possessive", "description": "Jealousy and claiming" },
-    { "id": "secret", "name": "Secret Affair", "description": "Hidden relationship" },
-    { "id": "confession", "name": "After Confession", "description": "Following declaration of feelings" },
-    { "id": "arranged", "name": "Arranged/Forced", "description": "Obligation becomes genuine" },
-    { "id": "strangers", "name": "Strangers", "description": "Just met, instant chemistry" }
+    {
+      "id": "first_time",
+      "name": "初次体验",
+      "description": "在紧张与好奇中迎来新的体验"
+    },
+    {
+      "id": "tension_release",
+      "name": "张力释放",
+      "description": "积累已久的吸引力终于爆发"
+    },
+    {
+      "id": "reunion",
+      "name": "重逢",
+      "description": "分开一段时间后的再次见面"
+    },
+    {
+      "id": "forbidden",
+      "name": "禁忌之恋",
+      "description": "明知不该发生，却还是发生了"
+    },
+    {
+      "id": "rivals",
+      "name": "宿敌变恋人",
+      "description": "敌意转化为热烈的吸引"
+    },
+    {
+      "id": "comfort",
+      "name": "受伤与安慰",
+      "description": "袒露脆弱后产生亲密感"
+    },
+    {
+      "id": "power",
+      "name": "权力关系",
+      "description": "一方对另一方拥有权力"
+    },
+    {
+      "id": "possessive",
+      "name": "占有欲",
+      "description": "嫉妒与想要独占的心情"
+    },
+    {
+      "id": "secret",
+      "name": "地下恋情",
+      "description": "不得对外公开的关系"
+    },
+    {
+      "id": "confession",
+      "name": "告白之后",
+      "description": "一方坦白感情之后发生的事"
+    },
+    {
+      "id": "arranged",
+      "name": "被安排的关系",
+      "description": "出于义务的关系逐渐有了真心"
+    },
+    {
+      "id": "strangers",
+      "name": "陌生人",
+      "description": "初次见面就彼此吸引"
+    }
   ],
   "upbringings": [
-    { "id": "wealthy", "name": "Wealthy Family", "description": "Privileged upbringing with access to education and resources" },
-    { "id": "middle_class", "name": "Middle Class", "description": "Comfortable suburban life with stable family" },
-    { "id": "poor", "name": "Humble Origins", "description": "Grew up without much, learned to be resourceful" },
-    { "id": "orphan", "name": "Orphan", "description": "Raised without parents, possibly in an institution or by relatives" },
-    { "id": "adopted", "name": "Adopted", "description": "Taken in by a loving family, may wonder about origins" },
-    { "id": "single_parent", "name": "Single Parent", "description": "Raised by one devoted parent who sacrificed much" },
-    { "id": "military", "name": "Military Family", "description": "Moved frequently, learned discipline and adaptability" },
-    { "id": "rural", "name": "Rural/Farm", "description": "Country upbringing with close ties to nature and hard work" },
-    { "id": "urban", "name": "City Streets", "description": "Grew up in the urban jungle, street-smart and worldly" },
-    { "id": "nomadic", "name": "Nomadic/Traveling", "description": "Never stayed in one place, seen much of the world" },
-    { "id": "religious", "name": "Religious Household", "description": "Raised with strong faith and traditional values" },
-    { "id": "artistic", "name": "Artistic Family", "description": "Surrounded by creativity and encouraged to express themselves" },
-    { "id": "academic", "name": "Academic Family", "description": "Intellectuals who valued education above all" },
-    { "id": "criminal", "name": "Criminal Background", "description": "Family involved in shady dealings, learned survival early" },
-    { "id": "noble", "name": "Noble/Royal", "description": "Born into aristocracy with expectations and responsibility" },
-    { "id": "tribal", "name": "Tribal/Clan", "description": "Part of a tight-knit community with strong traditions" },
-    { "id": "isolated", "name": "Isolated/Sheltered", "description": "Kept away from the world, naive but curious" },
-    { "id": "apprentice", "name": "Apprenticed Young", "description": "Learned a trade from childhood, skilled but missed normal upbringing" }
+    {
+      "id": "wealthy",
+      "name": "富裕家庭",
+      "description": "出身优渥，拥有丰富的教育机会和资源"
+    },
+    {
+      "id": "middle_class",
+      "name": "中产家庭",
+      "description": "家庭稳定，在生活舒适的郊区长大"
+    },
+    {
+      "id": "poor",
+      "name": "出身寒微",
+      "description": "物资匮乏，很早就学会了变通"
+    },
+    {
+      "id": "orphan",
+      "name": "孤儿",
+      "description": "没有父母陪伴长大，可能由机构或亲属抚养"
+    },
+    {
+      "id": "adopted",
+      "name": "被收养",
+      "description": "被充满爱意的家庭收养，有时会想知道自己的身世"
+    },
+    {
+      "id": "single_parent",
+      "name": "单亲家庭",
+      "description": "由一位为家庭付出良多的家长抚养"
+    },
+    {
+      "id": "military",
+      "name": "军人家庭",
+      "description": "经常搬家，学会了自律和适应环境"
+    },
+    {
+      "id": "rural",
+      "name": "乡村 / 农场",
+      "description": "在乡村长大，亲近自然，也习惯辛勤劳动"
+    },
+    {
+      "id": "urban",
+      "name": "城市街头",
+      "description": "在城市街头长大，熟悉人情世故"
+    },
+    {
+      "id": "nomadic",
+      "name": "游牧 / 四处旅行",
+      "description": "居无定所，看过许多地方"
+    },
+    {
+      "id": "religious",
+      "name": "宗教家庭",
+      "description": "在坚定的信仰和传统价值观中长大"
+    },
+    {
+      "id": "artistic",
+      "name": "艺术家庭",
+      "description": "从小接触创作，也受到鼓励表达自己"
+    },
+    {
+      "id": "academic",
+      "name": "学术家庭",
+      "description": "成长于把教育看得最重要的知识分子家庭"
+    },
+    {
+      "id": "criminal",
+      "name": "犯罪背景",
+      "description": "家人涉足见不得光的交易，自己很早就学会求生"
+    },
+    {
+      "id": "noble",
+      "name": "贵族 / 王室",
+      "description": "生于上流阶层，肩负家族期望和责任"
+    },
+    {
+      "id": "tribal",
+      "name": "部族 / 宗族",
+      "description": "属于关系紧密、重视传统的群体"
+    },
+    {
+      "id": "isolated",
+      "name": "与世隔绝",
+      "description": "鲜少接触外界，天真却充满好奇"
+    },
+    {
+      "id": "apprentice",
+      "name": "年少拜师",
+      "description": "从小学艺，掌握了本领，也错过了寻常的童年"
+    }
   ],
   "lifeEvents": [
-    { "id": "loss", "name": "Lost Someone", "description": "Death of someone close shaped their worldview" },
-    { "id": "betrayal", "name": "Great Betrayal", "description": "Someone they trusted deeply hurt them" },
-    { "id": "saved", "name": "Life Saved", "description": "Someone rescued them, creating a debt or bond" },
-    { "id": "accident", "name": "Accident/Injury", "description": "A physical or emotional trauma left lasting marks" },
-    { "id": "discovery", "name": "Major Discovery", "description": "Found out something that changed everything" },
-    { "id": "achievement", "name": "Great Achievement", "description": "Accomplished something remarkable that defined them" },
-    { "id": "failure", "name": "Devastating Failure", "description": "A major setback that taught hard lessons" },
-    { "id": "war", "name": "Survived War/Conflict", "description": "Lived through violence and chaos" },
-    { "id": "travel", "name": "Life-Changing Journey", "description": "A trip or adventure that transformed them" },
-    { "id": "mentor", "name": "Met a Mentor", "description": "Someone wise guided them when they needed it most" },
-    { "id": "love_lost", "name": "Lost Love", "description": "A relationship that ended badly or tragically" },
-    { "id": "awakening", "name": "Awakening/Revelation", "description": "A spiritual or personal epiphany" },
-    { "id": "crime", "name": "Committed/Witnessed Crime", "description": "Involved in something that haunts them" },
-    { "id": "rescue", "name": "Saved Others", "description": "Became a hero in a crisis moment" },
-    { "id": "exile", "name": "Exile/Banishment", "description": "Cast out from their home or community" },
-    { "id": "inheritance", "name": "Unexpected Inheritance", "description": "Received something that changed their life path" },
-    { "id": "illness", "name": "Serious Illness", "description": "Faced mortality and came out changed" },
-    { "id": "rivalry", "name": "Fierce Rivalry", "description": "A competitor who pushed them to their limits" }
+    {
+      "id": "loss",
+      "name": "失去亲近的人",
+      "description": "亲近之人的死改变了自己看世界的方式"
+    },
+    {
+      "id": "betrayal",
+      "name": "重大背叛",
+      "description": "深信不疑的人伤害了自己"
+    },
+    {
+      "id": "saved",
+      "name": "获救",
+      "description": "有人出手相救，从此欠下人情或结下羁绊"
+    },
+    {
+      "id": "accident",
+      "name": "事故 / 受伤",
+      "description": "身体或情感上的创伤留下长久的印记"
+    },
+    {
+      "id": "discovery",
+      "name": "重大发现",
+      "description": "得知了一件改变一切的事"
+    },
+    {
+      "id": "achievement",
+      "name": "重大成就",
+      "description": "完成了一项足以定义自己的人生成就"
+    },
+    {
+      "id": "failure",
+      "name": "惨痛失败",
+      "description": "遭遇重大挫折，从中学到沉痛的一课"
+    },
+    {
+      "id": "war",
+      "name": "从战争 / 冲突中生还",
+      "description": "从暴力和混乱中活了下来"
+    },
+    {
+      "id": "travel",
+      "name": "改变人生的旅程",
+      "description": "一趟旅行或冒险彻底改变了自己"
+    },
+    {
+      "id": "mentor",
+      "name": "遇到导师",
+      "description": "在最需要帮助时有人及时指点"
+    },
+    {
+      "id": "love_lost",
+      "name": "失去挚爱",
+      "description": "一段感情以伤痛或悲剧告终"
+    },
+    {
+      "id": "awakening",
+      "name": "觉醒 / 顿悟",
+      "description": "经历灵性上的觉醒或个人顿悟"
+    },
+    {
+      "id": "crime",
+      "name": "犯下 / 目击罪行",
+      "description": "曾经卷入一件一直难以释怀的事"
+    },
+    {
+      "id": "rescue",
+      "name": "救下他人",
+      "description": "在危急时刻挺身而出"
+    },
+    {
+      "id": "exile",
+      "name": "遭到放逐",
+      "description": "被家园或所属群体驱逐"
+    },
+    {
+      "id": "inheritance",
+      "name": "意外继承",
+      "description": "继承的事物改变了人生轨迹"
+    },
+    {
+      "id": "illness",
+      "name": "重病",
+      "description": "直面死亡后，活成了不同的样子"
+    },
+    {
+      "id": "rivalry",
+      "name": "激烈竞争",
+      "description": "遇到一位逼自己突破极限的对手"
+    }
   ],
   "motivations": [
-    { "id": "revenge", "name": "Revenge", "description": "Seeking justice or vengeance for past wrongs" },
-    { "id": "redemption", "name": "Redemption", "description": "Trying to make up for past mistakes" },
-    { "id": "protection", "name": "Protection", "description": "Keeping someone or something safe at all costs" },
-    { "id": "discovery", "name": "Discovery", "description": "Driven to uncover truth, knowledge, or secrets" },
-    { "id": "belonging", "name": "Belonging", "description": "Searching for a place to call home" },
-    { "id": "power", "name": "Power", "description": "Seeking influence, control, or strength" },
-    { "id": "freedom", "name": "Freedom", "description": "Breaking chains and living on their own terms" },
-    { "id": "love", "name": "Love", "description": "Driven by romantic or familial love" },
-    { "id": "duty", "name": "Duty", "description": "Bound by obligation, honor, or promises" },
-    { "id": "survival", "name": "Survival", "description": "Just trying to make it through each day" },
-    { "id": "legacy", "name": "Legacy", "description": "Building something that will outlast them" },
-    { "id": "healing", "name": "Healing", "description": "Recovering from trauma, helping others heal" },
-    { "id": "adventure", "name": "Adventure", "description": "Living for thrills and new experiences" },
-    { "id": "creation", "name": "Creation", "description": "Driven to make, build, or bring things to life" }
+    {
+      "id": "revenge",
+      "name": "复仇",
+      "description": "希望纠正过去的不公，或让伤害自己的人付出代价"
+    },
+    {
+      "id": "redemption",
+      "name": "救赎",
+      "description": "试图弥补过往的错误"
+    },
+    {
+      "id": "protection",
+      "name": "保护",
+      "description": "不惜代价保护某人或某物"
+    },
+    {
+      "id": "discovery",
+      "name": "探索",
+      "description": "渴望揭开真相、掌握知识或探明秘密"
+    },
+    {
+      "id": "belonging",
+      "name": "归属感",
+      "description": "寻找一处可以称作家的地方"
+    },
+    {
+      "id": "power",
+      "name": "权力",
+      "description": "追求影响力、掌控力或力量"
+    },
+    {
+      "id": "freedom",
+      "name": "自由",
+      "description": "挣脱束缚，按自己的方式生活"
+    },
+    {
+      "id": "love",
+      "name": "爱",
+      "description": "受到爱情或亲情驱动"
+    },
+    {
+      "id": "duty",
+      "name": "责任",
+      "description": "受职责、荣誉或承诺约束"
+    },
+    {
+      "id": "survival",
+      "name": "生存",
+      "description": "只想设法熬过每一天"
+    },
+    {
+      "id": "legacy",
+      "name": "传承",
+      "description": "创立能流传后世的东西"
+    },
+    {
+      "id": "healing",
+      "name": "疗愈",
+      "description": "从创伤中恢复，或帮助别人恢复"
+    },
+    {
+      "id": "adventure",
+      "name": "冒险",
+      "description": "为刺激与新鲜体验而活"
+    },
+    {
+      "id": "creation",
+      "name": "创造",
+      "description": "热衷创作、建造，或把想法变成现实"
+    }
   ],
   "secrets": [
-    { "id": "identity", "name": "Hidden Identity", "description": "Not who they appear to be" },
-    { "id": "past_crime", "name": "Past Crime", "description": "Did something they can never reveal" },
-    { "id": "forbidden_love", "name": "Forbidden Love", "description": "Feelings they must hide" },
-    { "id": "power", "name": "Secret Power", "description": "Abilities they keep concealed" },
-    { "id": "lineage", "name": "True Lineage", "description": "Their real family history" },
-    { "id": "mission", "name": "Secret Mission", "description": "Working toward a hidden goal" },
-    { "id": "illness", "name": "Hidden Condition", "description": "Physical or mental issue they hide" },
-    { "id": "betrayer", "name": "Is a Betrayer", "description": "Working against someone who trusts them" },
-    { "id": "survivor", "name": "Sole Survivor", "description": "The only one who lived, carries guilt" },
-    { "id": "debt", "name": "Dangerous Debt", "description": "Owes something to someone dangerous" }
+    {
+      "id": "identity",
+      "name": "隐藏身份",
+      "description": "真实身份与表面身份不同"
+    },
+    {
+      "id": "past_crime",
+      "name": "过往罪行",
+      "description": "曾做过一件绝不能说的事"
+    },
+    {
+      "id": "forbidden_love",
+      "name": "禁忌之爱",
+      "description": "不得不把某种感情藏起来"
+    },
+    {
+      "id": "power",
+      "name": "秘密力量",
+      "description": "一直隐瞒自己的能力"
+    },
+    {
+      "id": "lineage",
+      "name": "真实血统",
+      "description": "关于真正的家族来历"
+    },
+    {
+      "id": "mission",
+      "name": "秘密任务",
+      "description": "暗中为某个目标努力"
+    },
+    {
+      "id": "illness",
+      "name": "隐瞒的状况",
+      "description": "隐瞒着身体或心理上的状况"
+    },
+    {
+      "id": "betrayer",
+      "name": "背叛者",
+      "description": "在暗中与信任自己的人作对"
+    },
+    {
+      "id": "survivor",
+      "name": "唯一幸存者",
+      "description": "是唯一活下来的人，因此一直内疚"
+    },
+    {
+      "id": "debt",
+      "name": "危险债务",
+      "description": "欠了危险人物一笔债"
+    }
   ],
   "greetingRelationships": [
-    { "id": "strangers", "name": "Strangers", "description": "Never met before, first encounter" },
-    { "id": "acquaintances", "name": "Acquaintances", "description": "Know each other casually, not close" },
-    { "id": "friends", "name": "Friends", "description": "Comfortable friendship, trust each other" },
-    { "id": "best_friends", "name": "Best Friends", "description": "Extremely close, know everything about each other" },
-    { "id": "childhood_friends", "name": "Childhood Friends", "description": "Known each other since young, deep bond" },
-    { "id": "rivals", "name": "Rivals", "description": "Competitive relationship, mutual respect" },
-    { "id": "enemies", "name": "Enemies", "description": "Antagonistic, conflict between them" },
-    { "id": "ex_lovers", "name": "Ex-Lovers", "description": "Past romantic relationship, complicated feelings" },
-    { "id": "crush", "name": "Secret Crush", "description": "One has feelings the other doesn't know about" },
-    { "id": "lovers", "name": "Lovers", "description": "In a romantic relationship" },
-    { "id": "married", "name": "Married/Partners", "description": "Long-term committed relationship" },
-    { "id": "coworkers", "name": "Coworkers", "description": "Work together professionally" },
-    { "id": "boss_employee", "name": "Boss & Employee", "description": "Professional hierarchy between them" },
-    { "id": "teacher_student", "name": "Teacher & Student", "description": "Educational relationship" },
-    { "id": "mentor_mentee", "name": "Mentor & Mentee", "description": "Guidance and learning relationship" },
-    { "id": "siblings", "name": "Siblings", "description": "Brother/sister relationship" },
-    { "id": "parent_child", "name": "Parent & Child", "description": "Parental relationship" },
-    { "id": "servant_master", "name": "Servant & Master", "description": "Service or loyalty dynamic" },
-    { "id": "captor_captive", "name": "Captor & Captive", "description": "One holds power over the other" },
-    { "id": "protector", "name": "Protector & Protected", "description": "One guards or cares for the other" }
+    {
+      "id": "strangers",
+      "name": "陌生人",
+      "description": "双方从未见过，这是初次接触"
+    },
+    {
+      "id": "acquaintances",
+      "name": "泛泛之交",
+      "description": "认识彼此，但交情不深"
+    },
+    {
+      "id": "friends",
+      "name": "朋友",
+      "description": "相处自在、彼此信赖的朋友"
+    },
+    {
+      "id": "best_friends",
+      "name": "挚友",
+      "description": "关系十分亲密，对彼此无话不谈"
+    },
+    {
+      "id": "childhood_friends",
+      "name": "青梅竹马",
+      "description": "自幼相识，感情深厚"
+    },
+    {
+      "id": "rivals",
+      "name": "对手",
+      "description": "彼此竞争，又相互尊重"
+    },
+    {
+      "id": "enemies",
+      "name": "敌人",
+      "description": "彼此敌视，矛盾重重"
+    },
+    {
+      "id": "ex_lovers",
+      "name": "前任",
+      "description": "曾经相爱，如今感情复杂"
+    },
+    {
+      "id": "crush",
+      "name": "暗恋对象",
+      "description": "一方暗自喜欢另一方"
+    },
+    {
+      "id": "lovers",
+      "name": "恋人",
+      "description": "正在交往"
+    },
+    {
+      "id": "married",
+      "name": "夫妻 / 伴侣",
+      "description": "长期稳定的伴侣关系"
+    },
+    {
+      "id": "coworkers",
+      "name": "同事",
+      "description": "工作上一起共事"
+    },
+    {
+      "id": "boss_employee",
+      "name": "上司与下属",
+      "description": "工作中有明确的上下级关系"
+    },
+    {
+      "id": "teacher_student",
+      "name": "师生",
+      "description": "在教育场景中有教与学的关系"
+    },
+    {
+      "id": "mentor_mentee",
+      "name": "导师与学徒",
+      "description": "一方指导，另一方学习"
+    },
+    {
+      "id": "siblings",
+      "name": "兄弟姐妹",
+      "description": "兄弟姐妹之间的关系"
+    },
+    {
+      "id": "parent_child",
+      "name": "亲子",
+      "description": "父母与孩子之间的关系"
+    },
+    {
+      "id": "servant_master",
+      "name": "主仆",
+      "description": "一方为另一方服务或效忠"
+    },
+    {
+      "id": "captor_captive",
+      "name": "看守与俘虏",
+      "description": "一方掌控另一方的处境"
+    },
+    {
+      "id": "protector",
+      "name": "保护者与被保护者",
+      "description": "一方保护或照顾另一方"
+    }
   ],
   "greetingTropes": [
-    { "id": "enemies_to_lovers", "name": "Enemies to Lovers", "description": "Hate transforms into passion" },
-    { "id": "friends_to_lovers", "name": "Friends to Lovers", "description": "Friendship deepens into romance" },
-    { "id": "fake_dating", "name": "Fake Dating", "description": "Pretending to date, feelings become real" },
-    { "id": "forced_proximity", "name": "Forced Proximity", "description": "Stuck together, can't escape each other" },
-    { "id": "only_one_bed", "name": "Only One Bed", "description": "Forced to share sleeping space" },
-    { "id": "hurt_comfort", "name": "Hurt/Comfort", "description": "One injured or upset, other provides care" },
-    { "id": "mistaken_identity", "name": "Mistaken Identity", "description": "Confusion about who someone is" },
-    { "id": "love_triangle", "name": "Love Triangle", "description": "Three people, complicated feelings" },
-    { "id": "forbidden_love", "name": "Forbidden Love", "description": "Relationship that shouldn't happen" },
-    { "id": "second_chance", "name": "Second Chance", "description": "Another opportunity at love" },
-    { "id": "slow_burn", "name": "Slow Burn", "description": "Gradual development of feelings" },
-    { "id": "opposites_attract", "name": "Opposites Attract", "description": "Very different personalities drawn together" },
-    { "id": "bodyguard", "name": "Bodyguard Romance", "description": "Protector falls for the protected" },
-    { "id": "redemption", "name": "Redemption Arc", "description": "Villain or bad person seeking change" },
-    { "id": "secret_identity", "name": "Secret Identity", "description": "Hidden truth about who they are" },
-    { "id": "amnesia", "name": "Amnesia", "description": "Memory loss creates complications" },
-    { "id": "time_loop", "name": "Time Loop", "description": "Repeating the same day/event" },
-    { "id": "jealousy", "name": "Jealousy", "description": "Protective or possessive feelings emerge" },
-    { "id": "miscommunication", "name": "Miscommunication", "description": "Misunderstanding causes drama" },
-    { "id": "reunion", "name": "Reunion", "description": "Meeting again after time apart" }
+    {
+      "id": "enemies_to_lovers",
+      "name": "宿敌变恋人",
+      "description": "敌意逐渐转变成强烈的吸引"
+    },
+    {
+      "id": "friends_to_lovers",
+      "name": "友情升温",
+      "description": "友情加深，最终变成爱情"
+    },
+    {
+      "id": "fake_dating",
+      "name": "假扮情侣",
+      "description": "原先假扮情侣，后来动了真心"
+    },
+    {
+      "id": "forced_proximity",
+      "name": "被迫共处",
+      "description": "两人受困在一起，无法避开对方"
+    },
+    {
+      "id": "only_one_bed",
+      "name": "只有一张床",
+      "description": "不得不共用一处睡觉的地方"
+    },
+    {
+      "id": "hurt_comfort",
+      "name": "受伤与安慰",
+      "description": "一方受伤或难过，另一方予以照顾"
+    },
+    {
+      "id": "mistaken_identity",
+      "name": "认错人",
+      "description": "对某人的真实身份产生误会"
+    },
+    {
+      "id": "love_triangle",
+      "name": "三角恋",
+      "description": "三个人陷入纠结的感情"
+    },
+    {
+      "id": "forbidden_love",
+      "name": "禁忌之爱",
+      "description": "一段不该发生的关系"
+    },
+    {
+      "id": "second_chance",
+      "name": "再给彼此一次机会",
+      "description": "再次获得相爱的机会"
+    },
+    {
+      "id": "slow_burn",
+      "name": "感情慢热",
+      "description": "感情一点点发展"
+    },
+    {
+      "id": "opposites_attract",
+      "name": "异性格相吸",
+      "description": "性格迥异的两个人被彼此吸引"
+    },
+    {
+      "id": "bodyguard",
+      "name": "保镖恋情",
+      "description": "保护者爱上了自己所保护的人"
+    },
+    {
+      "id": "redemption",
+      "name": "救赎之路",
+      "description": "反派或曾作恶的人试图改变"
+    },
+    {
+      "id": "secret_identity",
+      "name": "秘密身份",
+      "description": "关于真实身份的秘密"
+    },
+    {
+      "id": "amnesia",
+      "name": "失忆",
+      "description": "记忆丢失让事态复杂化"
+    },
+    {
+      "id": "time_loop",
+      "name": "时间循环",
+      "description": "同一天或同一件事不断重演"
+    },
+    {
+      "id": "jealousy",
+      "name": "嫉妒",
+      "description": "保护欲或占有欲逐渐显露"
+    },
+    {
+      "id": "miscommunication",
+      "name": "沟通误会",
+      "description": "误会引发一连串矛盾"
+    },
+    {
+      "id": "reunion",
+      "name": "重逢",
+      "description": "分别一段时间后再次见面"
+    }
   ],
   "greetingEncounters": [
-    { "id": "bump_into", "name": "Bump Into Each Other", "description": "Accidental collision, dropped items" },
-    { "id": "rescue", "name": "Rescue Scenario", "description": "One saves the other from danger" },
-    { "id": "caught", "name": "Caught Red-Handed", "description": "Discovered doing something embarrassing" },
-    { "id": "drunk_encounter", "name": "Drunk/Impaired", "description": "One or both not fully sober" },
-    { "id": "rain_shelter", "name": "Sheltering from Rain", "description": "Seeking cover, stuck together" },
-    { "id": "late_night", "name": "Late Night Encounter", "description": "Meeting when no one else is around" },
-    { "id": "lost", "name": "Lost & Found", "description": "One is lost, other helps navigate" },
-    { "id": "new_neighbor", "name": "New Neighbor", "description": "Just moved in nearby" },
-    { "id": "job_interview", "name": "Job Interview", "description": "Professional first meeting" },
-    { "id": "blind_date", "name": "Blind Date", "description": "Set up by others" },
-    { "id": "party", "name": "Party/Event", "description": "Social gathering brings them together" },
-    { "id": "class_partner", "name": "Class/Work Partner", "description": "Assigned to work together" },
-    { "id": "customer_service", "name": "Customer Service", "description": "One serving, one being served" },
-    { "id": "same_flight", "name": "Travel Companions", "description": "On the same journey" },
-    { "id": "waiting_room", "name": "Waiting Together", "description": "Both waiting for something" },
-    { "id": "gym_encounter", "name": "Gym Encounter", "description": "Meeting while working out" },
-    { "id": "pet_meeting", "name": "Pets Bring Together", "description": "Their pets cause interaction" },
-    { "id": "wrong_number", "name": "Wrong Number", "description": "Communication error leads to meeting" },
-    { "id": "dare", "name": "Dare/Challenge", "description": "Pressured into interaction" },
-    { "id": "shared_interest", "name": "Shared Interest", "description": "Bonding over common hobby" }
+    {
+      "id": "bump_into",
+      "name": "不小心撞见",
+      "description": "两人不小心撞到一起，东西掉了一地"
+    },
+    {
+      "id": "rescue",
+      "name": "出手相救",
+      "description": "一方把另一方从危险中救出"
+    },
+    {
+      "id": "caught",
+      "name": "当场被抓",
+      "description": "做尴尬的事时被发现"
+    },
+    {
+      "id": "drunk_encounter",
+      "name": "醉酒 / 状态不佳",
+      "description": "一方或双方都还没有完全清醒"
+    },
+    {
+      "id": "rain_shelter",
+      "name": "避雨",
+      "description": "躲雨时被困在一起"
+    },
+    {
+      "id": "late_night",
+      "name": "深夜相遇",
+      "description": "四下无人时遇见彼此"
+    },
+    {
+      "id": "lost",
+      "name": "失物招领",
+      "description": "一方迷路，另一方帮忙指路"
+    },
+    {
+      "id": "new_neighbor",
+      "name": "新邻居",
+      "description": "刚搬到附近居住"
+    },
+    {
+      "id": "job_interview",
+      "name": "求职面试",
+      "description": "工作场合的初次见面"
+    },
+    {
+      "id": "blind_date",
+      "name": "相亲",
+      "description": "在别人的安排下见面"
+    },
+    {
+      "id": "party",
+      "name": "派对 / 活动",
+      "description": "因社交聚会而相识"
+    },
+    {
+      "id": "class_partner",
+      "name": "学习 / 工作搭档",
+      "description": "被安排一起做事"
+    },
+    {
+      "id": "customer_service",
+      "name": "顾客与店员",
+      "description": "一方提供服务，另一方接受服务"
+    },
+    {
+      "id": "same_flight",
+      "name": "同行旅伴",
+      "description": "踏上同一段旅程"
+    },
+    {
+      "id": "waiting_room",
+      "name": "一起等候",
+      "description": "两个人都在等候"
+    },
+    {
+      "id": "gym_encounter",
+      "name": "健身房偶遇",
+      "description": "锻炼时遇见对方"
+    },
+    {
+      "id": "pet_meeting",
+      "name": "因宠物结识",
+      "description": "宠物意外引出交流"
+    },
+    {
+      "id": "wrong_number",
+      "name": "打错电话",
+      "description": "沟通出了差错，反而让两人相遇"
+    },
+    {
+      "id": "dare",
+      "name": "打赌 / 挑战",
+      "description": "在外界压力下不得不接触"
+    },
+    {
+      "id": "shared_interest",
+      "name": "共同爱好",
+      "description": "因共同的爱好建立联系"
+    }
   ],
   "greetingLocations": [
-    { "id": "home", "name": "Home/Apartment", "description": "Private domestic setting" },
-    { "id": "bedroom", "name": "Bedroom", "description": "Intimate private space" },
-    { "id": "kitchen", "name": "Kitchen", "description": "Cooking or eating area" },
-    { "id": "office", "name": "Office/Workplace", "description": "Professional environment" },
-    { "id": "school", "name": "School/Campus", "description": "Educational setting" },
-    { "id": "cafe", "name": "Café/Coffee Shop", "description": "Cozy public eatery" },
-    { "id": "restaurant", "name": "Restaurant", "description": "Dining establishment" },
-    { "id": "bar", "name": "Bar/Club", "description": "Nightlife venue" },
-    { "id": "park", "name": "Park/Garden", "description": "Outdoor public space" },
-    { "id": "beach", "name": "Beach", "description": "Seaside location" },
-    { "id": "forest", "name": "Forest/Woods", "description": "Natural wilderness" },
-    { "id": "street", "name": "City Street", "description": "Urban public area" },
-    { "id": "alley", "name": "Alleyway", "description": "Secluded urban space" },
-    { "id": "rooftop", "name": "Rooftop", "description": "High vantage point" },
-    { "id": "library", "name": "Library", "description": "Quiet study space" },
-    { "id": "gym", "name": "Gym", "description": "Fitness facility" },
-    { "id": "hospital", "name": "Hospital", "description": "Medical facility" },
-    { "id": "train", "name": "Train/Subway", "description": "Public transportation" },
-    { "id": "car", "name": "Car/Vehicle", "description": "Private transport" },
-    { "id": "hotel", "name": "Hotel Room", "description": "Temporary accommodation" },
-    { "id": "balcony", "name": "Balcony", "description": "Outdoor private space" },
-    { "id": "throne_room", "name": "Throne Room", "description": "Royal/formal hall" },
-    { "id": "dungeon", "name": "Dungeon/Prison", "description": "Confined dark space" },
-    { "id": "battlefield", "name": "Battlefield", "description": "Combat zone" },
-    { "id": "spaceship", "name": "Spaceship", "description": "Space vessel interior" },
-    { "id": "tavern", "name": "Tavern/Inn", "description": "Fantasy establishment" }
+    {
+      "id": "home",
+      "name": "住宅 / 公寓",
+      "description": "私人的居家环境"
+    },
+    {
+      "id": "bedroom",
+      "name": "卧室",
+      "description": "私密的独处空间"
+    },
+    {
+      "id": "kitchen",
+      "name": "厨房",
+      "description": "准备食物或吃饭的地方"
+    },
+    {
+      "id": "office",
+      "name": "办公室 / 职场",
+      "description": "职业环境"
+    },
+    {
+      "id": "school",
+      "name": "学校 / 校园",
+      "description": "教学环境"
+    },
+    {
+      "id": "cafe",
+      "name": "咖啡馆",
+      "description": "舒适的公共餐饮场所"
+    },
+    {
+      "id": "restaurant",
+      "name": "餐厅",
+      "description": "用餐场所"
+    },
+    {
+      "id": "bar",
+      "name": "酒吧 / 夜店",
+      "description": "夜生活场所"
+    },
+    {
+      "id": "park",
+      "name": "公园 / 花园",
+      "description": "户外公共空间"
+    },
+    {
+      "id": "beach",
+      "name": "海滩",
+      "description": "海边"
+    },
+    {
+      "id": "forest",
+      "name": "森林",
+      "description": "自然荒野"
+    },
+    {
+      "id": "street",
+      "name": "城市街道",
+      "description": "城市公共区域"
+    },
+    {
+      "id": "alley",
+      "name": "小巷",
+      "description": "城市里的僻静角落"
+    },
+    {
+      "id": "rooftop",
+      "name": "屋顶",
+      "description": "视野开阔的高处"
+    },
+    {
+      "id": "library",
+      "name": "图书馆",
+      "description": "安静的学习场所"
+    },
+    {
+      "id": "gym",
+      "name": "健身房",
+      "description": "健身设施"
+    },
+    {
+      "id": "hospital",
+      "name": "医院",
+      "description": "医疗设施"
+    },
+    {
+      "id": "train",
+      "name": "火车 / 地铁",
+      "description": "公共交通工具"
+    },
+    {
+      "id": "car",
+      "name": "汽车 / 载具",
+      "description": "私人交通工具"
+    },
+    {
+      "id": "hotel",
+      "name": "酒店客房",
+      "description": "临时住宿地点"
+    },
+    {
+      "id": "balcony",
+      "name": "阳台",
+      "description": "私人的室外空间"
+    },
+    {
+      "id": "throne_room",
+      "name": "王座大厅",
+      "description": "正式的王室大厅"
+    },
+    {
+      "id": "dungeon",
+      "name": "地牢 / 监狱",
+      "description": "昏暗封闭的空间"
+    },
+    {
+      "id": "battlefield",
+      "name": "战场",
+      "description": "交战区域"
+    },
+    {
+      "id": "spaceship",
+      "name": "太空飞船",
+      "description": "飞船内部"
+    },
+    {
+      "id": "tavern",
+      "name": "酒馆 / 旅店",
+      "description": "奇幻世界里的营业场所"
+    }
   ],
   "positiveStoryBeats": [
-    "A shared laugh breaks the tension",
-    "An unexpected compliment catches them off guard",
-    "Their hands accidentally touch",
-    "A moment of genuine vulnerability",
-    "They discover a shared interest",
-    "One defends the other unexpectedly",
-    "A tender moment of care",
-    "Eye contact that lingers too long",
-    "An inside joke forms between them",
-    "One shows surprising kindness",
-    "They work together seamlessly",
-    "A comfortable silence settles between them",
-    "One remembers something important about the other",
-    "A genuine smile that reaches their eyes",
-    "They open up about something personal",
-    "An act of trust",
-    "Physical closeness that feels natural",
-    "They finish each other's sentences",
-    "One goes out of their way to help",
-    "A moment of playful teasing",
-    "Recognition of growth or change",
-    "An apology that's truly meant",
-    "Shared food or drink",
-    "A protective gesture",
-    "They notice small details about each other",
-    "A promise made and meant",
-    "Comfortable physical proximity",
-    "Genuine interest in their story",
-    "A moment of mutual understanding",
-    "They make each other feel seen"
+    "两人相视一笑，紧张气氛随之缓和",
+    "一句意外的赞美让人措手不及",
+    "两人的手不经意碰在一起",
+    "有人卸下防备，坦露脆弱",
+    "两人发现了共同的爱好",
+    "一方出人意料地替另一方说话",
+    "一个温柔体贴的片刻",
+    "两人对视的时间比平常更久",
+    "两人有了一个只有彼此懂的笑话",
+    "一方表现出令人意外的善意",
+    "两人配合得十分默契",
+    "两人安静地待在一起，丝毫不觉尴尬",
+    "一方记得关于另一方的重要小事",
+    "发自内心的笑意浮现在眼中",
+    "两人敞开心扉，谈起私事",
+    "一方用行动表达信任",
+    "两人自然而然地靠近",
+    "两人默契地接上彼此的话",
+    "一方费尽心思帮了另一方",
+    "两人俏皮地互相打趣",
+    "一方看到了另一方的成长或变化",
+    "有人真诚地道歉",
+    "两人分享食物或饮品",
+    "一方下意识护住另一方",
+    "两人留意到彼此身上的小细节",
+    "有人郑重许下承诺",
+    "两人靠得很近，也觉得自在",
+    "一方真心想听另一方的故事",
+    "两人有了心领神会的瞬间",
+    "两人都觉得自己被理解了"
   ],
   "negativeStoryBeats": [
-    "An awkward silence stretches between them",
-    "Old wounds resurface",
-    "Miscommunication leads to hurt feelings",
-    "One says something they regret",
-    "Jealousy rears its ugly head",
-    "A secret threatens to come out",
-    "They're interrupted at the worst moment",
-    "Pride prevents either from backing down",
-    "Past betrayal casts a shadow",
-    "External pressure strains their interaction",
-    "One feels inadequate or insecure",
-    "Expectations clash with reality",
-    "A lie is discovered",
-    "They disagree on something fundamental",
-    "Fear of rejection holds them back",
-    "Someone else's presence complicates things",
-    "Physical distance creates emotional distance",
-    "One is distracted by other concerns",
-    "A reminder of why they drifted apart",
-    "Unspoken feelings create tension",
-    "The timing feels all wrong",
-    "One is more invested than the other",
-    "Past trauma affects their reaction",
-    "They bring out each other's worst",
-    "A power imbalance becomes apparent",
-    "Cultural or social barriers emerge",
-    "One feels used or manipulated",
-    "Trust is tested",
-    "They want different things",
-    "An accusation hangs in the air"
+    "尴尬的沉默在两人之间持续",
+    "过往的伤痛再度浮现",
+    "沟通误会伤了感情",
+    "一方说出让自己后悔的话",
+    "嫉妒浮出水面",
+    "秘密眼看就要曝光",
+    "两人在最不该被打断的时候被打断",
+    "两人都碍于自尊而不肯让步",
+    "过去的背叛投下阴影",
+    "外部压力让相处变得紧张",
+    "一方感到自卑或不安",
+    "期望与现实发生冲突",
+    "一个谎言被揭穿",
+    "两人在根本问题上意见相左",
+    "害怕遭到拒绝，两人迟迟没有行动",
+    "第三人的出现让局面变复杂",
+    "空间上的距离变成了情感上的疏远",
+    "一方被别的心事分了神",
+    "一件事让两人想起当初疏远的原因",
+    "未说出口的感情使气氛紧绷",
+    "时机处处不对",
+    "一方比另一方投入得更多",
+    "过去的创伤影响了眼下的反应",
+    "两人激出了彼此最糟糕的一面",
+    "双方的权力不对等开始显现",
+    "文化或社会隔阂浮现",
+    "一方觉得自己被利用或操控",
+    "两人之间的信任受到考验",
+    "两人想要的东西不同",
+    "一句指责让气氛僵住"
   ],
   "greetingTones": [
-    { "id": "romantic", "name": "Romantic", "description": "Soft, tender, love-focused" },
-    { "id": "angsty", "name": "Angsty", "description": "Emotional pain, drama, intensity" },
-    { "id": "comedic", "name": "Comedic", "description": "Funny, light-hearted, humorous" },
-    { "id": "dark", "name": "Dark", "description": "Serious, grim, heavy themes" },
-    { "id": "mysterious", "name": "Mysterious", "description": "Suspenseful, secrets, intrigue" },
-    { "id": "fluffy", "name": "Fluffy", "description": "Sweet, wholesome, feel-good" },
-    { "id": "tense", "name": "Tense", "description": "High stakes, conflict, drama" },
-    { "id": "sensual", "name": "Sensual", "description": "Physically aware, charged" },
-    { "id": "melancholic", "name": "Melancholic", "description": "Bittersweet, nostalgic, sad" },
-    { "id": "action", "name": "Action-Packed", "description": "Fast-paced, exciting, dynamic" },
-    { "id": "slice_of_life", "name": "Slice of Life", "description": "Casual, everyday, realistic" },
-    { "id": "dramatic", "name": "Dramatic", "description": "Theatrical, intense emotions" }
+    {
+      "id": "romantic",
+      "name": "浪漫",
+      "description": "柔和温柔，以爱情为重心"
+    },
+    {
+      "id": "angsty",
+      "name": "压抑纠结",
+      "description": "情绪痛苦，戏剧张力强烈"
+    },
+    {
+      "id": "comedic",
+      "name": "喜剧",
+      "description": "轻松逗趣，带有幽默感"
+    },
+    {
+      "id": "dark",
+      "name": "黑暗",
+      "description": "严肃阴沉，涉及沉重主题"
+    },
+    {
+      "id": "mysterious",
+      "name": "神秘",
+      "description": "有悬念，暗藏秘密和算计"
+    },
+    {
+      "id": "fluffy",
+      "name": "温馨治愈",
+      "description": "甜蜜温馨，令人心情愉快"
+    },
+    {
+      "id": "tense",
+      "name": "紧张",
+      "description": "事关重大，矛盾一触即发"
+    },
+    {
+      "id": "sensual",
+      "name": "暧昧",
+      "description": "着重身体感受，气氛暧昧"
+    },
+    {
+      "id": "melancholic",
+      "name": "忧郁",
+      "description": "感伤怀旧，苦乐交织"
+    },
+    {
+      "id": "action",
+      "name": "动作感强",
+      "description": "节奏快，场面刺激，行动频繁"
+    },
+    {
+      "id": "slice_of_life",
+      "name": "日常",
+      "description": "自然随意，贴近日常生活"
+    },
+    {
+      "id": "dramatic",
+      "name": "戏剧化",
+      "description": "戏剧性强，情绪浓烈"
+    }
   ],
   "canonPremiseIdeas": [
-    { "id": "continuation", "name": "Story Continuation", "description": "Continue from where the first greeting left off, expanding on established events", "setup": "The interaction picks up shortly after their first meeting, with established rapport." },
-    { "id": "different_circumstances", "name": "Different Circumstances", "description": "Meeting under different circumstances within their established world", "setup": "An unexpected situation in their world brings them together in a new way." },
-    { "id": "mission_quest", "name": "Mission or Quest", "description": "An important mission or quest brings them together", "setup": "A shared goal or duty forces them to work together toward a common objective." },
-    { "id": "celebration", "name": "Celebration or Festival", "description": "A celebration or festival in their setting creates the meeting", "setup": "A festive event in their world provides the backdrop for this encounter." },
-    { "id": "crisis", "name": "World Crisis", "description": "A crisis threatens their world and brings them together", "setup": "Danger or disaster creates urgency, forcing unlikely allies together." },
-    { "id": "backstory_location", "name": "Significant Location", "description": "Exploring a location mentioned in their backstory", "setup": "A place significant to the character's past becomes the setting for this meeting." },
-    { "id": "past_confrontation", "name": "Facing the Past", "description": "A confrontation with their past that involves the user", "setup": "Ghosts from the character's history resurface, and the user is present for it." },
-    { "id": "training", "name": "Training Together", "description": "Training or practicing their skills together", "setup": "A session of skill development or sparring brings them into close contact." },
-    { "id": "obligation", "name": "Political Obligation", "description": "A political or social obligation forces interaction", "setup": "Duty or social expectations require them to interact formally." },
-    { "id": "recovery", "name": "Recovery", "description": "Recovering from a recent battle or hardship", "setup": "In the aftermath of difficulty, a moment of vulnerability brings them together." },
-    { "id": "secret_revealed", "name": "Secret Revealed", "description": "The user discovers one of the character's secrets", "setup": "A hidden truth about the character comes to light, changing everything." },
-    { "id": "power_shift", "name": "Power Shift", "description": "A change in status or power dynamics affects their relationship", "setup": "Circumstances have shifted who holds authority in their dynamic." }
+    {
+      "id": "continuation",
+      "name": "延续原剧情",
+      "description": "从原开场白结束的地方接下去，展开已有事件",
+      "setup": "故事从初次见面后不久接起，此时双方已经有了初步的默契。"
+    },
+    {
+      "id": "different_circumstances",
+      "name": "不同境遇",
+      "description": "在既有世界中的不同情境下见面",
+      "setup": "原作世界里出现了意外情况，两人以全新的方式相遇。"
+    },
+    {
+      "id": "mission_quest",
+      "name": "任务或旅程",
+      "description": "一项重要任务或旅程让两人相遇",
+      "setup": "共同目标或职责要求两人携手完成一件事。"
+    },
+    {
+      "id": "celebration",
+      "name": "庆典或节日",
+      "description": "原作世界的庆典或节日促成这次会面",
+      "setup": "原作世界里的一场庆典成为这次相遇的背景。"
+    },
+    {
+      "id": "crisis",
+      "name": "世界危机",
+      "description": "一场威胁世界的危机把两人带到一起",
+      "setup": "危险或灾难迫在眉睫，原本不太可能合作的两人只好联手。"
+    },
+    {
+      "id": "backstory_location",
+      "name": "重要地点",
+      "description": "探索角色背景中提到的地点",
+      "setup": "会面发生在对角色的过去别有意义的地方。"
+    },
+    {
+      "id": "past_confrontation",
+      "name": "直面过去",
+      "description": "用户人设卷入角色对自身过去的面对和抉择",
+      "setup": "角色往事中的阴影重新出现，用户人设亲眼见证。"
+    },
+    {
+      "id": "training",
+      "name": "一同训练",
+      "description": "一起训练或练习各自的技能",
+      "setup": "练习技能或切磋让双方近距离接触。"
+    },
+    {
+      "id": "obligation",
+      "name": "政治义务",
+      "description": "政治或社会义务迫使双方接触",
+      "setup": "职责或社交礼节要求双方进行正式接触。"
+    },
+    {
+      "id": "recovery",
+      "name": "休养恢复",
+      "description": "从近期的战斗或艰难处境中恢复",
+      "setup": "艰难时刻过后，袒露脆弱使两人更亲近。"
+    },
+    {
+      "id": "secret_revealed",
+      "name": "秘密揭晓",
+      "description": "用户人设得知了角色的一个秘密",
+      "setup": "关于角色的一项隐秘真相曝光，改变了一切。"
+    },
+    {
+      "id": "power_shift",
+      "name": "权力更迭",
+      "description": "地位或权力格局的变化影响双方关系",
+      "setup": "局势发生变化，双方关系中的主导地位不再由原先的人掌握。"
+    }
   ],
   "canonConflicts": [
-    { "id": "enemy_approach", "name": "Enemies Approach", "description": "A known enemy from the character's world draws near" },
-    { "id": "betrayal_revealed", "name": "Betrayal Revealed", "description": "Someone they trusted has been working against them" },
-    { "id": "moral_dilemma", "name": "Moral Dilemma", "description": "They face a choice that tests their values" },
-    { "id": "resource_scarce", "name": "Scarce Resources", "description": "They must compete or cooperate for something limited" },
-    { "id": "time_pressure", "name": "Time Running Out", "description": "A deadline or timer creates urgency" },
-    { "id": "identity_questioned", "name": "Identity Questioned", "description": "Who they are or their loyalties are called into question" },
-    { "id": "past_returns", "name": "Past Returns", "description": "Something from their history comes back to haunt them" },
-    { "id": "power_corrupts", "name": "Corruption Temptation", "description": "Power or an easier path tempts them astray" },
-    { "id": "sacrifice_needed", "name": "Sacrifice Required", "description": "Something precious must be given up" },
-    { "id": "trust_tested", "name": "Trust Tested", "description": "Their faith in each other faces a crucial test" }
+    {
+      "id": "enemy_approach",
+      "name": "敌人来袭",
+      "description": "角色世界里一个已知的敌人正在逼近"
+    },
+    {
+      "id": "betrayal_revealed",
+      "name": "背叛揭露",
+      "description": "受到信任的人暗地里一直在与他们作对"
+    },
+    {
+      "id": "moral_dilemma",
+      "name": "道德两难",
+      "description": "一个选择考验着他们的价值观"
+    },
+    {
+      "id": "resource_scarce",
+      "name": "资源短缺",
+      "description": "他们必须争夺或合作取得有限的资源"
+    },
+    {
+      "id": "time_pressure",
+      "name": "时间所剩无几",
+      "description": "截止期限或倒计时让事态更加紧迫"
+    },
+    {
+      "id": "identity_questioned",
+      "name": "身份遭到质疑",
+      "description": "身份或效忠的对象遭到质疑"
+    },
+    {
+      "id": "past_returns",
+      "name": "往事重来",
+      "description": "往事重新浮现，纠缠不休"
+    },
+    {
+      "id": "power_corrupts",
+      "name": "堕落的诱惑",
+      "description": "权力或更容易的道路诱使他们偏离正轨"
+    },
+    {
+      "id": "sacrifice_needed",
+      "name": "必须作出牺牲",
+      "description": "不得不放弃珍贵的东西"
+    },
+    {
+      "id": "trust_tested",
+      "name": "信任受到考验",
+      "description": "双方对彼此的信任迎来关键考验"
+    }
   ],
   "canonTensions": [
-    { "id": "hidden_agenda", "name": "Hidden Agenda", "description": "One party has motives they haven't revealed" },
-    { "id": "forbidden_knowledge", "name": "Forbidden Knowledge", "description": "Information that shouldn't be shared becomes relevant" },
-    { "id": "duty_vs_desire", "name": "Duty vs Desire", "description": "What they must do conflicts with what they want" },
-    { "id": "prophecy_fate", "name": "Prophecy or Fate", "description": "A prediction or destiny hangs over them" },
-    { "id": "class_barrier", "name": "Social Barrier", "description": "Their positions in society create obstacles" },
-    { "id": "unfinished_business", "name": "Unfinished Business", "description": "Something from the past remains unresolved" },
-    { "id": "outside_observer", "name": "Being Watched", "description": "Others are observing their interaction" },
-    { "id": "limited_time", "name": "Borrowed Time", "description": "Their time together is inherently limited" }
+    {
+      "id": "hidden_agenda",
+      "name": "暗藏目的",
+      "description": "一方藏着未曾透露的目的"
+    },
+    {
+      "id": "forbidden_knowledge",
+      "name": "禁忌知识",
+      "description": "不该外传的信息突然与现状有了关系"
+    },
+    {
+      "id": "duty_vs_desire",
+      "name": "责任与欲望",
+      "description": "不得不做的事与内心渴望发生冲突"
+    },
+    {
+      "id": "prophecy_fate",
+      "name": "预言或命运",
+      "description": "他们笼罩在某个预言或命运之下"
+    },
+    {
+      "id": "class_barrier",
+      "name": "社会隔阂",
+      "description": "不同的社会地位造成阻碍"
+    },
+    {
+      "id": "unfinished_business",
+      "name": "未了之事",
+      "description": "过去的一件事始终没有解决"
+    },
+    {
+      "id": "outside_observer",
+      "name": "遭到监视",
+      "description": "有人正在观察他们的互动"
+    },
+    {
+      "id": "limited_time",
+      "name": "争取来的时间",
+      "description": "两人共处的时间从一开始就很有限"
+    }
   ],
   "auPremiseIdeas": [
-    { "id": "coffee_shop", "name": "Coffee Shop Meeting", "description": "A chance encounter at a cozy café leads to conversation", "setup": "The familiar warmth of a coffee shop, the smell of fresh brews, and an unexpected meeting." },
-    { "id": "high_school", "name": "High School Reunion", "description": "Running into an old classmate years later", "setup": "Time has passed, but the recognition is instant. Old memories resurface." },
-    { "id": "new_coworkers", "name": "New Coworkers", "description": "Starting work at the same company creates daily interaction", "setup": "The professional environment masks the personal tension building between them." },
-    { "id": "neighbors", "name": "New Neighbors", "description": "Moving into adjacent apartments forces proximity", "setup": "Thin walls, shared spaces, and unavoidable encounters in the hallway." },
-    { "id": "dating_app", "name": "Dating App Match", "description": "An online match leads to a real meeting", "setup": "Profiles and messages gave hints, but meeting in person is different." },
-    { "id": "college", "name": "College Life", "description": "College roommates or classmates thrown together", "setup": "The chaos of academic life creates unexpected bonds and tensions." },
-    { "id": "mutual_friend", "name": "Friend's Party", "description": "A mutual friend's gathering introduces them", "setup": "Surrounded by people, but somehow they keep gravitating toward each other." },
-    { "id": "customer_employee", "name": "Customer Service", "description": "One serves, one is served, lines blur", "setup": "Professional courtesy masks growing personal interest." },
-    { "id": "stranded", "name": "Stranded Together", "description": "Circumstances trap them together temporarily", "setup": "No escape, no distractions, just each other and time to fill." },
-    { "id": "wedding", "name": "Wedding Guests", "description": "Attending the same wedding creates romantic atmosphere", "setup": "Love is in the air, alcohol flows freely, and inhibitions lower." },
-    { "id": "gym_regulars", "name": "Gym Regulars", "description": "Same workout schedule leads to familiarity", "setup": "Shared routines, stolen glances, and finally a conversation." },
-    { "id": "book_club", "name": "Book Club", "description": "Literary discussions reveal deeper connections", "setup": "What starts as discussing characters becomes discussing themselves." }
+    {
+      "id": "coffee_shop",
+      "name": "咖啡馆偶遇",
+      "description": "在舒适的咖啡馆偶遇，顺势聊了起来",
+      "setup": "咖啡馆里熟悉的暖意、新鲜咖啡的香气，还有一场意料之外的相遇。"
+    },
+    {
+      "id": "high_school",
+      "name": "高中同学聚会",
+      "description": "多年后碰到老同学",
+      "setup": "多年未见，却一眼认出对方，昔日记忆纷纷涌现。"
+    },
+    {
+      "id": "new_coworkers",
+      "name": "新同事",
+      "description": "进入同一家公司后每天都会接触",
+      "setup": "职业化的环境掩盖了两人私下不断升温的关系。"
+    },
+    {
+      "id": "neighbors",
+      "name": "新邻居",
+      "description": "搬进相邻公寓，不得不常打照面",
+      "setup": "墙很薄，两人共用一些空间，在走廊也总是撞见。"
+    },
+    {
+      "id": "dating_app",
+      "name": "交友软件配对",
+      "description": "网上配对成功，终于约到线下见面",
+      "setup": "个人资料和聊天透露了一些线索，但是见面仍然不同。"
+    },
+    {
+      "id": "college",
+      "name": "大学生活",
+      "description": "大学室友或同学因缘际会走到一起",
+      "setup": "忙乱的校园生活带来了意外的羁绊，也让关系变得复杂。"
+    },
+    {
+      "id": "mutual_friend",
+      "name": "朋友的派对",
+      "description": "共同朋友举办聚会，让两人相识",
+      "setup": "周围明明都是人，两人却总会被彼此吸引。"
+    },
+    {
+      "id": "customer_employee",
+      "name": "顾客与店员",
+      "description": "服务者与顾客的界线渐渐模糊",
+      "setup": "职业礼节掩藏着越来越强的私人兴趣。"
+    },
+    {
+      "id": "stranded",
+      "name": "一起受困",
+      "description": "意外情况让两人暂时无法分开",
+      "setup": "无处可去，也没有干扰，只剩彼此和需要打发的时间。"
+    },
+    {
+      "id": "wedding",
+      "name": "婚礼来宾",
+      "description": "同场婚礼为两人带来浪漫氛围",
+      "setup": "周遭满是浪漫气氛，酒杯不断斟满，两人也放下了拘谨。"
+    },
+    {
+      "id": "gym_regulars",
+      "name": "健身房常客",
+      "description": "锻炼时间重叠，两人逐渐熟络",
+      "setup": "重复出现的身影、悄悄投去的目光，终于换来一次交谈。"
+    },
+    {
+      "id": "book_club",
+      "name": "读书会",
+      "description": "聊文学时发现彼此有更深的共鸣",
+      "setup": "本来在聊书里的人物，谈着谈着聊到了他们自己。"
+    }
   ],
   "nsfwPremiseIdeas": [
-    { "id": "tension_breaks", "name": "Tension Finally Breaks", "description": "Built-up tension from arguments or proximity finally snaps", "setup": "The air has been electric between them for too long. Something has to give." },
-    { "id": "alone_first_time", "name": "Finally Alone", "description": "The first time with true privacy and no interruptions", "setup": "No witnesses, no expectations, just the two of them and what they've been avoiding." },
-    { "id": "confession", "name": "After the Confession", "description": "Words have been spoken, feelings admitted, now what?", "setup": "The truth is out. Hearts are racing. The next move will change everything." },
-    { "id": "reunion", "name": "Reunion", "description": "Meeting again after time apart intensifies everything", "setup": "Distance made the heart grow fonder. Now distance is gone." },
-    { "id": "dare_game", "name": "Game Gone Too Far", "description": "What started as a game or dare crosses lines", "setup": "It was supposed to be innocent fun. It's not innocent anymore." },
-    { "id": "comfort", "name": "Comfort in Vulnerability", "description": "Emotional openness leads to physical closeness", "setup": "Tears have been shed, walls have come down, and comfort takes a new form." },
-    { "id": "morning_after", "name": "The Morning After", "description": "Waking up together, dealing with what happened", "setup": "Sunlight through curtains, tangled sheets, and the question: what now?" },
-    { "id": "late_night", "name": "Late Night Visit", "description": "An unexpected knock at the door after midnight", "setup": "Sleep was impossible anyway. This visit makes it official." },
-    { "id": "rain_shelter", "name": "Caught in the Rain", "description": "Seeking shelter leads to seeking warmth", "setup": "Wet clothes, shared body heat, and the sound of rain on windows." },
-    { "id": "forbidden", "name": "Forbidden Desire", "description": "Acting on feelings they shouldn't have", "setup": "They know this is wrong. They don't care anymore." },
-    { "id": "dream_reality", "name": "Dream Becomes Reality", "description": "Fantasy finally becomes real", "setup": "They've imagined this so many times. Reality is better." },
-    { "id": "jealousy", "name": "Jealousy-Fueled", "description": "Possessive feelings drive passionate action", "setup": "Seeing them with someone else was unbearable. Time to claim what's theirs." }
+    {
+      "id": "tension_breaks",
+      "name": "紧绷的气氛终于爆发",
+      "description": "争执或朝夕相处积攒的张力终于爆发",
+      "setup": "两人之间的气氛已经紧绷了很久，总有一方要先打破沉默。"
+    },
+    {
+      "id": "alone_first_time",
+      "name": "终于独处",
+      "description": "第一次真正有机会不受打扰地独处",
+      "setup": "没有旁观者，也没有预设，只有他们两人及一直在回避的感情。"
+    },
+    {
+      "id": "confession",
+      "name": "告白之后",
+      "description": "心里话已经说出口，接下来该怎么办？",
+      "setup": "真心已经坦白，两人心跳加速，接下来的举动将改变一切。"
+    },
+    {
+      "id": "reunion",
+      "name": "重逢",
+      "description": "分别后的再次相遇让一切感受更强烈",
+      "setup": "分开让思念加深，如今两人终于没有距离。"
+    },
+    {
+      "id": "dare_game",
+      "name": "游戏过了头",
+      "description": "一场游戏或打赌越过了原先的界线",
+      "setup": "本来只是个无伤大雅的玩笑，渐渐有了不同的意味。"
+    },
+    {
+      "id": "comfort",
+      "name": "脆弱中的慰藉",
+      "description": "袒露感情之后，两人自然地靠近",
+      "setup": "流过泪，也卸下了心防，安慰随之有了新的方式。"
+    },
+    {
+      "id": "morning_after",
+      "name": "第二天早晨",
+      "description": "醒来发现彼此就在身边，还要面对已经发生的事",
+      "setup": "阳光透过窗帘，床单乱作一团。两人开始思考下一步怎么办。"
+    },
+    {
+      "id": "late_night",
+      "name": "深夜来访",
+      "description": "午夜之后，门外响起出乎意料的敲门声",
+      "setup": "原本就睡不着，这次造访让一切有了明说的机会。"
+    },
+    {
+      "id": "rain_shelter",
+      "name": "雨中受困",
+      "description": "本是想找个地方躲雨，最终走向了彼此的温暖",
+      "setup": "打湿的衣服，靠在一起分享的体温，还有雨点敲打窗户的声音。"
+    },
+    {
+      "id": "forbidden",
+      "name": "禁忌欲望",
+      "description": "两人终于按本不该有的感情行事",
+      "setup": "两人知道这段感情不该发生，但已经顾不了那么多。"
+    },
+    {
+      "id": "dream_reality",
+      "name": "梦想成真",
+      "description": "想象中的一切终于变为现实",
+      "setup": "这一刻想象过很多次，现实比想象中更让人动心。"
+    },
+    {
+      "id": "jealousy",
+      "name": "嫉妒点燃情绪",
+      "description": "占有欲促使角色冲动地表达感情",
+      "setup": "看到对方与别人亲近让人难以忍受，于是决定把在意说出口。"
+    }
   ],
   "nsfwTones": [
-    { "id": "passionate", "name": "Passionate", "description": "Intense, urgent, consuming desire" },
-    { "id": "tender", "name": "Tender", "description": "Gentle, loving, emotionally intimate" },
-    { "id": "playful", "name": "Playful", "description": "Teasing, fun, light-hearted seduction" },
-    { "id": "dominant", "name": "Dominant", "description": "Taking control, commanding presence" },
-    { "id": "submissive", "name": "Submissive", "description": "Yielding, trusting, giving control" },
-    { "id": "desperate", "name": "Desperate", "description": "Needy, urgent, can't-hold-back" },
-    { "id": "slow_burn", "name": "Slow Burn", "description": "Building gradually, savoring every moment" },
-    { "id": "rough", "name": "Rough", "description": "Intense physical passion, primal" },
-    { "id": "sweet", "name": "Sweet", "description": "Innocent, first-time energy, nervous excitement" },
-    { "id": "possessive", "name": "Possessive", "description": "Claiming, marking, mine-and-mine-alone" }
+    {
+      "id": "passionate",
+      "name": "热烈",
+      "description": "强烈而急切，感情席卷一切"
+    },
+    {
+      "id": "tender",
+      "name": "温柔",
+      "description": "轻柔体贴，强调情感上的亲近"
+    },
+    {
+      "id": "playful",
+      "name": "俏皮",
+      "description": "爱逗人，带着轻松有趣的暧昧"
+    },
+    {
+      "id": "dominant",
+      "name": "主导",
+      "description": "主动掌握节奏，带有强势气场"
+    },
+    {
+      "id": "submissive",
+      "name": "顺从",
+      "description": "愿意信任对方，交出主动权"
+    },
+    {
+      "id": "desperate",
+      "name": "急切",
+      "description": "渴望回应，几乎无法克制"
+    },
+    {
+      "id": "slow_burn",
+      "name": "慢热",
+      "description": "循序渐进，细细品味每个瞬间"
+    },
+    {
+      "id": "rough",
+      "name": "激烈",
+      "description": "浓烈而直接，带着原始的热情"
+    },
+    {
+      "id": "sweet",
+      "name": "甜蜜",
+      "description": "青涩纯真，夹杂初次体验的紧张与兴奋"
+    },
+    {
+      "id": "possessive",
+      "name": "占有欲强",
+      "description": "强调独占，难以容忍分享"
+    }
   ],
   "booruTagMappings": {
     "genders": {
@@ -683,7 +2035,12 @@
       "Short (5'0\"-5'4\" / 152-163cm)": "short",
       "Average (5'5\"-5'9\" / 165-175cm)": "",
       "Tall (5'10\"-6'2\" / 178-188cm)": "tall",
-      "Very Tall (6'3\"+ / 190cm+)": "very tall, towering"
+      "Very Tall (6'3\"+ / 190cm+)": "very tall, towering",
+      "很矮（低于 152 厘米）": "short, petite",
+      "较矮（152–163 厘米）": "short",
+      "中等（165–175 厘米）": "",
+      "较高（178–188 厘米）": "tall",
+      "很高（190 厘米以上）": "very tall, towering"
     },
     "bodyTypes": {
       "Slender": "slim, slender body",
@@ -699,7 +2056,21 @@
       "Broad-shouldered": "broad shoulders",
       "Lean": "lean body",
       "Heavyset": "chubby, plump",
-      "Toned": "toned body, fit"
+      "Toned": "toned body, fit",
+      "纤细": "slim, slender body",
+      "健美": "athletic, toned body, fit",
+      "曲线明显": "curvy, wide hips",
+      "肌肉发达": "muscular, abs, toned arms",
+      "匀称": "average body",
+      "娇小": "petite, small frame",
+      "敦实": "stocky build",
+      "修长柔韧": "lithe, flexible",
+      "丰腴": "voluptuous, large breasts, wide hips",
+      "精瘦结实": "thin, wiry",
+      "宽肩": "broad shoulders",
+      "瘦削": "lean body",
+      "壮实": "chubby, plump",
+      "线条紧实": "toned body, fit"
     },
     "hairColors": {
       "Black": "black hair",
@@ -720,7 +2091,26 @@
       "Pink": "pink hair",
       "Green": "green hair",
       "Teal": "teal hair, aqua hair",
-      "Multicolored": "multicolored hair, gradient hair"
+      "Multicolored": "multicolored hair, gradient hair",
+      "黑色": "black hair",
+      "深棕色": "dark brown hair",
+      "棕色": "brown hair",
+      "浅棕色": "light brown hair",
+      "赤褐色": "auburn hair, red-brown hair",
+      "铜色": "copper hair, orange hair",
+      "红色": "red hair",
+      "草莓金": "strawberry blonde, pink-blonde hair",
+      "金色": "blonde hair",
+      "铂金色": "platinum blonde hair, white-blonde hair",
+      "银色": "silver hair, grey hair",
+      "灰色": "grey hair",
+      "白色": "white hair",
+      "蓝色": "blue hair",
+      "紫色": "purple hair",
+      "粉色": "pink hair",
+      "绿色": "green hair",
+      "蓝绿色": "teal hair, aqua hair",
+      "多色": "multicolored hair, gradient hair"
     },
     "hairTypes": {
       "Long and straight": "long hair, straight hair",
@@ -740,7 +2130,25 @@
       "Wild and untamed": "messy hair, wild hair",
       "Shaved": "bald, shaved head",
       "Dreadlocks": "dreadlocks",
-      "Twin tails": "twintails"
+      "Twin tails": "twintails",
+      "长直发": "long hair, straight hair",
+      "长波浪发": "long hair, wavy hair",
+      "长卷发": "long hair, curly hair",
+      "中长层次发": "medium hair, layered hair",
+      "整齐短发": "short hair, neat hair",
+      "凌乱短发": "short hair, messy hair",
+      "精灵短发": "pixie cut, very short hair",
+      "波波头": "bob cut, chin-length hair",
+      "编发": "braid, braided hair",
+      "马尾": "ponytail",
+      "发髻": "hair bun",
+      "莫霍克发型": "mohawk",
+      "铲青发型": "undercut",
+      "大背头": "slicked-back hair",
+      "蓬乱发型": "messy hair, wild hair",
+      "剃光": "bald, shaved head",
+      "脏辫": "dreadlocks",
+      "双马尾": "twintails"
     },
     "clothingStyles": {
       "Casual streetwear": "casual clothes, hoodie, jeans",
@@ -753,7 +2161,121 @@
       "Mage's robes": "robe, wizard robe, magical clothes",
       "Sleek bodysuit": "bodysuit, tight suit, futuristic clothes",
       "Cyberpunk techwear": "cyberpunk, techwear, neon accents",
-      "Military uniform": "military uniform, soldier outfit"
+      "Military uniform": "military uniform, soldier outfit",
+      "休闲街头风": "casual clothes, hoodie, jeans",
+      "商务正装": "suit, formal wear, business attire",
+      "商务休闲": "smart casual, collared shirt",
+      "哥特 / 另类": "gothic, black clothes, dark fashion",
+      "运动风": "sportswear, athletic wear",
+      "骑士盔甲": "armor, knight, plate armor",
+      "游侠皮装": "leather armor, ranger outfit",
+      "法师长袍": "robe, wizard robe, magical clothes",
+      "流线型紧身衣": "bodysuit, tight suit, futuristic clothes",
+      "军服": "military uniform, soldier outfit",
+      "赛博朋克机能服": "cyberpunk, techwear, neon accents"
     }
+  },
+  "imagePromptEnglish": {
+    "很矮（低于 152 厘米）": "Very Short (under 5'0\" / 152cm)",
+    "较矮（152–163 厘米）": "Short (5'0\"-5'4\" / 152-163cm)",
+    "中等（165–175 厘米）": "Average (5'5\"-5'9\" / 165-175cm)",
+    "较高（178–188 厘米）": "Tall (5'10\"-6'2\" / 178-188cm)",
+    "很高（190 厘米以上）": "Very Tall (6'3\"+ / 190cm+)",
+    "纤细": "Slender",
+    "健美": "Athletic",
+    "曲线明显": "Curvy",
+    "肌肉发达": "Muscular",
+    "匀称": "Average",
+    "娇小": "Petite",
+    "敦实": "Stocky",
+    "修长柔韧": "Lithe",
+    "丰腴": "Voluptuous",
+    "精瘦结实": "Wiry",
+    "宽肩": "Broad-shouldered",
+    "瘦削": "Lean",
+    "壮实": "Heavyset",
+    "线条紧实": "Toned",
+    "黑色": "Black",
+    "深棕色": "Dark Brown",
+    "棕色": "Brown",
+    "浅棕色": "Light Brown",
+    "赤褐色": "Auburn",
+    "铜色": "Copper",
+    "红色": "Red",
+    "草莓金": "Strawberry Blonde",
+    "金色": "Blonde",
+    "铂金色": "Platinum Blonde",
+    "银色": "Silver",
+    "灰色": "Gray",
+    "白色": "White",
+    "蓝色": "Blue",
+    "紫色": "Purple",
+    "粉色": "Pink",
+    "绿色": "Green",
+    "蓝绿色": "Teal",
+    "多色": "Multicolored",
+    "长直发": "Long and straight",
+    "长波浪发": "Long and wavy",
+    "长卷发": "Long and curly",
+    "中长层次发": "Medium length, layered",
+    "整齐短发": "Short and neat",
+    "凌乱短发": "Short and messy",
+    "精灵短发": "Pixie cut",
+    "波波头": "Bob cut",
+    "编发": "Braided",
+    "马尾": "In a ponytail",
+    "发髻": "In a bun",
+    "莫霍克发型": "Mohawk",
+    "铲青发型": "Undercut",
+    "大背头": "Slicked back",
+    "蓬乱发型": "Wild and untamed",
+    "剃光": "Shaved",
+    "脏辫": "Dreadlocks",
+    "双马尾": "Twin tails",
+    "休闲街头风": "Casual streetwear",
+    "商务正装": "Business professional",
+    "商务休闲": "Smart casual",
+    "波西米亚 / 艺术风": "Bohemian/Artistic",
+    "哥特 / 另类": "Gothic/Alternative",
+    "运动风": "Sporty/Athletic",
+    "学院风": "Preppy",
+    "极简风": "Minimalist",
+    "复古风": "Vintage/Retro",
+    "朋克风": "Punk",
+    "颓废摇滚风": "Grunge",
+    "优雅礼服": "Elegant/Formal",
+    "文艺潮流风": "Hipster",
+    "军装风": "Military-inspired",
+    "舒适休闲": "Cozy/Comfortable",
+    "骑士盔甲": "Knight's armor",
+    "游侠皮装": "Leather ranger gear",
+    "法师长袍": "Mage's robes",
+    "贵族华服": "Noble finery",
+    "平民衣着": "Peasant clothing",
+    "精灵服饰": "Elven attire",
+    "矮人服饰": "Dwarven garb",
+    "刺客皮衣": "Assassin's leathers",
+    "德鲁伊自然风服装": "Druid's natural garb",
+    "吟游诗人演出服": "Bardic performer outfit",
+    "僧侣简袍": "Monk's simple robes",
+    "海盗装束": "Pirate garb",
+    "部族战士服饰": "Tribal warrior attire",
+    "女巫 / 术士法衣": "Witch/Warlock vestments",
+    "王室礼服": "Royal regalia",
+    "流线型紧身衣": "Sleek bodysuit",
+    "军服": "Military uniform",
+    "实验室白大褂": "Lab coat/Scientific",
+    "赛博朋克机能服": "Cyberpunk techwear",
+    "太空飞行服": "Space pilot suit",
+    "机甲驾驶装备": "Mech pilot gear",
+    "企业高管装": "Corporate executive",
+    "街头跑者服": "Street runner outfit",
+    "动力装甲": "Power armor",
+    "医护工作服": "Medical scrubs",
+    "工程连体服": "Engineering coveralls",
+    "潜行渗透服": "Stealth infiltrator suit",
+    "未来贵族时装": "Noble future fashion",
+    "废土求生装备": "Wasteland survivor gear",
+    "仿生人机体": "Android chassis"
   }
 }

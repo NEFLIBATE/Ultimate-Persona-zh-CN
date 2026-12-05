@@ -1,87 +1,87 @@
-<div class="up-settings-container">
+<div class="up-settings-container" lang="zh-Hans">
     <div class="up-settings-header">
-        <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Ultimate Persona Settings</h2>
-        <p class="up-settings-subtitle">Customize your persona generation experience</p>
+        <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Ultimate Persona 设置</h2>
+        <p class="up-settings-subtitle">设置用户人设生成选项</p>
     </div>
 
     <div class="up-settings-tabs">
         <button class="up-settings-tab active" data-tab="general">
-            <i class="fa-solid fa-sliders"></i> General
+            <i class="fa-solid fa-sliders"></i> 常规
         </button>
         <button class="up-settings-tab" data-tab="prompts">
-            <i class="fa-solid fa-message"></i> Prompts
+            <i class="fa-solid fa-message"></i> 提示词
         </button>
         <button class="up-settings-tab" data-tab="templates">
-            <i class="fa-solid fa-bookmark"></i> Templates
+            <i class="fa-solid fa-bookmark"></i> 模板
         </button>
         <button class="up-settings-tab" data-tab="history">
-            <i class="fa-solid fa-clock-rotate-left"></i> History
+            <i class="fa-solid fa-clock-rotate-left"></i> 历史
         </button>
         <button class="up-settings-tab" data-tab="personas">
-            <i class="fa-solid fa-users"></i> Manage Personas
+            <i class="fa-solid fa-users"></i> 管理用户人设
         </button>
     </div>
 
     <!-- General Settings Tab -->
     <div class="up-settings-panel active" data-panel="general">
         <div class="up-settings-section">
-            <h3><i class="fa-solid fa-gear"></i> Default Settings</h3>
+            <h3><i class="fa-solid fa-gear"></i> 默认设置</h3>
             
             <div class="up-setting-row">
-                <label>Default Plot Mode</label>
+                <label>默认剧情模式</label>
                 <select id="up_default_plot_mode" class="up-select">
-                    <option value="canon">Canon Integration</option>
-                    <option value="au">Alternate Universe</option>
-                    <option value="nsfw">NSFW Focus</option>
+                    <option value="canon">融入原作世界观</option>
+                    <option value="au">平行世界</option>
+                    <option value="nsfw">成人向</option>
                 </select>
             </div>
 
             <div class="up-setting-row">
-                <label>Default Narration Style</label>
+                <label>默认叙事视角</label>
                 <select id="up_default_narration" class="up-select">
-                    <option value="mixed">Mixed/Natural</option>
-                    <option value="first">First Person</option>
-                    <option value="second">Second Person</option>
-                    <option value="third">Third Person</option>
+                    <option value="mixed">自然混合</option>
+                    <option value="first">第一人称</option>
+                    <option value="second">第二人称</option>
+                    <option value="third">第三人称</option>
                 </select>
             </div>
 
             <div class="up-setting-row">
-                <label>Default Setting/Era</label>
+                <label>默认背景 / 时代</label>
                 <select id="up_default_setting" class="up-select">
-                    <option value="modern">Modern</option>
-                    <option value="fantasy">Fantasy</option>
-                    <option value="scifi">Sci-Fi</option>
+                    <option value="modern">现代</option>
+                    <option value="fantasy">奇幻</option>
+                    <option value="scifi">科幻</option>
                 </select>
             </div>
 
             <div class="up-setting-row">
-                <label>Number of Traits to Generate</label>
+                <label>生成特质的数量</label>
                 <input type="number" id="up_trait_count" class="up-input" min="3" max="10" value="6">
             </div>
 
             <div class="up-setting-row">
-                <label>Number of Plot Hooks to Generate</label>
+                <label>生成剧情引子的数量</label>
                 <input type="number" id="up_hook_count" class="up-input" min="2" max="8" value="4">
             </div>
 
         </div>
 
         <div class="up-settings-section">
-            <h3><i class="fa-solid fa-paintbrush"></i> Visual Options</h3>
+            <h3><i class="fa-solid fa-paintbrush"></i> 界面选项</h3>
             
             <div class="up-setting-row up-setting-toggle">
-                <label>Enable Animations</label>
+                <label>启用动画</label>
                 <input type="checkbox" id="up_enable_animations" checked>
             </div>
 
             <div class="up-setting-row up-setting-toggle">
-                <label>Show Confetti on Completion</label>
+                <label>完成时显示彩纸动画</label>
                 <input type="checkbox" id="up_enable_confetti" checked>
             </div>
 
             <div class="up-setting-row up-setting-toggle">
-                <label>Auto-scroll Carousel to Selected</label>
+                <label>滚动至选中的卡片</label>
                 <input type="checkbox" id="up_auto_scroll" checked>
             </div>
         </div>
@@ -90,30 +90,30 @@
     <!-- Prompts Tab -->
     <div class="up-settings-panel" data-panel="prompts">
         <div class="up-settings-section">
-            <h3><i class="fa-solid fa-robot"></i> AI Prompts</h3>
-            <p class="up-settings-info">Customize the prompts used for AI generation. Use placeholders like {{char_name}}, {{persona_name}}, etc.</p>
+            <h3><i class="fa-solid fa-robot"></i> AI 提示词</h3>
+            <p class="up-settings-info">自定义 AI 生成所用的提示词。可使用 {{char_name}}、{{persona_name}} 等占位符。</p>
 
             <div class="up-prompt-group">
-                <label>Persona Generation Prompt</label>
+                <label>人设生成提示词</label>
                 <textarea id="up_persona_prompt" class="up-textarea up-prompt-textarea" rows="8"></textarea>
                 <button class="up-btn up-btn-small up-btn-outline" id="up_reset_persona_prompt">
-                    <i class="fa-solid fa-rotate-left"></i> Reset to Default
+                    <i class="fa-solid fa-rotate-left"></i> 恢复默认
                 </button>
             </div>
 
             <div class="up-prompt-group">
-                <label>Plot Hooks Prompt</label>
+                <label>剧情引子提示词</label>
                 <textarea id="up_hooks_prompt" class="up-textarea up-prompt-textarea" rows="6"></textarea>
                 <button class="up-btn up-btn-small up-btn-outline" id="up_reset_hooks_prompt">
-                    <i class="fa-solid fa-rotate-left"></i> Reset to Default
+                    <i class="fa-solid fa-rotate-left"></i> 恢复默认
                 </button>
             </div>
 
             <div class="up-prompt-group">
-                <label>Greeting Generation Prompt</label>
+                <label>开场白生成提示词</label>
                 <textarea id="up_greeting_prompt" class="up-textarea up-prompt-textarea" rows="6"></textarea>
                 <button class="up-btn up-btn-small up-btn-outline" id="up_reset_greeting_prompt">
-                    <i class="fa-solid fa-rotate-left"></i> Reset to Default
+                    <i class="fa-solid fa-rotate-left"></i> 恢复默认
                 </button>
             </div>
         </div>
@@ -122,33 +122,33 @@
     <!-- Templates Tab -->
     <div class="up-settings-panel" data-panel="templates">
         <div class="up-settings-section">
-            <h3><i class="fa-solid fa-bookmark"></i> Saved Templates</h3>
-            <p class="up-settings-info">Save and reuse trait combinations for quick persona creation.</p>
+            <h3><i class="fa-solid fa-bookmark"></i> 已保存的模板</h3>
+            <p class="up-settings-info">保存并复用特质组合，快速创建用户人设。</p>
 
             <div class="up-templates-list" id="up_templates_list">
                 <div class="up-empty-state">
                     <i class="fa-solid fa-bookmark"></i>
-                    <p>No templates saved yet</p>
-                    <span>Create a persona and save it as a template!</span>
+                    <p>暂无已保存的模板</p>
+                    <span>创建用户人设后即可保存为模板！</span>
                 </div>
             </div>
 
             <div class="up-template-create">
-                <h4><i class="fa-solid fa-plus"></i> Create New Template</h4>
+                <h4><i class="fa-solid fa-plus"></i> 创建新模板</h4>
                 <div class="up-form-row">
-                    <input type="text" id="up_new_template_name" class="up-input" placeholder="Template name...">
+                    <input type="text" id="up_new_template_name" class="up-input" placeholder="模板名称……">
                 </div>
                 <div class="up-form-row">
-                    <input type="text" id="up_new_template_vibe" class="up-input" placeholder="Vibe description...">
+                    <input type="text" id="up_new_template_vibe" class="up-input" placeholder="气质描述……">
                 </div>
                 <div class="up-form-row">
-                    <input type="text" id="up_new_template_positive" class="up-input" placeholder="Positive traits (comma separated)...">
+                    <input type="text" id="up_new_template_positive" class="up-input" placeholder="优点（用逗号分隔）……">
                 </div>
                 <div class="up-form-row">
-                    <input type="text" id="up_new_template_negative" class="up-input" placeholder="Negative traits (comma separated)...">
+                    <input type="text" id="up_new_template_negative" class="up-input" placeholder="缺点（用逗号分隔）……">
                 </div>
                 <button class="up-btn up-btn-primary" id="up_save_new_template">
-                    <i class="fa-solid fa-save"></i> Save Template
+                    <i class="fa-solid fa-save"></i> 保存模板
                 </button>
             </div>
         </div>
@@ -157,23 +157,23 @@
     <!-- History Tab -->
     <div class="up-settings-panel" data-panel="history">
         <div class="up-settings-section">
-            <h3><i class="fa-solid fa-clock-rotate-left"></i> Creation History</h3>
-            <p class="up-settings-info">View personas you've created with Ultimate Persona.</p>
+            <h3><i class="fa-solid fa-clock-rotate-left"></i> 创建历史</h3>
+            <p class="up-settings-info">查看通过 Ultimate Persona 创建的用户人设。</p>
 
             <div class="up-history-actions">
                 <button class="up-btn up-btn-outline up-btn-small" id="up_export_history">
-                    <i class="fa-solid fa-download"></i> Export History
+                    <i class="fa-solid fa-download"></i> 导出历史
                 </button>
                 <button class="up-btn up-btn-outline up-btn-small up-btn-danger" id="up_clear_history">
-                    <i class="fa-solid fa-trash"></i> Clear History
+                    <i class="fa-solid fa-trash"></i> 清空历史
                 </button>
             </div>
 
             <div class="up-history-list" id="up_history_list">
                 <div class="up-empty-state">
                     <i class="fa-solid fa-clock-rotate-left"></i>
-                    <p>No history yet</p>
-                    <span>Create your first persona to see it here!</span>
+                    <p>暂无历史</p>
+                    <span>首次创建的用户人设会显示在这里。</span>
                 </div>
             </div>
         </div>
@@ -182,23 +182,23 @@
     <!-- Manage Personas Tab -->
     <div class="up-settings-panel" data-panel="personas">
         <div class="up-settings-section">
-            <h3><i class="fa-solid fa-users"></i> Persona Manager</h3>
-            <p class="up-settings-info">Manage and bulk delete your SillyTavern personas.</p>
+            <h3><i class="fa-solid fa-users"></i> 用户人设管理</h3>
+            <p class="up-settings-info">管理和批量删除 SillyTavern 用户人设。</p>
 
             <div class="up-persona-manager-actions">
                 <div class="up-search-box">
                     <i class="fa-solid fa-search"></i>
-                    <input type="text" id="up_persona_search" class="up-input" placeholder="Search personas...">
+                    <input type="text" id="up_persona_search" class="up-input" placeholder="搜索用户人设……">
                 </div>
                 <div class="up-bulk-actions">
                     <button class="up-btn up-btn-outline up-btn-small" id="up_select_all_personas">
-                        <i class="fa-solid fa-check-double"></i> Select All
+                        <i class="fa-solid fa-check-double"></i> 全选
                     </button>
                     <button class="up-btn up-btn-outline up-btn-small" id="up_deselect_all_personas">
-                        <i class="fa-solid fa-square"></i> Deselect All
+                        <i class="fa-solid fa-square"></i> 取消全选
                     </button>
                     <button class="up-btn up-btn-danger up-btn-small" id="up_delete_selected_personas" disabled>
-                        <i class="fa-solid fa-trash"></i> Delete Selected (<span id="up_selected_count">0</span>)
+                        <i class="fa-solid fa-trash"></i> 删除选中项（<span id="up_selected_count">0</span>）
                     </button>
                 </div>
             </div>
@@ -206,7 +206,7 @@
             <div class="up-persona-grid" id="up_persona_grid">
                 <div class="up-loading">
                     <i class="fa-solid fa-spinner fa-spin"></i>
-                    <p>Loading personas...</p>
+                    <p>正在加载用户人设……</p>
                 </div>
             </div>
         </div>
@@ -215,13 +215,13 @@
     <!-- Greeting Library (if we have greetings) -->
     <div class="up-settings-panel" data-panel="greetings" style="display: none;">
         <div class="up-settings-section">
-            <h3><i class="fa-solid fa-message"></i> Greeting Library</h3>
-            <p class="up-settings-info">View greetings you've added to characters.</p>
+            <h3><i class="fa-solid fa-message"></i> 开场白资料库</h3>
+            <p class="up-settings-info">查看已添加到角色卡的开场白。</p>
 
             <div class="up-greeting-library" id="up_greeting_library">
                 <div class="up-empty-state">
                     <i class="fa-solid fa-message"></i>
-                    <p>No greetings tracked yet</p>
+                    <p>暂无开场白记录</p>
                 </div>
             </div>
         </div>
@@ -229,10 +229,10 @@
 
     <div class="up-settings-footer">
         <button class="up-btn up-btn-secondary" id="up_close_settings">
-            <i class="fa-solid fa-times"></i> Close
+            <i class="fa-solid fa-times"></i> 关闭
         </button>
         <button class="up-btn up-btn-primary" id="up_save_settings">
-            <i class="fa-solid fa-save"></i> Save Settings
+            <i class="fa-solid fa-save"></i> 保存设置
         </button>
     </div>
 </div>

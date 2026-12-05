@@ -1,192 +1,38 @@
-# Ultimate-Persona
-Ultimate Persona is an all-in-one persona generator and plot hook creator for SillyTavern. It uses pre-existing character cards to shape a character that matches your RP, and is perfect for sessions where you want to be lazy and use impersonate. 
+# Ultimate Persona 简体中文版
 
-# ✨ Ultimate Persona Generator
+Ultimate Persona 是一个 SillyTavern 扩展，可根据角色卡创建与你的角色扮演相匹配的用户人设，也可以独立生成用户人设、构思剧情引子，并把开场白保存为角色卡的备用开场白。
 
-> Create rich, detailed personas for SillyTavern with AI-powered assistance
+## 安装
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![SillyTavern](https://img.shields.io/badge/SillyTavern-Compatible-green)
+1. 将 ZIP 解压到 SillyTavern 的 `public/scripts/extensions/third-party/` 目录。
+2. 确认完整路径下可以直接找到 `SillyTavern/public/scripts/extensions/third-party/Ultimate-Persona/manifest.json`。
+3. 重启 SillyTavern 并刷新页面，在用户人设选择区附近找到 ✨ 魔杖。如果已安装原版，先把原扩展文件夹移出 `third-party`，再放入中文版。中文版沿用原版的扩展设置键，已有设置、自定义提示词、模板和历史记录可继续使用。
+4. 使用 AI 生成前，请在 SillyTavern 中连接一个可用的模型。
 
-## 🎯 Overview
+## 操作入口
 
-Ultimate Persona Generator is a comprehensive extension for SillyTavern that helps you create detailed, consistent personas through an intuitive wizard interface. Whether you're building a persona based on an existing character card or creating a standalone character from scratch, this extension guides you through every step.
+| 操作 | 打开 |
+| --- | --- |
+| 单击魔杖 | 根据角色卡创建用户人设 |
+| Shift + 单击 | 设置 |
+| 右键或 Ctrl / Command + 单击 | 快捷菜单，包含独立人设、备用开场白和最近创建的人设 |
 
----
+## 主要功能
 
-## ✨ Features
+- **角色卡向导**：选择角色后，设置身份、外貌、性格和背景，选择互补或冲突的关系，生成剧情引子，审核人设并选择是否创建备用开场白。
+- **独立人设**：无需角色卡，使用精简向导创建原创人设。
+- **开场白向导**：为角色创建备用开场白，也可选择让现有用户人设出场。支持原作世界观、平行世界和浪漫场景，可调整叙事视角、语气、篇幅和出镜程度，并润色场景描写与对白。
+- **离线预设**：用户人设气质、优点与缺点、职业、服装、背景、关系、地点和剧情情节均提供简体中文预设。
+- **绘图提示词**：可复制 Booru 标签和自然语言提示词。内置外貌、发型和服装预设支持输出英文绘图词。自定义描述通常按原文保留。
+- **管理与设置**：保存模板、查看或导出创建历史、管理用户人设，并调整提示词和生成数量。
 
-### 🧙 Full Character-Based Wizard (9 Steps)
-1. **Character Selection** - Carousel browser with search and random selection
-2. **Identity** - Name, gender, vibe presets with AI enhancement
-3. **Physical Appearance** - Height, body type, hair, eyes, clothing, weapons
-4. **Personality Traits** - AI-generated suggestions + offline database + custom input
-5. **Background Story** - Upbringing, life events, motivations, secrets
-6. **Relationship Dynamic** - Complement or Friction with the character
-7. **Summary & Plot Hooks** - Canon, AU, or Romantic scenario generation
-8. **Persona Review** - Edit before creating
-9. **Alternate Greeting** - Generate and save to character card
+## 生成语言与占位符
 
-### ⚡ Quick Standalone Mode
-- 4-step streamlined wizard
-- No character card required
-- Perfect for original personas
+默认请模型使用简体中文。实际生成语言还受模型和自定义提示词影响。已有自定义提示词会继续使用，需要恢复中文预设时，可在扩展的 **设置 → 提示词** 中选择 **恢复默认**，再保存设置。
 
-### 🎨 Smart Features
-- **Combo Inputs**: Choose from dropdowns OR type custom values
-- **AI Enhancement**: Magic wand buttons to expand your ideas
-- **Trait Management**: Click to select, suggestions refresh dynamically
-- **Template System**: Save and quick-load favorite trait combinations
-- **Creation History**: Track all personas you've created
+自定义提示词时，请保留原有变量名，例如 `{{char_name}}`、`{{persona_name}}`、`{{char}}` 和 `{{user}}`。SillyTavern 会在适当的场景中替换这些变量。
 
-### 🖼️ AI Image Prompt Generator
-- **Booru-style tags** for Illustrious, Pony, and similar models
-- **Natural language prompts** for general Stable Diffusion
-- One-click copy to clipboard
-- Parses physical details (scars, tattoos, etc.) into proper tags
+## 来源与许可
 
-### ⚙️ Settings & Customization
-- Customize AI prompts
-- Adjust trait/hook generation counts
-- Toggle animations and confetti
-- Manage templates and history
-- **Bulk persona deletion**
-
----
-
-## 📦 Installation
-
-### Method 1: Manual Install
-1. Download this repository as a ZIP
-2. Extract the folder
-3. Place it in: `SillyTavern/public/scripts/extensions/third-party/`
-4. Restart SillyTavern
-5. Look for the ✨ wand button near the persona selector
-
-### Method 2: Git Clone
-```bash
-cd SillyTavern/public/scripts/extensions/third-party/
-git clone https://github.com/BobTheBinChicken/Ultimate-Persona
-```
-
----
-
-## 🎮 Usage
-
-### Button Controls
-| Action | Result |
-|--------|--------|
-| **Click** | Open full wizard |
-| **Shift + Click** | Open settings |
-| **Right-Click** | Quick menu |
-
-
-### Quick Menu Options
-- 📌 New Persona (from Character)
-- ⚡ Quick Standalone Persona
-- 🕐 Recent creations
-- ⚙️ Settings
-
----
-
-## 📊 Offline Data Included
-
-The extension includes extensive offline databases for:
-
-- **25** Character vibes/aesthetics
-- **100+** Positive personality traits
-- **80+** Negative traits/flaws
-- **18** Upbringing types
-- **18** Life-defining events
-- **14** Core motivations
-- **10** Character secrets
-- **20** Alternate Universe types
-- **12** Romantic scenario types
-- **Settings**: Modern, Fantasy, Sci-Fi clothing & professions
-- **Physical**: Heights, body types, hair colors/styles
-- **Combat**: Weapons and fighting styles
-
----
-
-## 🎨 Customization
-
-### Custom AI Prompts
-In Settings, you can customize the prompts used for:
-- Persona generation
-- Plot hook generation
-- Greeting generation
-- Text enhancement
-
-### Templates
-Save your favorite trait combinations as templates for quick reuse.
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to:
-- Report bugs
-- Suggest features
-- Submit pull requests
-
----
-
-## 📜 Changelog
-
-### v1.0.0
-- Initial release
-- Full 9-step wizard
-- Quick standalone mode
-- AI image prompt generator
-- Settings panel with customization
-- Template and history system
-- Bulk persona management
-
-## [1.1.0] - 2025-12-28
-
-### 🚀 New Features
-- **Standalone Greeting Wizard**: A new dedicated tool to generate alternate greetings for any character without needing to create a full persona first.
-- **Persona Greeting Integration**: Seamlessly generate greetings tailored to your specific personas directly from the creation wizard.
-- **Enhanced Premise Selection**: Added "Popular Presets" (e.g., *Enemies to Lovers*, *Coworkers*, *Slow Burn*) to quickly jumpstart your scenario generation.
-- **Smart Enhancement Tools**:
-    - **Quick Enhance**: One-click buttons to instantly add more description, dialogue, or persona references to your generated greetings.
-    - **Tone Adjustment**: Easily shift the greeting's tone (e.g., *Romantic*, *Dark*, *Funny*).
-- **Greeting Length Control**: New options to specify "Short", "Medium", or "Long" (5+ paragraphs) outputs for all greeting generators.
-
-### ✨ Improvements
-- **UI & Aesthetics**:
-    - Redesigned "Success Screens" with a premium glassmorphism look, including radial glows and smoother animations.
-    - Standardized the UI across all wizards for a consistent logic and feel.
-- **Performance**:
-    - Optimized the confetti celebration animation to reduce GPU usage.
-    - Improved string replacement efficiency for faster generation times.
-
-### 🐛 Bug Fixes
-- **Generation Logic**:
-    - Fixed an issue where selected tags (Location, Relationship) were sometimes ignored by the "Enhance with AI" feature.
-    - Fixed a bug where "Popular Presets" were not correctly passed to the plot hook generator in some cases.
-    - Standardized the generation logic for the Persona Creator to match the high quality of the Standalone Wizard.
-- **Text Safety**:
-    - Fixed "Over-Aggressive Replacement" to prevent common lowercase words from being accidentally replaced by character placeholders.
-    - Improved name checking to prevent hardcoded names from leaking into templates.
-
----
-
-## 📄 License
-
-MIT License - Feel free to use, modify, and distribute.
-
----
-
-## 💜 Credits
-
-Created with love for the SillyTavern community (and myself).
-
-Special thanks to:
-- The SillyTavern team for the amazing platform
-- The madlads who came up with AI
-
----
-
-**Enjoy creating personas!** ✨
-
+- 原作者为 Bob The Bin Chicken。简体中文版基于上游提交 `43bd4d1`，修改了界面、内置预设和默认提示词，并增加了中文姓名和英文绘图标签的兼容处理。[原项目](https://github.com/BobTheBinChicken/Ultimate-Persona/tree/43bd4d1)
+- 许可见随包附带的 [LICENSE](LICENSE)（GNU AGPL v3）。ZIP 内包含可直接检查和修改的扩展源码。

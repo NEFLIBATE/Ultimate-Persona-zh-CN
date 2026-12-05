@@ -33,32 +33,32 @@ let offlineData = {
     narrationStyles: [], plotModes: [], auTypes: [], nsfwScenarios: [],
     upbringings: [], lifeEvents: [], motivations: [], secrets: [],
     canonTropes: [
-        { id: 'enemy_approaches', name: 'Enemy Approaches', description: 'A known enemy or antagonist enters the scene', keywords: ['enemy', 'antagonist', 'villain', 'rival', 'foe'] },
-        { id: 'betrayal_revealed', name: 'Betrayal Revealed', description: 'A betrayal or secret is uncovered', keywords: ['betrayal', 'secret', 'reveal', 'truth', 'deception'] },
-        { id: 'moral_dilemma', name: 'Moral Dilemma', description: 'Character faces a difficult moral choice', keywords: ['moral', 'dilemma', 'choice', 'ethics', 'decision'] },
-        { id: 'power_struggle', name: 'Power Struggle', description: 'Conflict over authority or control', keywords: ['power', 'authority', 'control', 'leadership', 'dominance'] },
-        { id: 'forbidden_knowledge', name: 'Forbidden Knowledge', description: 'Discovery of dangerous or restricted information', keywords: ['knowledge', 'secret', 'forbidden', 'hidden', 'discovery'] },
-        { id: 'duty_vs_desire', name: 'Duty vs Desire', description: 'Conflict between obligations and personal wants', keywords: ['duty', 'desire', 'obligation', 'responsibility', 'conflict'] },
-        { id: 'rescue_mission', name: 'Rescue Mission', description: 'Character must save someone or something', keywords: ['rescue', 'save', 'mission', 'help', 'aid'] },
-        { id: 'ritual_ceremony', name: 'Ritual or Ceremony', description: 'Important ceremonial event', keywords: ['ritual', 'ceremony', 'rite', 'tradition', 'ceremonial'] },
-        { id: 'ancient_prophecy', name: 'Ancient Prophecy', description: 'Prophecy coming to fruition', keywords: ['prophecy', 'prophesy', 'foretell', 'prediction', 'omen'] },
-        { id: 'artifact_discovery', name: 'Artifact Discovery', description: 'Finding a powerful or significant object', keywords: ['artifact', 'relic', 'discovery', 'treasure', 'object'] },
-        { id: 'alliance_formed', name: 'Alliance Formed', description: 'Forming a new partnership or alliance', keywords: ['alliance', 'partnership', 'pact', 'agreement', 'union'] },
-        { id: 'war_begins', name: 'War Begins', description: 'Start of a major conflict or battle', keywords: ['war', 'battle', 'conflict', 'fight', 'combat'] },
+        { id: 'enemy_approaches', name: "敌人来袭", description: "熟悉的敌人或对手突然现身", keywords: ['enemy', 'antagonist', 'villain', 'rival', 'foe'] },
+        { id: 'betrayal_revealed', name: "背叛揭露", description: "一场背叛或一个秘密被揭开", keywords: ['betrayal', 'secret', 'reveal', 'truth', 'deception'] },
+        { id: 'moral_dilemma', name: "道德两难", description: "角色面临艰难的道德选择", keywords: ['moral', 'dilemma', 'choice', 'ethics', 'decision'] },
+        { id: 'power_struggle', name: "权力斗争", description: "围绕权威或控制权爆发冲突", keywords: ['power', 'authority', 'control', 'leadership', 'dominance'] },
+        { id: 'forbidden_knowledge', name: "禁忌知识", description: "发现危险或受到限制的信息", keywords: ['knowledge', 'secret', 'forbidden', 'hidden', 'discovery'] },
+        { id: 'duty_vs_desire', name: "责任与欲望", description: "应尽的义务与个人愿望发生冲突", keywords: ['duty', 'desire', 'obligation', 'responsibility', 'conflict'] },
+        { id: 'rescue_mission', name: "营救任务", description: "角色必须救出某人或保住某物", keywords: ['rescue', 'save', 'mission', 'help', 'aid'] },
+        { id: 'ritual_ceremony', name: "仪式或典礼", description: "一场重要的仪式活动", keywords: ['ritual', 'ceremony', 'rite', 'tradition', 'ceremonial'] },
+        { id: 'ancient_prophecy', name: "古老预言", description: "预言即将应验", keywords: ['prophecy', 'prophesy', 'foretell', 'prediction', 'omen'] },
+        { id: 'artifact_discovery', name: "发现遗物", description: "发现一件力量强大或具有特殊意义的物品", keywords: ['artifact', 'relic', 'discovery', 'treasure', 'object'] },
+        { id: 'alliance_formed', name: "结成同盟", description: "建立新的合作关系或联盟", keywords: ['alliance', 'partnership', 'pact', 'agreement', 'union'] },
+        { id: 'war_begins', name: "战争开始", description: "一场重大冲突或战斗拉开序幕", keywords: ['war', 'battle', 'conflict', 'fight', 'combat'] },
     ],
     nsfwScenarios: [
-        { id: 'first_time', name: 'First Time', description: 'New experiences, nervousness and discovery' },
-        { id: 'tension_release', name: 'Tension Release', description: 'Built-up attraction finally breaks' },
-        { id: 'reunion', name: 'Reunion', description: 'Meeting again after time apart' },
-        { id: 'forbidden', name: 'Forbidden', description: 'Shouldn\'t happen but does anyway' },
-        { id: 'rivals', name: 'Rivals to Lovers', description: 'Hate turns to passion' },
-        { id: 'explicit_first_encounter', name: 'Explicit First Encounter', description: 'Direct, passionate first meeting with explicit physical intimacy' },
-        { id: 'explicit_domination', name: 'Explicit Domination', description: 'Power dynamics with explicit dominant/submissive elements' },
-        { id: 'explicit_rough', name: 'Explicit Rough', description: 'Intense, rough physical encounter with explicit details' },
-        { id: 'explicit_tender', name: 'Explicit Tender', description: 'Gentle, loving intimate encounter with explicit romantic details' },
-        { id: 'explicit_public', name: 'Explicit Public', description: 'Risky public encounter with explicit intimate details' },
-        { id: 'explicit_roleplay', name: 'Explicit Roleplay', description: 'Fantasy roleplay scenario with explicit intimate elements' },
-        { id: 'explicit_bdsm', name: 'Explicit BDSM', description: 'Bondage, dominance, submission with explicit details' },
+        { id: 'first_time', name: "初次体验", description: "在紧张与好奇中迎来新的体验" },
+        { id: 'tension_release', name: "张力释放", description: "积累已久的吸引力终于爆发" },
+        { id: 'reunion', name: "重逢", description: '分别一段时间后再次见面' },
+        { id: 'forbidden', name: "禁忌之恋", description: "明知不该发生，却还是发生了" },
+        { id: 'rivals', name: "宿敌变恋人", description: "敌意转化为热烈的吸引" },
+        { id: 'explicit_first_encounter', name: "直接热烈的初遇（成人）", description: "第一次见面便擦出火花，带有直白的亲密情节" },
+        { id: 'explicit_domination', name: "主导与顺从（成人）", description: "围绕主导与顺从展开的成人亲密情节" },
+        { id: 'explicit_rough', name: "激烈邂逅（成人）", description: "激烈而直接的成人亲密情节" },
+        { id: 'explicit_tender', name: "温柔缱绻（成人）", description: "温柔且充满爱意的成人亲密情节" },
+        { id: 'explicit_public', name: "公开场所邂逅（成人）", description: "在公共场所发生的、带有风险的成人亲密情节" },
+        { id: 'explicit_roleplay', name: "情境扮演（成人）", description: "带有成人亲密元素的幻想角色扮演" },
+        { id: 'explicit_bdsm', name: "BDSM 情节（成人）", description: "描写束缚、支配与顺从的成人情节" },
     ],
     booruTagMappings: {},
 };
@@ -87,87 +87,80 @@ const defaultSettings = {
 };
 
 // Default prompts
-const DEFAULT_PERSONA_PROMPT = `Create a detailed persona based on these specifications:
+const DEFAULT_PERSONA_PROMPT = `根据以下设定，用简体中文创建详细的用户人设。
 
-TARGET CHARACTER: {{char_name}}
-Character's traits: {{char_traits}}
+参考角色：{{char_name}}
+角色特质：{{char_traits}}
 
-PERSONA SPECIFICATIONS:
-- Name: {{persona_name}}
-- Gender: {{gender}}
-- Vibe/Aesthetic: {{vibe}}
-- Profession: {{profession}}
-- Relationship dynamic: {{dynamic_type}} ({{dynamic_description}})
+用户人设资料
+- 名字：{{persona_name}}
+- 性别：{{gender}}
+- 气质 / 风格：{{vibe}}
+- 职业：{{profession}}
+- 关系模式：{{dynamic_type}}（{{dynamic_description}}）
 
-PHYSICAL APPEARANCE:
+外貌
 {{physical_description}}
 
-PERSONALITY TRAITS:
-- Positive: {{positive_traits}}
-- Flaws: {{negative_traits}}
+性格特质
+- 优点：{{positive_traits}}
+- 缺点：{{negative_traits}}
 
-BACKGROUND ELEMENTS:
+背景要素
 {{background_info}}
 
-===== CRITICAL RULES - READ CAREFULLY =====
-You are writing a CHARACTER PROFILE, NOT a story pitch.
+请撰写描述人物当前状态的档案。避免加入剧情建议、未来发展、潜在场景或冒险构想。按以下四节输出：
 
-FORBIDDEN CONTENT - DO NOT INCLUDE:
-❌ Plot suggestions or story ideas
-❌ "Potential scenarios" or "possible storylines"
-❌ "Their story might unfold..." or similar
-❌ "Adventures could include..."
-❌ "This could lead to..."
-❌ Any forward-looking narrative suggestions
-❌ Speculation about what "might happen"
+## 外貌
+用具体、生动的细节描写人物现在的外貌。
 
-ONLY describe WHO this person IS right now - their static traits, not future possibilities.
-===========================================
+## 性格
+描述现有的性格、行为习惯和特质。
 
-Write a structured persona description with these EXACT sections:
+## 背景
+回顾过去发生过的事，说明这些经历如何塑造了这个人。
 
-## Physical Appearance
-Describe their physical appearance in present tense. Be vivid and specific about how they look RIGHT NOW.
+## 互动方式
+描述这个人与 {{char_name}} 相处时，在 {{dynamic_type}} 关系中通常会有什么表现。专注于一贯的行为方式。`;
 
-## Personality  
-Describe their personality traits and how they typically behave. Present tense only. No "this could lead to" statements.
+const DEFAULT_HOOKS_PROMPT = `为这两个人物生成 {{hook_count}} 条简体中文剧情引子。
 
-## Background
-Their past history - what ALREADY HAPPENED to make them who they are. Past tense narrative only.
+角色：{{char_name}}
+世界观 / 背景：{{char_scenario}}
+特质：{{char_traits}}
 
-## Interaction Style
-How they typically act around {{char_name}} given their {{dynamic_type}} dynamic. Describe behavioral PATTERNS, not potential plot events.`;
+用户人设：{{persona_name}}
+职业：{{profession}}
+关系模式：{{dynamic_type}}
+优点：{{positive_traits}}
+缺点：{{negative_traits}}
 
-const DEFAULT_HOOKS_PROMPT = `Generate {{hook_count}} plot hooks for these two characters.
-
-CHARACTER: {{char_name}}
-World/Setting: {{char_scenario}}
-Traits: {{char_traits}}
-
-PERSONA: {{persona_name}}
-Profession: {{profession}}
-Dynamic: {{dynamic_type}}
-Traits: {{positive_traits}}
-Flaws: {{negative_traits}}
-
-PLOT MODE: {{plot_mode}}
+剧情模式：{{plot_mode}}
 {{plot_mode_instructions}}
 
-Generate unique, specific hooks (2-3 sentences each).
-Respond ONLY with JSON: { "hooks": ["hook1", "hook2", ...] }`;
+每条引子应独特而具体，长度为 2–3 句话。
+只输出有效的 JSON，使用以下格式：{ "hooks": ["引子一", "引子二"] }。`;
 
-const DEFAULT_GREETING_PROMPT = `Write an alternate greeting for {{char_name}}.
+const DEFAULT_GREETING_PROMPT = `为 {{char_name}} 编写一段简体中文备用开场白。
 
-SCENARIO: {{plot_hook}}
-NARRATION STYLE: {{narration_style}}
+场景：{{plot_hook}}
+叙事视角：{{narration_style}}
 
-Write 2-4 paragraphs from {{char_name}}'s perspective.
-Write ONLY the greeting text.`;
+从 {{char_name}} 的视角写 2–4 段，只输出开场白正文。`;
 
-const DEFAULT_ENHANCE_PROMPT = `Enhance this into 2-3 vivid sentences:
-"{{input}}"
+const DEFAULT_ENHANCE_PROMPT = `将以下内容润色为 2–3 句生动的简体中文。
+“{{input}}”
 
-Respond with ONLY the enhanced text.`;
+只输出润色后的文本。`;
+
+async function generateLocalizedText({ systemPrompt, ...options }) {
+    const language = '默认使用简体中文写作。输入中明确指定了其他输出语言时，使用指定的语言。保留约定的 JSON 键、格式以及 {{char}} 与 {{user}} 占位符。';
+    return generateRaw({ ...options, systemPrompt: systemPrompt + '\n\n' + language });
+}
+
+const genderLabels = { male: '男性', female: '女性', 'non-binary': '非二元性别', other: '其他' };
+const relationshipLabels = { complement: '互补', friction: '冲突' };
+const storyTypeLabels = { canon: '原作世界观', au: '平行世界', nsfw: '浪漫 / 成人' };
 
 async function loadOfflineData() {
     try {
@@ -337,7 +330,7 @@ Scenario: ${charData.scenario}
 Provide JSON: { "traits": [...], "motivations": [...], "story_hooks": [...] }`;
 
     try {
-        const response = await generateRaw({ prompt, systemPrompt: 'Respond only with valid JSON.' });
+        const response = await generateLocalizedText({ prompt, systemPrompt: 'Respond only with valid JSON.' });
         const match = response.match(/\{[\s\S]*\}/);
         if (match) return JSON.parse(match[0]);
     } catch (e) {
@@ -355,7 +348,7 @@ ${existingSelected.length > 0 ? `EXCLUDE: ${existingSelected.join(', ')}` : ''}
 Respond with JSON: { "positive": [...${settings.traitCount} traits], "negative": [...${Math.max(3, settings.traitCount - 1)} flaws] }`;
 
     try {
-        const response = await generateRaw({ prompt, systemPrompt: 'Respond only with valid JSON.' });
+        const response = await generateLocalizedText({ prompt, systemPrompt: 'Respond only with valid JSON.' });
         const match = response.match(/\{[\s\S]*\}/);
         if (match) {
             const parsed = JSON.parse(match[0]);
@@ -381,10 +374,10 @@ function getTraitsFromOffline(exclude = []) {
 async function enhanceText(input) {
     const prompt = getSettings().enhancePrompt.replace('{{input}}', input);
     try {
-        const response = await generateRaw({ prompt, systemPrompt: 'Enhance the text.' });
+        const response = await generateLocalizedText({ prompt, systemPrompt: 'Enhance the text.' });
         return response.trim();
     } catch (e) {
-        throw new Error('Failed to enhance text.');
+        throw new Error("文本润色失败。");
     }
 }
 
@@ -403,12 +396,22 @@ ${elements.join('\n')}
 Write ONLY the background paragraph. No headers or formatting.`;
 
     try {
-        const response = await generateRaw({ prompt, systemPrompt: 'Write a brief character backstory.' });
+        const response = await generateLocalizedText({ prompt, systemPrompt: 'Write a brief character backstory.' });
         return response.trim();
     } catch (e) {
         console.error('[Ultimate Persona] Background generation error:', e);
         return elements.join('. ');
     }
+}
+
+function imagePromptValue(value) {
+    const eyeColors = {
+        '黑色': 'black', '深蓝': 'deep blue', '深蓝色': 'deep blue', '蓝色': 'blue',
+        '绿色': 'green', '棕色': 'brown', '琥珀色': 'amber', '金色': 'gold',
+        '红色': 'red', '深红': 'crimson', '深红色': 'crimson', '灰色': 'gray',
+        '紫色': 'purple', '异色瞳': 'heterochromia'
+    };
+    return (Object.hasOwn(eyeColors, value) ? eyeColors[value] : value).toLowerCase();
 }
 
 function generateBooruTags(personaData) {
@@ -445,7 +448,7 @@ function generateBooruTags(personaData) {
 
     // Eye color
     if (personaData.eyeColor) {
-        tags.push(`${personaData.eyeColor.toLowerCase()} eyes`);
+        tags.push(`${imagePromptValue(personaData.eyeColor)} eyes`);
     }
 
     // Clothing
@@ -492,6 +495,8 @@ function generateBooruTags(personaData) {
 
 function generateNaturalPrompt(personaData) {
     const parts = [];
+    const imageNames = offlineData.imagePromptEnglish || {};
+    const english = value => (Object.hasOwn(imageNames, value) ? imageNames[value] : value).toLowerCase();
 
     // Gender
     const genderText = personaData.gender === 'male' ? 'A man' :
@@ -502,21 +507,21 @@ function generateNaturalPrompt(personaData) {
 
     // Physical description
     const physicalParts = [];
-    if (personaData.height) physicalParts.push(personaData.height.toLowerCase());
-    if (personaData.bodyType) physicalParts.push(`with a ${personaData.bodyType.toLowerCase()} build`);
+    if (personaData.height) physicalParts.push(english(personaData.height));
+    if (personaData.bodyType) physicalParts.push(`with a ${english(personaData.bodyType)} build`);
     if (physicalParts.length) parts.push(physicalParts.join(' '));
 
     // Hair
     if (personaData.hairColor || personaData.hairType) {
         let hairDesc = '';
-        if (personaData.hairColor) hairDesc += personaData.hairColor.toLowerCase();
-        if (personaData.hairType) hairDesc += (hairDesc ? ', ' : '') + personaData.hairType.toLowerCase();
+        if (personaData.hairColor) hairDesc += english(personaData.hairColor);
+        if (personaData.hairType) hairDesc += (hairDesc ? ', ' : '') + english(personaData.hairType);
         parts.push(`${hairDesc} hair`);
     }
 
     // Eyes
     if (personaData.eyeColor) {
-        parts.push(`${personaData.eyeColor.toLowerCase()} eyes`);
+        parts.push(`${imagePromptValue(personaData.eyeColor)} eyes`);
     }
 
     // Additional physical details
@@ -526,7 +531,7 @@ function generateNaturalPrompt(personaData) {
 
     // Clothing
     if (personaData.clothing) {
-        parts.push(`wearing ${personaData.clothing.toLowerCase()}`);
+        parts.push(`wearing ${english(personaData.clothing)}`);
     }
 
     // Add quality descriptors
@@ -545,7 +550,7 @@ async function generateHooks(charData, charAnalysis, personaData, dynamicType, p
         modeInstructions = 'Stay within the character\'s established world and lore.';
     } else if (plotMode === 'au') {
         const auInfo = offlineData.auTypes.find(a => a.id === auType);
-        modeName = `AU: ${auInfo?.name || 'Alternate Universe'}`;
+        modeName = `AU: ${auInfo?.name || "平行世界"}`;
         modeInstructions = `Alternate Universe: ${auInfo?.description || 'Different setting'}. Place BOTH characters in this new context.`;
     } else if (plotMode === 'nsfw') {
         const nsfwInfo = offlineData.nsfwScenarios.find(n => n.id === nsfwType);
@@ -573,7 +578,7 @@ Generate exactly ${hookCount} unique, specific hooks (2-3 sentences each).
 Respond ONLY with JSON: { "hooks": ["hook1", "hook2", ...] }`;
 
     try {
-        const response = await generateRaw({ prompt, systemPrompt: `You MUST generate exactly ${hookCount} plot hooks. Respond ONLY with valid JSON: { "hooks": [...] }` });
+        const response = await generateLocalizedText({ prompt, systemPrompt: `You MUST generate exactly ${hookCount} plot hooks. Respond ONLY with valid JSON: { "hooks": [...] }` });
         const match = response.match(/\{[\s\S]*\}/);
         if (match) {
             const hooks = JSON.parse(match[0]).hooks || [];
@@ -585,14 +590,14 @@ Respond ONLY with JSON: { "hooks": ["hook1", "hook2", ...] }`;
     }
     // Fallback hooks if AI fails
     const fallbackHooks = [
-        'They cross paths unexpectedly.',
-        'A mutual acquaintance introduces them.',
-        'Forced to cooperate on a task.',
-        'A misunderstanding sparks interaction.',
-        'They compete for the same goal.',
-        'One saves the other from danger.',
-        'They share a secret neither expected.',
-        'A chance meeting changes everything.'
+        "两人意外相遇。",
+        "共同的熟人为两人牵线。",
+        "两人不得不合作完成一项任务。",
+        "一场误会让两人有了交集。",
+        "两人为同一目标展开竞争。",
+        "一方帮另一方脱离了险境。",
+        "两人意外得知他们守着同一个秘密。",
+        "一次偶遇改变了一切。"
     ];
     return fallbackHooks.slice(0, hookCount);
 }
@@ -609,7 +614,7 @@ async function generateGreetingHooks(charData, storyType, selectedScenario, rela
         // Don't use selectedScenario for canon - purely use character card analysis
     } else if (storyType === 'au') {
         const auInfo = offlineData.auTypes.find(a => a.id === selectedScenario);
-        modeName = `AU: ${auInfo?.name || selectedScenario || 'Alternate Universe'}`;
+        modeName = `AU: ${auInfo?.name || selectedScenario || "平行世界"}`;
         modeInstructions = `Alternate Universe setting: ${auInfo?.description || selectedScenario || 'Different context'}. Place the character in this new setting while maintaining their core personality.`;
     } else if (storyType === 'nsfw') {
         const nsfwInfo = offlineData.nsfwScenarios.find(n => n.id === selectedScenario);
@@ -666,7 +671,7 @@ Each hook should be engaging and set up an interesting initial interaction.
 Respond ONLY with JSON: { "hooks": ["hook1", "hook2", ...] }`;
 
     try {
-        const response = await generateRaw({
+        const response = await generateLocalizedText({
             prompt,
             systemPrompt: `You MUST generate exactly ${hookCount} plot hooks for greeting generation. 
 
@@ -693,7 +698,7 @@ Respond ONLY with valid JSON: { "hooks": [...] }`
             let hooks = JSON.parse(match[0]).hooks || [];
             // Replace character name with {{char}} in hooks
             if (charData.name) {
-                const nameRegex = new RegExp(`\\b${charData.name}\\b`, 'gi');
+                const nameRegex = namePattern(charData.name);
                 hooks = hooks.map(hook => hook.replace(nameRegex, '{{char}}'));
             }
             // Replace persona name with {{user}} in hooks - use the aggressive replacement function
@@ -708,7 +713,7 @@ Respond ONLY with valid JSON: { "hooks": [...] }`
             hooks = hooks.map(hook => {
                 // Replace any remaining character name references
                 if (charData.name && charData.name !== '{{char}}' && charData.name.trim()) {
-                    const charNameRegex = new RegExp(`\\b${charData.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi');
+                    const charNameRegex = namePattern(charData.name);
                     hook = hook.replace(charNameRegex, '{{char}}');
                 }
                 // Replace common incorrect names that might appear - "SillyTavern System" is a character name bug, should be {{char}}
@@ -727,16 +732,21 @@ Respond ONLY with valid JSON: { "hooks": [...] }`
     }
     // Fallback hooks if AI fails - use {{char}} placeholder
     const fallbackHooks = [
-        `{{char}} and {{user}} cross paths unexpectedly.`,
-        `A mutual acquaintance introduces {{char}} to {{user}}.`,
-        `{{char}} and {{user}} are forced to cooperate on a task.`,
+        `{{char}} 和 {{user}} 意外相遇。`,
+        `共同的熟人让 {{char}} 和 {{user}} 相识。`,
+        `{{char}} 和 {{user}} 不得不合作完成一项任务。`,
         `A misunderstanding sparks interaction between {{char}} and {{user}}.`,
-        `{{char}} and {{user}} compete for the same goal.`,
-        `{{char}} saves {{user}} from danger.`,
-        `{{char}} and {{user}} share a secret neither expected.`,
-        `A chance meeting changes everything for {{char}} and {{user}}.`
+        `{{char}} 和 {{user}} 为同一目标展开竞争。`,
+        `{{char}} 帮 {{user}} 脱离了险境。`,
+        `{{char}} 和 {{user}} 意外得知他们守着同一个秘密。`,
+        `一次偶遇改变了 {{char}} 和 {{user}} 的处境。`
     ];
     return fallbackHooks.slice(0, hookCount);
+}
+
+function generatedPersonaName(response) {
+    const match = response.match(/^\s*(?:#{1,6}\s*)?(?:\*{1,2})?(?:姓名|名字|名称|Name|Called|Known as)\s*[:：]\s*(?:\*{1,2})?[^\S\r\n]*([^\n,，*]+)/im) || response.match(/(?:Name:|Called:|Known as:)\s*([^\n,]+)/i);
+    return match?.[1].trim() || '新建人设';
 }
 
 async function generateFinalPersona(charData, charAnalysis, personaData) {
@@ -763,11 +773,11 @@ async function generateFinalPersona(charData, charAnalysis, personaData) {
         if (personaData.secret) backgroundParts.push(`Secret: ${personaData.secret}`);
     }
 
-    const prompt = settings.personaPrompt
+    let prompt = settings.personaPrompt
         .replace(/\{\{char_name\}\}/g, charData.name)
         .replace('{{char_traits}}', (charAnalysis.traits || []).join(', '))
         .replace(/\{\{persona_name\}\}/g, personaData.name || '{{user}}')
-        .replace('{{gender}}', personaData.gender || 'unspecified')
+        .replace('{{gender}}', genderLabels[personaData.gender] || '未指定')
         .replace('{{vibe}}', personaData.vibe || 'unique')
         .replace('{{profession}}', personaData.profession || 'unspecified')
         .replace('{{physical_description}}', physicalParts.join('\n') || 'Describe as fitting their vibe.')
@@ -776,9 +786,12 @@ async function generateFinalPersona(charData, charAnalysis, personaData) {
         .replace('{{background_info}}', backgroundParts.join('\n') || 'Create a fitting backstory.')
         .replace(/\{\{dynamic_type\}\}/g, personaData.dynamicType)
         .replace('{{dynamic_description}}', dynamicDesc);
+    if (!personaData.name) {
+        prompt += '\n\n请为用户人设取名，并在开头添加一行“姓名：具体名字”。';
+    }
 
     try {
-        const response = await generateRaw({
+        const response = await generateLocalizedText({
             prompt,
             systemPrompt: `You are writing a static character profile/bio. 
 STRICT RULES:
@@ -790,9 +803,9 @@ STRICT RULES:
 
 This is a CHARACTER SHEET, not a story pitch. No speculation about the future.`,
         });
-        return { name: personaData.name || 'New Persona', description: response.trim() };
+        return { name: personaData.name || generatedPersonaName(response), description: response.trim() };
     } catch (e) {
-        throw new Error('Failed to generate persona.');
+        throw new Error("生成人设失败。");
     }
 }
 
@@ -806,10 +819,10 @@ async function generateAlternateGreeting(charData, plotHook, narrationStyle) {
         .replace('{{narration_style}}', styleText);
 
     try {
-        const response = await generateRaw({ prompt, systemPrompt: `Write as ${charData.name} in ${styleText} style.` });
+        const response = await generateLocalizedText({ prompt, systemPrompt: `Write as ${charData.name} in ${styleText} style.` });
         return response.trim();
     } catch (e) {
-        throw new Error('Failed to generate greeting.');
+        throw new Error("生成开场白失败。");
     }
 }
 
@@ -835,7 +848,7 @@ function addTagToCharacter(charAvatar) {
 
 async function saveAlternateGreeting(charIndex, greeting) {
     const char = characters[charIndex];
-    if (!char) throw new Error('Character not found');
+    if (!char) throw new Error("找不到角色");
 
     const newGreetings = [...(char.data?.alternate_greetings || []), greeting];
 
@@ -845,7 +858,7 @@ async function saveAlternateGreeting(charIndex, greeting) {
         body: JSON.stringify({ avatar: char.avatar, data: { alternate_greetings: newGreetings } }),
     });
 
-    if (!response.ok) throw new Error('Failed to save greeting');
+    if (!response.ok) throw new Error("保存开场白失败");
 
     addTagToCharacter(char.avatar);
 
@@ -995,7 +1008,7 @@ function renderVibePresets(container) {
 
 function renderSelectOptions(container, options, includeEmpty = true) {
     container.empty();
-    if (includeEmpty) container.append('<option value="">-- Not specified --</option>');
+    if (includeEmpty) container.append("<option value=\"\">— 未指定 —</option>");
     options.forEach(opt => container.append(`<option value="${opt}">${opt}</option>`));
 }
 
@@ -1136,28 +1149,28 @@ async function showSettingsPopup() {
         dlg.find('#up_save_new_template').on('click', () => {
             const name = dlg.find('#up_new_template_name').val().trim();
             const vibe = dlg.find('#up_new_template_vibe').val().trim();
-            const positive = dlg.find('#up_new_template_positive').val().split(',').map(s => s.trim()).filter(Boolean);
-            const negative = dlg.find('#up_new_template_negative').val().split(',').map(s => s.trim()).filter(Boolean);
+            const positive = dlg.find('#up_new_template_positive').val().split(/[,，、]/).map(s => s.trim()).filter(Boolean);
+            const negative = dlg.find('#up_new_template_negative').val().split(/[,，、]/).map(s => s.trim()).filter(Boolean);
 
-            if (!name) { toastr.warning('Enter a template name'); return; }
-            if (positive.length === 0) { toastr.warning('Enter at least one positive trait'); return; }
+            if (!name) { toastr.warning("请输入模板名称"); return; }
+            if (positive.length === 0) { toastr.warning("请至少输入一项优点"); return; }
 
             saveTemplate(name, vibe, positive, negative);
             renderTemplatesList(dlg);
             dlg.find('#up_new_template_name, #up_new_template_vibe, #up_new_template_positive, #up_new_template_negative').val('');
-            toastr.success('Template saved!');
+            toastr.success("模板已保存！");
         });
 
         // History
         renderHistoryList(dlg);
 
         dlg.find('#up_clear_history').on('click', async () => {
-            const confirm = await Popup.show.confirm('Clear History', 'Are you sure you want to clear all history?');
+            const confirm = await Popup.show.confirm("清空历史", "确定清空全部创建历史吗？");
             if (confirm) {
                 settings.history = [];
                 saveSettings();
                 renderHistoryList(dlg);
-                toastr.success('History cleared');
+                toastr.success("历史已清空");
             }
         });
 
@@ -1192,7 +1205,7 @@ async function showSettingsPopup() {
             grid.empty();
 
             if (personas.length === 0) {
-                grid.html('<div class="up-empty-state"><i class="fa-solid fa-users"></i><p>No personas found</p></div>');
+                grid.html("<div class=\"up-empty-state\"><i class=\"fa-solid fa-users\"></i><p>未找到用户人设</p></div>");
                 return;
             }
 
@@ -1241,10 +1254,10 @@ async function showSettingsPopup() {
 
         dlg.find('#up_delete_selected_personas').on('click', async () => {
             const count = selectedPersonas.size;
-            const confirm = await Popup.show.confirm('Delete Personas', `Are you sure you want to delete ${count} persona(s)? This cannot be undone.`);
+            const confirm = await Popup.show.confirm("删除用户人设", `确定删除这 ${count} 个用户人设吗？此操作无法撤销。`);
             if (confirm) {
                 const deleted = await bulkDeletePersonas([...selectedPersonas]);
-                toastr.success(`Deleted ${deleted} persona(s)`);
+                toastr.success(`已删除 ${deleted} 个用户人设`);
                 selectedPersonas.clear();
                 loadPersonaGrid(dlg);
                 await getUserAvatars(true);
@@ -1273,17 +1286,17 @@ async function showSettingsPopup() {
             settings.hooksPrompt = dlg.find('#up_hooks_prompt').val();
             settings.greetingPrompt = dlg.find('#up_greeting_prompt').val();
             saveSettings();
-            toastr.success('Settings saved!');
+            toastr.success("设置已保存！");
         });
 
         dlg.find('#up_close_settings').on('click', () => {
             $('.popup-button-cancel').trigger('click');
         });
 
-        await callGenericPopup(dlg, POPUP_TYPE.TEXT, '', { wide: true, large: true, okButton: false, cancelButton: 'Close', allowVerticalScrolling: true });
+        await callGenericPopup(dlg, POPUP_TYPE.TEXT, '', { wide: true, large: true, okButton: false, cancelButton: "关闭", allowVerticalScrolling: true });
     } catch (e) {
         console.error('[Ultimate Persona] Settings error:', e);
-        toastr.error('Failed to open settings');
+        toastr.error("打开设置失败");
     }
 }
 
@@ -1293,7 +1306,7 @@ function renderTemplatesList(dlg) {
     list.empty();
 
     if (templates.length === 0) {
-        list.html('<div class="up-empty-state"><i class="fa-solid fa-bookmark"></i><p>No templates saved yet</p><span>Create a persona and save it as a template!</span></div>');
+        list.html("<div class=\"up-empty-state\"><i class=\"fa-solid fa-bookmark\"></i><p>暂无已保存的模板</p><span>创建用户人设后即可保存为模板！</span></div>");
         return;
     }
 
@@ -1317,7 +1330,7 @@ function renderTemplatesList(dlg) {
         e.stopPropagation();
         deleteTemplate($(this).data('id'));
         renderTemplatesList(dlg);
-        toastr.success('Template deleted');
+        toastr.success("模板已删除");
     });
 }
 
@@ -1327,20 +1340,20 @@ function renderHistoryList(dlg) {
     list.empty();
 
     if (history.length === 0) {
-        list.html('<div class="up-empty-state"><i class="fa-solid fa-clock-rotate-left"></i><p>No history yet</p><span>Create your first persona to see it here!</span></div>');
+        list.html("<div class=\"up-empty-state\"><i class=\"fa-solid fa-clock-rotate-left\"></i><p>暂无历史</p><span>首次创建的用户人设会显示在这里。</span></div>");
         return;
     }
 
     history.slice(0, 20).forEach(h => {
-        const date = new Date(h.date).toLocaleDateString();
+        const date = new Date(h.date).toLocaleDateString('zh-CN');
         list.append(`
             <div class="up-history-item">
                 <div class="up-history-item-header">
-                    <div class="up-history-item-name">${h.name || 'Unnamed'}</div>
+                    <div class="up-history-item-name">${h.name || "未命名"}</div>
                     <div class="up-history-item-date">${date}</div>
                 </div>
                 <div class="up-history-item-details">
-                    For: ${h.characterName || 'Unknown'} • ${h.dynamicType || 'Unknown'} dynamic
+                    参考角色：${h.characterName || "未知"} · 关系：${relationshipLabels[h.dynamicType] || h.dynamicType || "未知"}
                 </div>
             </div>
         `);
@@ -1369,40 +1382,28 @@ async function generateStandalonePersona(personaData) {
         if (personaData.secret) backgroundParts.push(`Secret: ${personaData.secret}`);
     }
 
-    const prompt = `Create a detailed standalone persona:
+    const prompt = `用简体中文撰写一份独立的用户人设档案。
 
-PERSONA SPECIFICATIONS:
-- Name: ${personaData.name || '(Generate a fitting name)'}
-- Gender: ${personaData.gender || 'unspecified'}
-- Vibe/Aesthetic: ${personaData.vibe || 'unique and interesting'}
-- Profession: ${personaData.profession || 'unspecified'}
+名字：${personaData.name || '请起一个合适的名字'}
+性别：${genderLabels[personaData.gender] || '未指定'}
+气质：${personaData.vibe || '自由发挥'}
+职业：${personaData.profession || '未指定'}
 
-PHYSICAL APPEARANCE:
-${physicalParts.join('\n') || 'Create fitting physical appearance'}
+外貌设定：
+${physicalParts.join('\n') || '设计与气质相符的外貌'}
 
-PERSONALITY TRAITS:
-- Positive: ${personaData.positiveTraits.join(', ') || 'creative, determined'}
-- Flaws: ${personaData.negativeTraits.join(', ') || 'stubborn, impulsive'}
+性格设定：
+- 优点：${personaData.positiveTraits.join('、') || '富有创意、坚定'}
+- 缺点：${personaData.negativeTraits.join('、') || '固执、冲动'}
 
-BACKGROUND:
-${backgroundParts.join('\n') || 'Create a fitting backstory'}
+背景设定：
+${backgroundParts.join('\n') || '设计合适的背景故事'}
 
-Write a character profile with these sections:
-
-## Physical Appearance
-Vivid description of how they look.
-
-## Personality
-Their traits, behaviors, and quirks.
-
-## Background
-Their history and how they became who they are.
-
-## Typical Behavior
-How they generally act in social situations.`;
+第一行按“姓名：具体名字”的格式输出。如果已经提供名字，请沿用。
+按“外貌”“性格”“背景”“常见行为”四个标题写正文，描述人物外貌、性格与习惯、过去的经历和日常互动方式。`;
 
     try {
-        const response = await generateRaw({
+        const response = await generateLocalizedText({
             prompt,
             systemPrompt: `Create a standalone character profile. This is a CHARACTER SHEET - describe WHO they ARE, not story possibilities. No plot hooks or "adventures might include" type content.`,
         });
@@ -1410,14 +1411,12 @@ How they generally act in social situations.`;
         // Extract name if AI generated one
         let finalName = personaData.name;
         if (!finalName) {
-            const nameMatch = response.match(/(?:Name:|Called:|Known as:)\s*([^\n,]+)/i);
-            if (nameMatch) finalName = nameMatch[1].trim();
-            else finalName = 'New Persona';
+            finalName = generatedPersonaName(response);
         }
 
         return { name: finalName, description: response.trim() };
     } catch (e) {
-        throw new Error('Failed to generate persona.');
+        throw new Error("生成人设失败。");
     }
 }
 
@@ -1494,23 +1493,23 @@ async function showQuickPersonaPopup() {
         // AI Enhance buttons
         dlg.find('#upq_enhance_vibe').on('click', async function () {
             const input = dlg.find('#upq_persona_vibe').val().trim();
-            if (!input) { toastr.warning('Enter a vibe first'); return; }
+            if (!input) { toastr.warning("请先输入气质描述"); return; }
             $(this).prop('disabled', true).find('i').addClass('fa-spin');
             try {
                 const enhanced = await enhanceText(input);
                 dlg.find('#upq_persona_vibe').val(enhanced);
                 state.vibe = enhanced;
-            } catch (e) { toastr.error('Failed'); }
+            } catch (e) { toastr.error("操作失败"); }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
 
         dlg.find('#upq_enhance_physical').on('click', async function () {
             const input = dlg.find('#upq_physical_notes').val().trim();
-            if (!input) { toastr.warning('Enter details first'); return; }
+            if (!input) { toastr.warning("请先填写细节"); return; }
             $(this).prop('disabled', true).find('i').addClass('fa-spin');
             try {
                 dlg.find('#upq_physical_notes').val(await enhanceText(input));
-            } catch (e) { toastr.error('Failed'); }
+            } catch (e) { toastr.error("操作失败"); }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
 
@@ -1626,7 +1625,7 @@ async function showQuickPersonaPopup() {
 
         dlg.find('#upq_next_to_background').on('click', () => {
             if (state.selectedPositive.size === 0 && state.selectedNegative.size === 0) {
-                toastr.warning('Please select at least one trait');
+                toastr.warning("请至少选择一项特质");
                 return;
             }
             currentStep = 3;
@@ -1677,7 +1676,7 @@ async function showQuickPersonaPopup() {
                 dlg.find('#upq_background_full').val(generated);
                 state.backgroundFull = generated;
             } catch (e) {
-                toastr.error('Failed to generate background');
+                toastr.error("生成背景故事失败");
             }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
@@ -1744,7 +1743,7 @@ async function showQuickPersonaPopup() {
                     backgroundFull: state.backgroundFull,
                 });
                 dlg.find('#upq_final_description').val(result.description);
-                toastr.success('Regenerated!');
+                toastr.success("已重新生成！");
             } catch (e) {
                 toastr.error(e.message);
             }
@@ -1752,10 +1751,10 @@ async function showQuickPersonaPopup() {
         });
 
         dlg.find('#upq_create_persona').on('click', async function () {
-            const finalName = dlg.find('#upq_final_name').val().trim() || 'New Persona';
+            const finalName = dlg.find('#upq_final_name').val().trim() || "新建人设";
             const finalDescription = dlg.find('#upq_final_description').val().trim();
             if (!finalDescription) {
-                toastr.warning('Add a description');
+                toastr.warning("请填写描述");
                 return;
             }
 
@@ -1770,9 +1769,9 @@ async function showQuickPersonaPopup() {
                     positiveTraits: Array.from(state.selectedPositive),
                     negativeTraits: Array.from(state.selectedNegative),
                     dynamicType: 'standalone',
-                }, 'Standalone');
+                }, "独立人设");
 
-                toastr.success(`Persona "${finalName}" created!`);
+                toastr.success(`已创建用户人设“${finalName}”！`);
 
                 // Show success with image prompts
                 dlg.find('.upq-step').hide();
@@ -1797,17 +1796,17 @@ async function showQuickPersonaPopup() {
 
                 dlg.find('#upq_copy_booru').on('click', () => {
                     navigator.clipboard.writeText(dlg.find('#upq_booru_tags').val());
-                    toastr.success('Copied!');
+                    toastr.success("已复制！");
                 });
 
                 dlg.find('#upq_copy_natural').on('click', () => {
                     navigator.clipboard.writeText(dlg.find('#upq_natural_prompt').val());
-                    toastr.success('Copied!');
+                    toastr.success("已复制！");
                 });
 
                 dlg.find('#upq_use_persona').on('click', async () => {
                     await setUserAvatar(state.personaAvatarId);
-                    toastr.success(`Now using "${finalName}"`);
+                    toastr.success(`正在使用“${finalName}”`);
                     $('.popup-button-cancel').trigger('click');
                 });
 
@@ -1816,17 +1815,17 @@ async function showQuickPersonaPopup() {
                 });
 
             } catch (e) {
-                toastr.error('Failed: ' + e.message);
+                toastr.error("操作失败：" + e.message);
             } finally {
                 setButtonLoading($(this), false);
             }
         });
 
         updateStepDisplay();
-        await callGenericPopup(dlg, POPUP_TYPE.TEXT, '', { wide: true, large: true, okButton: false, cancelButton: 'Close', allowVerticalScrolling: true });
+        await callGenericPopup(dlg, POPUP_TYPE.TEXT, '', { wide: true, large: true, okButton: false, cancelButton: "关闭", allowVerticalScrolling: true });
     } catch (e) {
         console.error('[Ultimate Persona] Quick popup error:', e);
-        toastr.error('Failed to open: ' + e.message);
+        toastr.error("打开失败：" + e.message);
     }
 }
 
@@ -1889,8 +1888,8 @@ async function showUltimatePersonaPopup() {
         let currentStep = 1;
 
         const updateSelectedDisplay = () => {
-            const name = state.charIndex >= 0 ? characters[state.charIndex]?.name : 'None';
-            dlg.find('#up_selected_char_name').text(name || 'None');
+            const name = state.charIndex >= 0 ? characters[state.charIndex]?.name : "无";
+            dlg.find('#up_selected_char_name').text(name || "无");
         };
         updateSelectedDisplay();
 
@@ -1913,18 +1912,18 @@ async function showUltimatePersonaPopup() {
         };
 
         const updateSummary = () => {
-            dlg.find('#up_summary_name').text(state.personaName || '(AI will generate)');
-            dlg.find('#up_summary_gender').text(state.gender || 'Any');
-            dlg.find('#up_summary_profession').text(state.profession || '(Not specified)');
-            dlg.find('#up_summary_vibe').text(state.vibe || '(Not specified)');
-            dlg.find('#up_summary_dynamic').text(state.dynamicType === 'complement' ? '💕 Complement' : '🔥 Friction');
-            dlg.find('#up_summary_appearance').text([state.height, state.bodyType, state.hairColor, state.hairType, state.eyeColor].filter(Boolean).join(', ') || '(Not specified)');
+            dlg.find('#up_summary_name').text(state.personaName || "（由 AI 生成）");
+            dlg.find('#up_summary_gender').text(genderLabels[state.gender] || '不限');
+            dlg.find('#up_summary_profession').text(state.profession || "（未指定）");
+            dlg.find('#up_summary_vibe').text(state.vibe || "（未指定）");
+            dlg.find('#up_summary_dynamic').text(state.dynamicType === 'complement' ? "💕 互补" : "🔥 冲突");
+            dlg.find('#up_summary_appearance').text([state.height, state.bodyType, state.hairColor, state.hairType, state.eyeColor].filter(Boolean).join(', ') || "（未指定）");
             // Background summary
             const bgParts = [state.upbringing, state.lifeEvent, state.motivation].filter(Boolean);
-            dlg.find('#up_summary_background').text(bgParts.length > 0 ? bgParts.slice(0, 2).join(', ') + (bgParts.length > 2 ? '...' : '') : '(Not specified)');
-            dlg.find('#up_summary_positive').html(Array.from(state.selectedPositive).map(t => `<span class="up-summary-trait">${t}</span>`).join(' ') || '<em>None</em>');
-            dlg.find('#up_summary_negative').html(Array.from(state.selectedNegative).map(t => `<span class="up-summary-trait">${t}</span>`).join(' ') || '<em>None</em>');
-            dlg.find('#up_option_char_name').text(state.charData?.name || 'the character');
+            dlg.find('#up_summary_background').text(bgParts.length > 0 ? bgParts.slice(0, 2).join(', ') + (bgParts.length > 2 ? '...' : '') : "（未指定）");
+            dlg.find('#up_summary_positive').html(Array.from(state.selectedPositive).map(t => `<span class="up-summary-trait">${t}</span>`).join(' ') || "<em>无</em>");
+            dlg.find('#up_summary_negative').html(Array.from(state.selectedNegative).map(t => `<span class="up-summary-trait">${t}</span>`).join(' ') || "<em>无</em>");
+            dlg.find('#up_option_char_name').text(state.charData?.name || "所选角色");
         };
 
         const refreshSuggestions = () => {
@@ -1944,7 +1943,7 @@ async function showUltimatePersonaPopup() {
                 state.selectedPositive = new Set(template.positiveTraits);
                 state.selectedNegative = new Set(template.negativeTraits);
                 dlg.find('#up_persona_vibe').val(template.vibe);
-                toastr.success(`Loaded template: ${template.name}`);
+                toastr.success(`已加载模板“${template.name}”`);
             }
         });
 
@@ -1978,9 +1977,9 @@ async function showUltimatePersonaPopup() {
         });
 
         dlg.find('#up_next_to_identity').on('click', async function () {
-            if (state.charIndex < 0) { toastr.warning('Please select a character'); return; }
+            if (state.charIndex < 0) { toastr.warning("请选择角色"); return; }
             state.charData = getCharacterData(state.charIndex);
-            if (!state.charData) { toastr.error('Failed to load character'); return; }
+            if (!state.charData) { toastr.error("加载角色失败"); return; }
 
             setButtonLoading($(this), true);
             try {
@@ -2011,13 +2010,13 @@ async function showUltimatePersonaPopup() {
 
         dlg.find('#up_enhance_vibe').on('click', async function () {
             const input = dlg.find('#up_persona_vibe').val().trim();
-            if (!input) { toastr.warning('Enter a vibe first'); return; }
+            if (!input) { toastr.warning("请先输入气质描述"); return; }
             $(this).prop('disabled', true).find('i').addClass('fa-spin');
             try {
                 const enhanced = await enhanceText(input);
                 dlg.find('#up_persona_vibe').val(enhanced);
                 state.vibe = enhanced;
-            } catch (e) { toastr.error('Failed'); }
+            } catch (e) { toastr.error("操作失败"); }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
 
@@ -2057,11 +2056,11 @@ async function showUltimatePersonaPopup() {
 
         dlg.find('#up_enhance_physical').on('click', async function () {
             const input = dlg.find('#up_physical_notes').val().trim();
-            if (!input) { toastr.warning('Enter details first'); return; }
+            if (!input) { toastr.warning("请先填写细节"); return; }
             $(this).prop('disabled', true).find('i').addClass('fa-spin');
             try {
                 dlg.find('#up_physical_notes').val(await enhanceText(input));
-            } catch (e) { toastr.error('Failed'); }
+            } catch (e) { toastr.error("操作失败"); }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
 
@@ -2111,7 +2110,7 @@ async function showUltimatePersonaPopup() {
                 refreshSuggestions();
                 currentStep = 4;
                 updateStepDisplay();
-            } catch (e) { toastr.error('Failed to generate traits'); }
+            } catch (e) { toastr.error("生成特质失败"); }
             finally { setButtonLoading($(this), false); }
         });
 
@@ -2220,16 +2219,16 @@ async function showUltimatePersonaPopup() {
         });
 
         dlg.find('#up_save_as_template').on('click', async () => {
-            const name = await Popup.show.input('Save Template', 'Enter a name for this template:');
+            const name = await Popup.show.input("保存模板", "请输入这个模板的名称：");
             if (name) {
                 saveTemplate(name, state.vibe, Array.from(state.selectedPositive), Array.from(state.selectedNegative));
-                toastr.success('Template saved!');
+                toastr.success("模板已保存！");
             }
         });
 
         dlg.find('#up_next_to_background').on('click', () => {
             if (state.selectedPositive.size === 0 && state.selectedNegative.size === 0) {
-                toastr.warning('Please select at least one trait');
+                toastr.warning("请至少选择一项特质");
                 return;
             }
             currentStep = 5;
@@ -2317,7 +2316,7 @@ async function showUltimatePersonaPopup() {
                 dlg.find('#up_background_full').val(generated);
                 state.backgroundFull = generated;
             } catch (e) {
-                toastr.error('Failed to generate background');
+                toastr.error("生成背景故事失败");
             }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
@@ -2394,7 +2393,7 @@ async function showUltimatePersonaPopup() {
         });
 
         dlg.find('#up_next_to_summary').on('click', () => {
-            if (!state.dynamicType) { toastr.warning('Please select a dynamic'); return; }
+            if (!state.dynamicType) { toastr.warning("请选择关系模式"); return; }
             updateSummary();
             currentStep = 7;
             updateStepDisplay();
@@ -2461,8 +2460,8 @@ async function showUltimatePersonaPopup() {
         });
 
         dlg.find('#up_regen_hooks').on('click', async function () {
-            if (state.plotMode === 'au' && !state.auType) { toastr.warning('Select AU type'); return; }
-            if (state.plotMode === 'nsfw' && !state.nsfwType) { toastr.warning('Select scenario type'); return; }
+            if (state.plotMode === 'au' && !state.auType) { toastr.warning("请选择平行世界类型"); return; }
+            if (state.plotMode === 'nsfw' && !state.nsfwType) { toastr.warning("请选择场景类型"); return; }
 
             setButtonLoading($(this), true);
             try {
@@ -2476,7 +2475,7 @@ async function showUltimatePersonaPopup() {
                 state.useCustomHook = false;
                 dlg.find('#up_use_custom_hook').prop('checked', false);
                 renderHooks(dlg.find('#up_plot_hooks'), state.hooks, state.selectedHookIndex);
-            } catch (e) { toastr.error('Failed'); }
+            } catch (e) { toastr.error("操作失败"); }
             setButtonLoading($(this), false);
         });
 
@@ -2490,14 +2489,14 @@ async function showUltimatePersonaPopup() {
 
         dlg.find('#up_enhance_hook').on('click', async function () {
             const input = dlg.find('#up_custom_hook').val().trim();
-            if (!input) { toastr.warning('Enter scenario first'); return; }
+            if (!input) { toastr.warning("请先输入场景"); return; }
             $(this).prop('disabled', true).find('i').addClass('fa-spin');
             try {
                 dlg.find('#up_custom_hook').val(await enhanceText(input));
                 state.useCustomHook = true;
                 dlg.find('#up_use_custom_hook').prop('checked', true);
                 dlg.find('.up-hook-item').removeClass('selected');
-            } catch (e) { toastr.error('Failed'); }
+            } catch (e) { toastr.error("操作失败"); }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
 
@@ -2562,15 +2561,15 @@ async function showUltimatePersonaPopup() {
                     backgroundFull: state.backgroundFull,
                 });
                 dlg.find('#up_final_description').val(result.description);
-                toastr.success('Regenerated!');
+                toastr.success("已重新生成！");
             } catch (e) { toastr.error(e.message); }
             setButtonLoading($(this), false);
         });
 
         dlg.find('#up_next_to_greeting').on('click', async function () {
-            const finalName = dlg.find('#up_final_name').val().trim() || 'New Persona';
+            const finalName = dlg.find('#up_final_name').val().trim() || "新建人设";
             const finalDescription = dlg.find('#up_final_description').val().trim();
-            if (!finalDescription) { toastr.warning('Add a description'); return; }
+            if (!finalDescription) { toastr.warning("请填写描述"); return; }
 
             setButtonLoading($(this), true);
             try {
@@ -2585,7 +2584,7 @@ async function showUltimatePersonaPopup() {
                     dynamicType: state.dynamicType,
                 }, state.charData?.name);
 
-                toastr.success(`Persona "${finalName}" created!`);
+                toastr.success(`已创建用户人设“${finalName}”！`);
 
                 if (state.outputOption === 'add-greeting') {
                     const hook = getFinalHook();
@@ -2596,7 +2595,7 @@ async function showUltimatePersonaPopup() {
 
                     dlg.find('#up_greeting_char_name').text(state.charData.name);
                     dlg.find('#up_greeting_hook_preview').text(hook.length > 100 ? hook.substring(0, 100) + '...' : hook);
-                    dlg.find('#up_greeting_preview').val('Generating greeting...');
+                    dlg.find('#up_greeting_preview').val("正在生成开场白……");
 
                     currentStep = 9;
                     updateStepDisplay();
@@ -2620,13 +2619,13 @@ async function showUltimatePersonaPopup() {
                         dlg.find('#up_greeting_preview').val(state.generatedGreeting);
                     } catch (e) {
                         console.error(e);
-                        dlg.find('#up_greeting_preview').val('Failed to generate. You can write your own.');
-                        toastr.error('Greeting generation failed: ' + e.message);
+                        dlg.find('#up_greeting_preview').val("生成失败。你可以自行编写。");
+                        toastr.error("生成开场白失败：" + e.message);
                     }
                 } else {
                     showSuccessScreen(dlg, finalName, state.personaAvatarId, state);
                 }
-            } catch (e) { toastr.error('Failed: ' + e.message); }
+            } catch (e) { toastr.error("操作失败：" + e.message); }
             finally { setButtonLoading($(this), false); }
         });
 
@@ -2648,8 +2647,8 @@ async function showUltimatePersonaPopup() {
             try {
                 const enhanced = await enhanceGreetingDescription(current, state.charData);
                 dlg.find('#up_greeting_preview').val(enhanced.trim());
-                toastr.success('Added more description!');
-            } catch (e) { toastr.error('Failed to enhance'); }
+                toastr.success("已补充描写！");
+            } catch (e) { toastr.error("润色失败"); }
             setButtonLoading($(this), false);
         });
 
@@ -2660,8 +2659,8 @@ async function showUltimatePersonaPopup() {
             try {
                 const enhanced = await enhanceGreetingDialogue(current, state.charData);
                 dlg.find('#up_greeting_preview').val(enhanced.trim());
-                toastr.success('Added more dialogue!');
-            } catch (e) { toastr.error('Failed to enhance'); }
+                toastr.success("已补充对白！");
+            } catch (e) { toastr.error("润色失败"); }
             setButtonLoading($(this), false);
         });
 
@@ -2673,28 +2672,28 @@ async function showUltimatePersonaPopup() {
             try {
                 const enhanced = await enhanceGreetingPersona(current, state.charData, personaDummy);
                 dlg.find('#up_greeting_preview').val(enhanced.trim());
-                toastr.success('Added more persona!');
-            } catch (e) { toastr.error('Failed to enhance'); }
+                toastr.success("已补充人设描写！");
+            } catch (e) { toastr.error("润色失败"); }
             setButtonLoading($(this), false);
         });
 
         dlg.find('#up_adjust_tone').on('click', async function () {
             const current = dlg.find('#up_greeting_preview').val();
             if (!current) return;
-            const tone = await Popup.show.input('Adjust Tone', 'What tone? (e.g., darker, romantic, funny)');
+            const tone = await Popup.show.input("调整语气", "想用什么语气？例如更黑暗、更浪漫或更幽默。");
             if (!tone) return;
             setButtonLoading($(this), true);
             try {
                 const adjusted = await adjustGreetingTone(current, state.charData, tone);
                 dlg.find('#up_greeting_preview').val(adjusted.trim());
-                toastr.success('Tone adjusted!');
-            } catch (e) { toastr.error('Failed'); }
+                toastr.success("语气已调整！");
+            } catch (e) { toastr.error("操作失败"); }
             setButtonLoading($(this), false);
         });
 
         dlg.find('#up_regen_greeting').on('click', async function () {
             const hook = getFinalHook();
-            if (!hook) { toastr.warning('No hook available'); return; }
+            if (!hook) { toastr.warning("暂无剧情引子"); return; }
             setButtonLoading($(this), true);
             try {
                 // Construct standard prompt
@@ -2716,23 +2715,23 @@ async function showUltimatePersonaPopup() {
 
                 state.generatedGreeting = await generateGreetingFromPrompt(prompt, state.charData, { name: personaName });
                 dlg.find('#up_greeting_preview').val(state.generatedGreeting);
-                toastr.success('Regenerated!');
+                toastr.success("已重新生成！");
             } catch (e) {
                 console.error(e);
-                toastr.error('Failed: ' + e.message);
+                toastr.error("操作失败：" + e.message);
             }
             setButtonLoading($(this), false);
         });
 
         dlg.find('#up_save_greeting').on('click', async function () {
             const greeting = dlg.find('#up_greeting_preview').val().trim();
-            if (!greeting) { toastr.warning('Add greeting text'); return; }
+            if (!greeting) { toastr.warning("请填写开场白"); return; }
             setButtonLoading($(this), true);
             try {
                 const num = await saveAlternateGreeting(state.charIndex, greeting);
-                toastr.success(`Greeting #${num} saved to ${state.charData.name}!`);
+                toastr.success(`开场白第 ${num} 条已保存到 ${state.charData.name} 的角色卡！`);
                 showSuccessScreen(dlg, dlg.find('#up_final_name').val().trim(), state.personaAvatarId, state);
-            } catch (e) { toastr.error('Failed: ' + e.message); }
+            } catch (e) { toastr.error("操作失败：" + e.message); }
             finally { setButtonLoading($(this), false); }
         });
 
@@ -2741,7 +2740,7 @@ async function showUltimatePersonaPopup() {
         });
 
         function showSuccessScreen(dlg, name, avatarId, personaState) {
-            dlg.find('#up_success_message').text(`Your persona "${name}" has been created successfully!`);
+            dlg.find('#up_success_message').text(`用户人设“${name}”已成功创建！`);
             dlg.find('.up-step').hide().removeClass('up-visible');
             dlg.find('.up-step[data-step="success"]').show().addClass('up-visible');
             dlg.find('.up-progress-step').addClass('completed');
@@ -2768,12 +2767,12 @@ async function showUltimatePersonaPopup() {
             // Copy button handlers
             dlg.find('#up_copy_booru_tags').off('click').on('click', () => {
                 navigator.clipboard.writeText(booruTags);
-                toastr.success('Booru tags copied!');
+                toastr.success("已复制 Booru 标签！");
             });
 
             dlg.find('#up_copy_natural_prompt').off('click').on('click', () => {
                 navigator.clipboard.writeText(naturalPrompt);
-                toastr.success('Prompt copied!');
+                toastr.success("已复制提示词！");
             });
 
             // Regenerate prompts
@@ -2782,12 +2781,12 @@ async function showUltimatePersonaPopup() {
                 const newNatural = generateNaturalPrompt(personaData);
                 dlg.find('#up_booru_tags').val(newBooru);
                 dlg.find('#up_natural_prompt').val(newNatural);
-                toastr.success('Prompts regenerated!');
+                toastr.success("提示词已重新生成！");
             });
 
             dlg.find('#up_use_persona_now').off('click').on('click', async () => {
                 await setUserAvatar(avatarId);
-                toastr.success(`Now using "${name}"`);
+                toastr.success(`正在使用“${name}”`);
                 $('.popup-button-cancel').trigger('click');
             });
 
@@ -2820,10 +2819,10 @@ async function showUltimatePersonaPopup() {
         }
 
         updateStepDisplay();
-        await callGenericPopup(dlg, POPUP_TYPE.TEXT, '', { wide: true, large: true, okButton: false, cancelButton: 'Close', allowVerticalScrolling: true });
+        await callGenericPopup(dlg, POPUP_TYPE.TEXT, '', { wide: true, large: true, okButton: false, cancelButton: "关闭", allowVerticalScrolling: true });
     } catch (e) {
         console.error('[Ultimate Persona] Error:', e);
-        toastr.error('Failed to open: ' + e.message);
+        toastr.error("打开失败：" + e.message);
     }
 }
 
@@ -3100,8 +3099,8 @@ Write the greeting now. Write ONLY the greeting text, no commentary or headers. 
 // Generate greeting using AI
 async function generateGreetingFromPrompt(prompt, charData, personaData = null) {
     try {
-        const charName = charData.name || 'the character';
-        const response = await generateRaw({
+        const charName = charData.name || "所选角色";
+        const response = await generateLocalizedText({
             prompt,
             systemPrompt: `You are writing an alternate greeting for {{char}}. 
 Capture {{char}}'s voice, speech patterns, and personality authentically.
@@ -3146,7 +3145,7 @@ You MUST use {{user}} - it is the required template.`,
         // Replace character name (case-insensitive) with {{char}} - be very aggressive
         if (charData.name && charData.name.trim()) {
             const escapedCharName = charData.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const charNameRegex = new RegExp(`\\b${escapedCharName}\\b`, 'gi');
+            const charNameRegex = namePattern(charData.name);
             result = result.replace(charNameRegex, '{{char}}');
             // Also replace with quotes and punctuation
             result = result.replace(new RegExp(`"${escapedCharName}"`, 'gi'), '"{{char}}"');
@@ -3201,12 +3200,20 @@ You MUST use {{user}} - it is the required template.`,
         return result;
     } catch (e) {
         console.error('[Ultimate Persona] Greeting generation error:', e);
-        throw new Error('Failed to generate greeting');
+        throw new Error("生成开场白失败");
     }
 }
 
 // Helper function to sanitize text by removing ALL persona names from prompts
 // This ensures the AI NEVER sees persona names
+function namePattern(name) {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const han = name.match(/\p{Script=Han}/gu) || [];
+    if (han.length > 1) return new RegExp(escaped, 'gi');
+    if (han.length === 1) return new RegExp('(?<![\\p{L}\\p{N}])' + escaped + '(?![\\p{L}\\p{N}])', 'giu');
+    return new RegExp('\\b' + escaped + '\\b', 'gi');
+}
+
 function sanitizePersonaText(text, personaData = null) {
     if (!text) return text;
     let sanitized = text;
@@ -3232,7 +3239,7 @@ function sanitizePersonaText(text, personaData = null) {
     // Remove all instances of persona names
     [...new Set(namesToRemove)].forEach(name => {
         const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        sanitized = sanitized.replace(new RegExp(`\\b${escaped}\\b`, 'gi'), '{{user}}');
+        sanitized = sanitized.replace(namePattern(name), '{{user}}');
         sanitized = sanitized.replace(new RegExp(`\\b${escaped}'s\\b`, 'gi'), "{{user}}'s");
     });
 
@@ -3293,7 +3300,7 @@ function replacePersonaNames(text, personaData = null, charData = null) {
             const escaped = personaName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
             // Pattern 1: Word boundaries (most common)
-            result = result.replace(new RegExp(`\\b${escaped}\\b`, 'gi'), '{{user}}');
+            result = result.replace(namePattern(personaName), '{{user}}');
 
             // Pattern 2: Possessive forms
             result = result.replace(new RegExp(`\\b${escaped}'s\\b`, 'gi'), "{{user}}'s");
@@ -3409,7 +3416,7 @@ CRITICAL: Always refer to the user as {{user}}, never use any actual name.
 
 Keep the same length but make it more immersive. Write ONLY the enhanced greeting.`;
 
-    const response = await generateRaw({
+    const response = await generateLocalizedText({
         prompt,
         systemPrompt: `Enhance the description while keeping ${charData.name}'s authentic voice. ALWAYS use {{user}} to refer to the user, never use actual names.`
     });
@@ -3433,7 +3440,7 @@ CRITICAL: Always refer to the user as {{user}}, never use any actual name.
 
 Keep similar length but shift balance toward dialogue. Write ONLY the enhanced greeting.`;
 
-    const response = await generateRaw({
+    const response = await generateLocalizedText({
         prompt,
         systemPrompt: `Add dialogue while keeping ${charData.name}'s authentic speech patterns. ALWAYS use {{user}} to refer to the user, never use actual names.`
     });
@@ -3452,7 +3459,7 @@ CRITICAL: Always refer to the user as {{user}}, never use any actual name.
 
 Make it more ${newTone} while keeping ${charData.name}'s authentic voice and the same basic scenario. Write ONLY the adjusted greeting.`;
 
-    const response = await generateRaw({
+    const response = await generateLocalizedText({
         prompt,
         systemPrompt: `Adjust tone while preserving ${charData.name}'s character. ALWAYS use {{user}} to refer to the user, never use actual names.`
     });
@@ -3482,7 +3489,7 @@ CRITICAL: Always refer to the user/persona as {{user}}, never use any actual nam
 
 Write ONLY the enhanced greeting.`;
 
-    const response = await generateRaw({
+    const response = await generateLocalizedText({
         prompt,
         systemPrompt: `Enhance persona presence while keeping ${charData.name}'s authentic voice. ALWAYS use {{user}} to refer to the user, never use actual names.`
     });
@@ -3568,9 +3575,9 @@ async function analyzeCanonStoryElements(charData) {
         if (!charText) {
             // Return default canon elements if no character data
             return {
-                beats: ['Character faces a challenge from their past', 'A new threat emerges in their world'],
-                conflicts: ['Enemy Approaches', 'Betrayal Revealed'],
-                tensions: ['Duty vs Desire', 'Forbidden Knowledge']
+                beats: ["角色必须面对来自过去的挑战", "角色所在的世界出现新的威胁"],
+                conflicts: ["敌人来袭", "背叛揭露"],
+                tensions: ["责任与欲望", "禁忌知识"]
             };
         }
 
@@ -3595,7 +3602,7 @@ Each element should be:
 
 Keep them specific to this character's established universe.`;
 
-        const response = await generateRaw({
+        const response = await generateLocalizedText({
             prompt,
             systemPrompt: 'Analyze the character and respond ONLY with valid JSON containing beats, conflicts, and tensions arrays.'
         });
@@ -3615,9 +3622,9 @@ Keep them specific to this character's established universe.`;
 
     // Fallback to default
     return {
-        beats: ['Character faces a challenge from their past', 'A new threat emerges in their world'],
-        conflicts: ['Enemy Approaches', 'Betrayal Revealed'],
-        tensions: ['Duty vs Desire', 'Forbidden Knowledge']
+        beats: ["角色必须面对来自过去的挑战", "角色所在的世界出现新的威胁"],
+        conflicts: ["敌人来袭", "背叛揭露"],
+        tensions: ["责任与欲望", "禁忌知识"]
     };
 }
 
@@ -3625,18 +3632,18 @@ Keep them specific to this character's established universe.`;
 function analyzeCanonTropes(charData) {
     // Use default tropes if offlineData doesn't have them
     const defaultTropes = [
-        { id: 'enemy_approaches', name: 'Enemy Approaches', description: 'A known enemy or antagonist enters the scene', keywords: ['enemy', 'antagonist', 'villain', 'rival', 'foe'] },
-        { id: 'betrayal_revealed', name: 'Betrayal Revealed', description: 'A betrayal or secret is uncovered', keywords: ['betrayal', 'secret', 'reveal', 'truth', 'deception'] },
-        { id: 'moral_dilemma', name: 'Moral Dilemma', description: 'Character faces a difficult moral choice', keywords: ['moral', 'dilemma', 'choice', 'ethics', 'decision'] },
-        { id: 'power_struggle', name: 'Power Struggle', description: 'Conflict over authority or control', keywords: ['power', 'authority', 'control', 'leadership', 'dominance'] },
-        { id: 'forbidden_knowledge', name: 'Forbidden Knowledge', description: 'Discovery of dangerous or restricted information', keywords: ['knowledge', 'secret', 'forbidden', 'hidden', 'discovery'] },
-        { id: 'duty_vs_desire', name: 'Duty vs Desire', description: 'Conflict between obligations and personal wants', keywords: ['duty', 'desire', 'obligation', 'responsibility', 'conflict'] },
-        { id: 'rescue_mission', name: 'Rescue Mission', description: 'Character must save someone or something', keywords: ['rescue', 'save', 'mission', 'help', 'aid'] },
-        { id: 'ritual_ceremony', name: 'Ritual or Ceremony', description: 'Important ceremonial event', keywords: ['ritual', 'ceremony', 'rite', 'tradition', 'ceremonial'] },
-        { id: 'ancient_prophecy', name: 'Ancient Prophecy', description: 'Prophecy coming to fruition', keywords: ['prophecy', 'prophesy', 'foretell', 'prediction', 'omen'] },
-        { id: 'artifact_discovery', name: 'Artifact Discovery', description: 'Finding a powerful or significant object', keywords: ['artifact', 'relic', 'discovery', 'treasure', 'object'] },
-        { id: 'alliance_formed', name: 'Alliance Formed', description: 'Forming a new partnership or alliance', keywords: ['alliance', 'partnership', 'pact', 'agreement', 'union'] },
-        { id: 'war_begins', name: 'War Begins', description: 'Start of a major conflict or battle', keywords: ['war', 'battle', 'conflict', 'fight', 'combat'] },
+        { id: 'enemy_approaches', name: "敌人来袭", description: "熟悉的敌人或对手突然现身", keywords: ['enemy', 'antagonist', 'villain', 'rival', 'foe'] },
+        { id: 'betrayal_revealed', name: "背叛揭露", description: "一场背叛或一个秘密被揭开", keywords: ['betrayal', 'secret', 'reveal', 'truth', 'deception'] },
+        { id: 'moral_dilemma', name: "道德两难", description: "角色面临艰难的道德选择", keywords: ['moral', 'dilemma', 'choice', 'ethics', 'decision'] },
+        { id: 'power_struggle', name: "权力斗争", description: "围绕权威或控制权爆发冲突", keywords: ['power', 'authority', 'control', 'leadership', 'dominance'] },
+        { id: 'forbidden_knowledge', name: "禁忌知识", description: "发现危险或受到限制的信息", keywords: ['knowledge', 'secret', 'forbidden', 'hidden', 'discovery'] },
+        { id: 'duty_vs_desire', name: "责任与欲望", description: "应尽的义务与个人愿望发生冲突", keywords: ['duty', 'desire', 'obligation', 'responsibility', 'conflict'] },
+        { id: 'rescue_mission', name: "营救任务", description: "角色必须救出某人或保住某物", keywords: ['rescue', 'save', 'mission', 'help', 'aid'] },
+        { id: 'ritual_ceremony', name: "仪式或典礼", description: "一场重要的仪式活动", keywords: ['ritual', 'ceremony', 'rite', 'tradition', 'ceremonial'] },
+        { id: 'ancient_prophecy', name: "古老预言", description: "预言即将应验", keywords: ['prophecy', 'prophesy', 'foretell', 'prediction', 'omen'] },
+        { id: 'artifact_discovery', name: "发现遗物", description: "发现一件力量强大或具有特殊意义的物品", keywords: ['artifact', 'relic', 'discovery', 'treasure', 'object'] },
+        { id: 'alliance_formed', name: "结成同盟", description: "建立新的合作关系或联盟", keywords: ['alliance', 'partnership', 'pact', 'agreement', 'union'] },
+        { id: 'war_begins', name: "战争开始", description: "一场重大冲突或战斗拉开序幕", keywords: ['war', 'battle', 'conflict', 'fight', 'combat'] },
     ];
 
     const allTropes = offlineData.canonTropes && offlineData.canonTropes.length > 0 ? offlineData.canonTropes : defaultTropes;
@@ -3840,8 +3847,8 @@ async function showGreetingWizard() {
         let currentStep = 1;
 
         const updateSelectedDisplay = () => {
-            const name = state.charIndex >= 0 ? characters[state.charIndex]?.name : 'None';
-            dlg.find('#ugw_selected_char_name').text(name || 'None');
+            const name = state.charIndex >= 0 ? characters[state.charIndex]?.name : "无";
+            dlg.find('#ugw_selected_char_name').text(name || "无");
         };
         updateSelectedDisplay();
 
@@ -3909,7 +3916,7 @@ async function showGreetingWizard() {
 
         dlg.find('#ugw_next_to_type').on('click', () => {
             if (state.charIndex < 0) {
-                toastr.warning('Please select a character');
+                toastr.warning("请选择角色");
                 return;
             }
             state.charData = getCharacterData(state.charIndex);
@@ -3940,19 +3947,19 @@ async function showGreetingWizard() {
             if (state.storyType === 'canon') {
                 // For canon, hide scenario selection - we'll use character card analysis during plot hook generation
                 dlg.find('#ugw_scenarios_section').hide();
-                dlg.find('#ugw_scenarios_subtitle').text('Canon mode: Character card will be analyzed during plot hook generation');
+                dlg.find('#ugw_scenarios_subtitle').text("原作模式会在生成剧情引子时分析角色卡");
             } else if (state.storyType === 'au') {
                 // Show AU genres
                 const auGenres = offlineData.auTypes || [];
                 renderScenarioChips(dlg.find('#ugw_au_scenarios_chips'), auGenres, '');
                 dlg.find('#ugw_au_scenarios').show();
-                dlg.find('#ugw_scenarios_subtitle').text('Select an AU genre to expand upon');
+                dlg.find('#ugw_scenarios_subtitle').text("请选择要展开的平行世界类型");
             } else if (state.storyType === 'nsfw') {
                 // Show NSFW genres
                 const nsfwGenres = offlineData.nsfwScenarios || [];
                 renderScenarioChips(dlg.find('#ugw_nsfw_scenarios_chips'), nsfwGenres, '');
                 dlg.find('#ugw_nsfw_scenarios').show();
-                dlg.find('#ugw_scenarios_subtitle').text('Select a romantic scenario genre to expand upon');
+                dlg.find('#ugw_scenarios_subtitle').text("请选择要展开的浪漫场景类型");
             }
         });
 
@@ -3975,7 +3982,7 @@ async function showGreetingWizard() {
 
         dlg.find('#ugw_next_to_premise').on('click', () => {
             if (!state.storyType) {
-                toastr.warning('Please select a story type');
+                toastr.warning("请选择故事类型");
                 return;
             }
 
@@ -4084,7 +4091,7 @@ async function showGreetingWizard() {
 
         // Add custom positive beat
         dlg.find('#ugw_add_positive_beat').on('click', async function () {
-            const beat = await Popup.show.input('Add Positive Story Beat', 'Enter a positive story beat:');
+            const beat = await Popup.show.input("添加正面情节", "请输入一段正面情节：");
             if (!beat || !beat.trim()) return;
 
             const beatText = beat.trim();
@@ -4096,12 +4103,12 @@ async function showGreetingWizard() {
             container.append(`<div class="ugw-beat-chip selected" data-beat="${beatText.replace(/"/g, '&quot;')}">${beatText}</div>`);
             state.selectedBeats.add(beatText);
             updateSelectedBeatsDisplay();
-            toastr.success(`Added "${beatText}" positive beat!`);
+            toastr.success(`已添加正面情节“${beatText}”！`);
         });
 
         // Add custom negative beat
         dlg.find('#ugw_add_negative_beat').on('click', async function () {
-            const beat = await Popup.show.input('Add Negative Story Beat', 'Enter a tension/conflict story beat:');
+            const beat = await Popup.show.input("添加冲突情节", "请输入一段紧张或冲突情节：");
             if (!beat || !beat.trim()) return;
 
             const beatText = beat.trim();
@@ -4113,7 +4120,7 @@ async function showGreetingWizard() {
             container.append(`<div class="ugw-beat-chip selected" data-beat="${beatText.replace(/"/g, '&quot;')}">${beatText}</div>`);
             state.selectedBeats.add(beatText);
             updateSelectedBeatsDisplay();
-            toastr.success(`Added "${beatText}" negative beat!`);
+            toastr.success(`已添加冲突情节“${beatText}”！`);
         });
 
         // Story beats
@@ -4170,7 +4177,7 @@ async function showGreetingWizard() {
                 : contextParts.join('\n'); // Allow enhancing from just tags if input is empty
 
             if (!fullInput) {
-                toastr.warning('Add some details or select tags first');
+                toastr.warning("请先填写细节或选择标签");
                 return;
             }
 
@@ -4182,7 +4189,7 @@ async function showGreetingWizard() {
                 state.customScenario = enhanced;
             } catch (e) {
                 console.error(e);
-                toastr.error('Failed to enhance');
+                toastr.error("润色失败");
             }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
@@ -4192,11 +4199,11 @@ async function showGreetingWizard() {
 
             // Validate we have some premise info
             if (state.premiseMode === 'preset' && !state.selectedPreset) {
-                toastr.warning('Please select a premise');
+                toastr.warning("请选择故事背景");
                 return;
             }
             if (state.premiseMode === 'custom' && !state.relationship && !state.location && state.selectedBeats.size === 0 && !state.customScenario) {
-                toastr.warning('Please add some scenario details');
+                toastr.warning("请补充场景细节");
                 return;
             }
 
@@ -4227,7 +4234,7 @@ async function showGreetingWizard() {
                         parts.push(`Story beats: ${Array.from(state.selectedBeats).join(', ')}`);
                     }
                     if (state.customScenario) parts.push(state.customScenario);
-                    premiseSummary = parts.join('. ') || 'A meeting between the character and {{user}}';
+                    premiseSummary = parts.join('. ') || "角色与 {{user}} 的一次见面";
                 }
 
                 // Generate hooks with premise information
@@ -4248,13 +4255,13 @@ async function showGreetingWizard() {
                 renderHooks(dlg.find('#ugw_hooks_list'), hooks, state.selectedHookIndex);
 
                 if (hooks.length === 0) {
-                    toastr.warning('No hooks generated. Try again.');
+                    toastr.warning("未生成剧情引子，请重试。");
                 } else {
-                    toastr.success(`Generated ${hooks.length} plot hooks!`);
+                    toastr.success(`已生成 ${hooks.length} 条剧情引子！`);
                 }
             } catch (e) {
                 console.error('[Ultimate Persona] Hook generation error:', e);
-                toastr.error('Failed to generate hooks: ' + e.message);
+                toastr.error("生成剧情引子失败：" + e.message);
             } finally {
                 setButtonLoading($(this), false);
             }
@@ -4287,7 +4294,7 @@ async function showGreetingWizard() {
         dlg.find('#ugw_enhance_hook').on('click', async function () {
             const input = dlg.find('#ugw_custom_hook_text').val().trim();
             if (!input) {
-                toastr.warning('Enter a hook first');
+                toastr.warning("请先填写剧情引子");
                 return;
             }
             $(this).prop('disabled', true).find('i').addClass('fa-spin');
@@ -4296,7 +4303,7 @@ async function showGreetingWizard() {
                 dlg.find('#ugw_custom_hook_text').val(enhanced);
                 state.customHookText = enhanced;
             } catch (e) {
-                toastr.error('Failed to enhance');
+                toastr.error("润色失败");
             }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
@@ -4304,17 +4311,17 @@ async function showGreetingWizard() {
         // Continue from hooks to details
         dlg.find('#ugw_next_to_details').on('click', () => {
             if (!state.useCustomHook && state.selectedHookIndex < 0 && state.hooks.length > 0) {
-                toastr.warning('Please select a plot hook or use a custom scenario');
+                toastr.warning("请选择剧情引子，或使用自定义场景");
                 return;
             }
             if (state.useCustomHook && !state.customHookText.trim()) {
-                toastr.warning('Please enter a custom hook');
+                toastr.warning("请输入自定义剧情引子");
                 return;
             }
 
             // Update summary
             dlg.find('#ugw_summary_char').text(state.charData.name);
-            dlg.find('#ugw_summary_type').text(state.storyType.charAt(0).toUpperCase() + state.storyType.slice(1));
+            dlg.find('#ugw_summary_type').text(storyTypeLabels[state.storyType] || '未指定');
 
             let premiseSummary = '';
             if (state.useCustomHook) {
@@ -4328,7 +4335,7 @@ async function showGreetingWizard() {
                 if (state.relationship) parts.push(state.relationship);
                 if (state.location) parts.push(`at ${state.location}`);
                 if (state.selectedBeats.size > 0) parts.push(`${state.selectedBeats.size} story beats`);
-                premiseSummary = parts.join(', ') || 'Custom scenario';
+                premiseSummary = parts.join(', ') || "自定义场景";
             }
             dlg.find('#ugw_summary_premise').text(premiseSummary);
 
@@ -4400,7 +4407,7 @@ async function showGreetingWizard() {
                     if (state.location) parts.push(`Location: ${state.location}`);
                     if (state.selectedBeats.size > 0) parts.push(`Story beats: ${Array.from(state.selectedBeats).join(', ')}`);
                     if (state.customScenario) parts.push(state.customScenario);
-                    plotHook = parts.join('. ') || 'A meeting between the character and {{user}}';
+                    plotHook = parts.join('. ') || "角色与 {{user}} 的一次见面";
                 }
 
                 const toneNames = Array.from(state.selectedTones).map(id => {
@@ -4472,9 +4479,9 @@ async function showGreetingWizard() {
             try {
                 const enhanced = await enhanceGreetingDescription(current, state.charData);
                 dlg.find('#ugw_greeting_preview_text').val(enhanced.trim());
-                toastr.success('Added more description!');
+                toastr.success("已补充描写！");
             } catch (e) {
-                toastr.error('Failed to enhance');
+                toastr.error("润色失败");
             }
             setButtonLoading($(this), false);
         });
@@ -4487,9 +4494,9 @@ async function showGreetingWizard() {
             try {
                 const enhanced = await enhanceGreetingDialogue(current, state.charData);
                 dlg.find('#ugw_greeting_preview_text').val(enhanced.trim());
-                toastr.success('Added more dialogue!');
+                toastr.success("已补充对白！");
             } catch (e) {
-                toastr.error('Failed to enhance');
+                toastr.error("润色失败");
             }
             setButtonLoading($(this), false);
         });
@@ -4498,16 +4505,16 @@ async function showGreetingWizard() {
             const current = dlg.find('#ugw_greeting_preview_text').val();
             if (!current) return;
 
-            const tone = await Popup.show.input('Adjust Tone', 'What tone would you like? (e.g., more romantic, darker, funnier)');
+            const tone = await Popup.show.input("调整语气", "你想要怎样的语气？例如更浪漫、更黑暗或更幽默。");
             if (!tone) return;
 
             setButtonLoading($(this), true);
             try {
                 const adjusted = await adjustGreetingTone(current, state.charData, tone);
                 dlg.find('#ugw_greeting_preview_text').val(adjusted.trim());
-                toastr.success('Tone adjusted!');
+                toastr.success("语气已调整！");
             } catch (e) {
-                toastr.error('Failed to adjust');
+                toastr.error("调整失败");
             }
             setButtonLoading($(this), false);
         });
@@ -4530,7 +4537,7 @@ async function showGreetingWizard() {
                     if (state.location) parts.push(`Location: ${state.location}`);
                     if (state.selectedBeats.size > 0) parts.push(`Story beats: ${Array.from(state.selectedBeats).join(', ')}`);
                     if (state.customScenario) parts.push(state.customScenario);
-                    plotHook = parts.join('. ') || 'A meeting between the character and {{user}}';
+                    plotHook = parts.join('. ') || "角色与 {{user}} 的一次见面";
                 }
 
                 const toneNames = Array.from(state.selectedTones).map(id => {
@@ -4576,7 +4583,7 @@ async function showGreetingWizard() {
 
                 state.generatedGreeting = await generateGreetingFromPrompt(prompt, state.charData, null);
                 dlg.find('#ugw_greeting_preview_text').val(state.generatedGreeting);
-                toastr.success('Regenerated!');
+                toastr.success("已重新生成！");
             } catch (e) {
                 toastr.error(e.message);
             }
@@ -4587,23 +4594,23 @@ async function showGreetingWizard() {
         dlg.find('#ugw_save_greeting').on('click', async function () {
             const greeting = dlg.find('#ugw_greeting_preview_text').val().trim();
             if (!greeting) {
-                toastr.warning('Add greeting text');
+                toastr.warning("请填写开场白");
                 return;
             }
 
             setButtonLoading($(this), true);
             try {
                 const num = await saveAlternateGreeting(state.charIndex, greeting);
-                toastr.success(`Greeting #${num} saved to ${state.charData.name}!`);
+                toastr.success(`开场白第 ${num} 条已保存到 ${state.charData.name} 的角色卡！`);
 
-                dlg.find('#ugw_success_message').text(`Greeting #${num} has been added to ${state.charData.name}!`);
+                dlg.find('#ugw_success_message').text(`开场白第 ${num} 条已添加到 ${state.charData.name} 的角色卡！`);
                 dlg.find('.ugw-step').hide();
                 dlg.find('.ugw-step[data-step="success"]').show().addClass('up-visible');
                 dlg.find('.up-progress-step').addClass('completed');
 
                 launchConfetti(dlg.find('#ugw_confetti_canvas')[0]);
             } catch (e) {
-                toastr.error('Failed: ' + e.message);
+                toastr.error("操作失败：" + e.message);
             }
             setButtonLoading($(this), false);
         });
@@ -4639,10 +4646,10 @@ async function showGreetingWizard() {
         });
 
         updateStepDisplay();
-        await callGenericPopup(dlg, POPUP_TYPE.TEXT, '', { wide: true, large: true, okButton: false, cancelButton: 'Close', allowVerticalScrolling: true });
+        await callGenericPopup(dlg, POPUP_TYPE.TEXT, '', { wide: true, large: true, okButton: false, cancelButton: "关闭", allowVerticalScrolling: true });
     } catch (e) {
         console.error('[Ultimate Persona] Greeting wizard error:', e);
-        toastr.error('Failed to open: ' + e.message);
+        toastr.error("打开失败：" + e.message);
     }
 }
 
@@ -4657,7 +4664,7 @@ async function showPersonaGreetingWizard() {
         // Get personas
         const personas = getAllPersonas();
         if (personas.length === 0) {
-            toastr.warning('No personas found. Create a persona first!');
+            toastr.warning("暂无用户人设，请先创建一个。");
             return;
         }
 
@@ -4730,11 +4737,11 @@ async function showPersonaGreetingWizard() {
             $(this).addClass('selected');
             const avatarId = $(this).data('avatar');
             state.selectedPersona = personas.find(p => p.avatarId === avatarId);
-            dlg.find('#ugp_selected_persona_name').text(state.selectedPersona?.name || 'None');
+            dlg.find('#ugp_selected_persona_name').text(state.selectedPersona?.name || "无");
 
             // Show preview
             if (state.selectedPersona) {
-                const desc = state.selectedPersona.description || 'No description available';
+                const desc = state.selectedPersona.description || "暂无描述";
                 dlg.find('#ugp_persona_preview_content').text(desc.substring(0, 300) + (desc.length > 300 ? '...' : ''));
                 dlg.find('#ugp_persona_preview').show();
             }
@@ -4742,7 +4749,7 @@ async function showPersonaGreetingWizard() {
 
         dlg.find('#ugp_next_to_char').on('click', () => {
             if (!state.selectedPersona) {
-                toastr.warning('Please select a persona');
+                toastr.warning("请选择用户人设");
                 return;
             }
 
@@ -4789,8 +4796,8 @@ async function showPersonaGreetingWizard() {
         });
 
         function updateCharDisplay() {
-            const name = state.charIndex >= 0 ? characters[state.charIndex]?.name : 'None';
-            dlg.find('#ugp_selected_char_name').text(name || 'None');
+            const name = state.charIndex >= 0 ? characters[state.charIndex]?.name : "无";
+            dlg.find('#ugp_selected_char_name').text(name || "无");
 
             // Show pairing preview
             if (state.selectedPersona && state.charIndex >= 0) {
@@ -4815,7 +4822,7 @@ async function showPersonaGreetingWizard() {
 
         dlg.find('#ugp_next_to_type').on('click', () => {
             if (state.charIndex < 0) {
-                toastr.warning('Please select a character');
+                toastr.warning("请选择角色");
                 return;
             }
             state.charData = getCharacterData(state.charIndex);
@@ -4848,19 +4855,19 @@ async function showPersonaGreetingWizard() {
             if (state.storyType === 'canon') {
                 // For canon, hide scenario selection - we'll use character card analysis during plot hook generation
                 dlg.find('#ugp_scenarios_section').hide();
-                dlg.find('#ugp_scenarios_subtitle').text('Canon mode: Character card will be analyzed during plot hook generation');
+                dlg.find('#ugp_scenarios_subtitle').text("原作模式会在生成剧情引子时分析角色卡");
             } else if (state.storyType === 'au') {
                 // Show AU genres
                 const auGenres = offlineData.auTypes || [];
                 renderScenarioChips(dlg.find('#ugp_au_scenarios_chips'), auGenres, '');
                 dlg.find('#ugp_au_scenarios').show();
-                dlg.find('#ugp_scenarios_subtitle').text('Select an AU genre to expand upon');
+                dlg.find('#ugp_scenarios_subtitle').text("请选择要展开的平行世界类型");
             } else if (state.storyType === 'nsfw') {
                 // Show NSFW genres
                 const nsfwGenres = offlineData.nsfwScenarios || [];
                 renderScenarioChips(dlg.find('#ugp_nsfw_scenarios_chips'), nsfwGenres, '');
                 dlg.find('#ugp_nsfw_scenarios').show();
-                dlg.find('#ugp_scenarios_subtitle').text('Select a romantic scenario genre to expand upon');
+                dlg.find('#ugp_scenarios_subtitle').text("请选择要展开的浪漫场景类型");
             }
         });
 
@@ -4900,7 +4907,7 @@ async function showPersonaGreetingWizard() {
 
         dlg.find('#ugp_next_to_premise').on('click', () => {
             if (!state.storyType) {
-                toastr.warning('Please select a story type');
+                toastr.warning("请选择故事类型");
                 return;
             }
 
@@ -5006,7 +5013,7 @@ async function showPersonaGreetingWizard() {
 
         // Add custom positive beat
         dlg.find('#ugp_add_positive_beat').on('click', async function () {
-            const beat = await Popup.show.input('Add Positive Story Beat', 'Enter a positive story beat:');
+            const beat = await Popup.show.input("添加正面情节", "请输入一段正面情节：");
             if (!beat || !beat.trim()) return;
 
             const beatText = beat.trim();
@@ -5018,12 +5025,12 @@ async function showPersonaGreetingWizard() {
             container.append(`<div class="ugw-beat-chip selected" data-beat="${beatText.replace(/"/g, '&quot;')}">${beatText}</div>`);
             state.selectedBeats.add(beatText);
             updatePersonaBeatsDisplay();
-            toastr.success(`Added "${beatText}" positive beat!`);
+            toastr.success(`已添加正面情节“${beatText}”！`);
         });
 
         // Add custom negative beat
         dlg.find('#ugp_add_negative_beat').on('click', async function () {
-            const beat = await Popup.show.input('Add Negative Story Beat', 'Enter a tension/conflict story beat:');
+            const beat = await Popup.show.input("添加冲突情节", "请输入一段紧张或冲突情节：");
             if (!beat || !beat.trim()) return;
 
             const beatText = beat.trim();
@@ -5035,7 +5042,7 @@ async function showPersonaGreetingWizard() {
             container.append(`<div class="ugw-beat-chip selected" data-beat="${beatText.replace(/"/g, '&quot;')}">${beatText}</div>`);
             state.selectedBeats.add(beatText);
             updatePersonaBeatsDisplay();
-            toastr.success(`Added "${beatText}" negative beat!`);
+            toastr.success(`已添加冲突情节“${beatText}”！`);
         });
 
         // Beats
@@ -5094,7 +5101,7 @@ async function showPersonaGreetingWizard() {
                 : contextParts.join('\n');
 
             if (!fullInput) {
-                toastr.warning('Add some details or select tags first');
+                toastr.warning("请先填写细节或选择标签");
                 return;
             }
 
@@ -5105,7 +5112,7 @@ async function showPersonaGreetingWizard() {
                 state.customScenario = enhanced;
             } catch (e) {
                 console.error(e);
-                toastr.error('Failed to enhance');
+                toastr.error("润色失败");
             }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
@@ -5114,11 +5121,11 @@ async function showPersonaGreetingWizard() {
             state.customScenario = dlg.find('#ugp_scenario_custom').val().trim();
 
             if (state.premiseMode === 'preset' && !state.selectedPreset) {
-                toastr.warning('Please select a premise');
+                toastr.warning("请选择故事背景");
                 return;
             }
             if (state.premiseMode === 'custom' && !state.relationship && !state.location && state.selectedBeats.size === 0 && !state.customScenario) {
-                toastr.warning('Please add some scenario details');
+                toastr.warning("请补充场景细节");
                 return;
             }
 
@@ -5149,7 +5156,7 @@ async function showPersonaGreetingWizard() {
                         parts.push(`Story beats: ${Array.from(state.selectedBeats).join(', ')}`);
                     }
                     if (state.customScenario) parts.push(state.customScenario);
-                    premiseSummary = parts.join('. ') || 'A meeting between {{user}} and the character';
+                    premiseSummary = parts.join('. ') || "{{user}} 与角色的一次见面";
                 }
 
                 // Generate hooks with premise information and persona data
@@ -5170,13 +5177,13 @@ async function showPersonaGreetingWizard() {
                 renderHooks(dlg.find('#ugp_hooks_list'), hooks, state.selectedHookIndex);
 
                 if (hooks.length === 0) {
-                    toastr.warning('No hooks generated. Try again.');
+                    toastr.warning("未生成剧情引子，请重试。");
                 } else {
-                    toastr.success(`Generated ${hooks.length} plot hooks!`);
+                    toastr.success(`已生成 ${hooks.length} 条剧情引子！`);
                 }
             } catch (e) {
                 console.error('[Ultimate Persona] Hook generation error:', e);
-                toastr.error('Failed to generate hooks: ' + e.message);
+                toastr.error("生成剧情引子失败：" + e.message);
             } finally {
                 setButtonLoading($(this), false);
             }
@@ -5209,7 +5216,7 @@ async function showPersonaGreetingWizard() {
         dlg.find('#ugp_enhance_hook').on('click', async function () {
             const input = dlg.find('#ugp_custom_hook_text').val().trim();
             if (!input) {
-                toastr.warning('Enter a hook first');
+                toastr.warning("请先填写剧情引子");
                 return;
             }
             $(this).prop('disabled', true).find('i').addClass('fa-spin');
@@ -5218,7 +5225,7 @@ async function showPersonaGreetingWizard() {
                 dlg.find('#ugp_custom_hook_text').val(enhanced);
                 state.customHookText = enhanced;
             } catch (e) {
-                toastr.error('Failed to enhance');
+                toastr.error("润色失败");
             }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
@@ -5226,18 +5233,18 @@ async function showPersonaGreetingWizard() {
         // Continue from hooks to details
         dlg.find('#ugp_next_to_details').on('click', () => {
             if (!state.useCustomHook && state.selectedHookIndex < 0 && state.hooks.length > 0) {
-                toastr.warning('Please select a plot hook or use a custom scenario');
+                toastr.warning("请选择剧情引子，或使用自定义场景");
                 return;
             }
             if (state.useCustomHook && !state.customHookText.trim()) {
-                toastr.warning('Please enter a custom hook');
+                toastr.warning("请输入自定义剧情引子");
                 return;
             }
 
             // Update summary
             dlg.find('#ugp_summary_persona').text(state.selectedPersona.name);
             dlg.find('#ugp_summary_char').text(state.charData.name);
-            dlg.find('#ugp_summary_type').text(state.storyType.charAt(0).toUpperCase() + state.storyType.slice(1));
+            dlg.find('#ugp_summary_type').text(storyTypeLabels[state.storyType] || '未指定');
 
             let premiseSummary = '';
             if (state.useCustomHook) {
@@ -5251,7 +5258,7 @@ async function showPersonaGreetingWizard() {
                 if (state.relationship) parts.push(state.relationship);
                 if (state.location) parts.push(`at ${state.location}`);
                 if (state.selectedBeats.size > 0) parts.push(`${state.selectedBeats.size} story beats`);
-                premiseSummary = parts.join(', ') || 'Custom scenario';
+                premiseSummary = parts.join(', ') || "自定义场景";
             }
             dlg.find('#ugp_summary_premise').text(premiseSummary);
 
@@ -5332,7 +5339,7 @@ async function showPersonaGreetingWizard() {
                     if (state.location) parts.push(`Location: ${state.location}`);
                     if (state.selectedBeats.size > 0) parts.push(`Story beats: ${Array.from(state.selectedBeats).join(', ')}`);
                     if (state.customScenario) parts.push(state.customScenario);
-                    plotHook = parts.join('. ') || 'A meeting between {{user}} and the character';
+                    plotHook = parts.join('. ') || "{{user}} 与角色的一次见面";
                 }
 
                 const toneNames = Array.from(state.selectedTones).map(id => {
@@ -5406,9 +5413,9 @@ async function showPersonaGreetingWizard() {
             try {
                 const enhanced = await enhanceGreetingDescription(current, state.charData);
                 dlg.find('#ugp_greeting_preview_text').val(enhanced.trim());
-                toastr.success('Added more description!');
+                toastr.success("已补充描写！");
             } catch (e) {
-                toastr.error('Failed to enhance');
+                toastr.error("润色失败");
             }
             setButtonLoading($(this), false);
         });
@@ -5421,9 +5428,9 @@ async function showPersonaGreetingWizard() {
             try {
                 const enhanced = await enhanceGreetingDialogue(current, state.charData);
                 dlg.find('#ugp_greeting_preview_text').val(enhanced.trim());
-                toastr.success('Added more dialogue!');
+                toastr.success("已补充对白！");
             } catch (e) {
-                toastr.error('Failed to enhance');
+                toastr.error("润色失败");
             }
             setButtonLoading($(this), false);
         });
@@ -5436,9 +5443,9 @@ async function showPersonaGreetingWizard() {
             try {
                 const enhanced = await enhanceGreetingPersona(current, state.charData, state.selectedPersona);
                 dlg.find('#ugp_greeting_preview_text').val(enhanced.trim());
-                toastr.success('Added more persona references!');
+                toastr.success("已增加对用户人设的描写！");
             } catch (e) {
-                toastr.error('Failed to enhance');
+                toastr.error("润色失败");
             }
             setButtonLoading($(this), false);
         });
@@ -5447,16 +5454,16 @@ async function showPersonaGreetingWizard() {
             const current = dlg.find('#ugp_greeting_preview_text').val();
             if (!current) return;
 
-            const tone = await Popup.show.input('Adjust Tone', 'What tone would you like? (e.g., more romantic, darker, funnier)');
+            const tone = await Popup.show.input("调整语气", "你想要怎样的语气？例如更浪漫、更黑暗或更幽默。");
             if (!tone) return;
 
             setButtonLoading($(this), true);
             try {
                 const adjusted = await adjustGreetingTone(current, state.charData, tone);
                 dlg.find('#ugp_greeting_preview_text').val(adjusted.trim());
-                toastr.success('Tone adjusted!');
+                toastr.success("语气已调整！");
             } catch (e) {
-                toastr.error('Failed to adjust');
+                toastr.error("调整失败");
             }
             setButtonLoading($(this), false);
         });
@@ -5479,7 +5486,7 @@ async function showPersonaGreetingWizard() {
                     if (state.location) parts.push(`Location: ${state.location}`);
                     if (state.selectedBeats.size > 0) parts.push(`Story beats: ${Array.from(state.selectedBeats).join(', ')}`);
                     if (state.customScenario) parts.push(state.customScenario);
-                    plotHook = parts.join('. ') || 'A meeting between {{user}} and the character';
+                    plotHook = parts.join('. ') || "{{user}} 与角色的一次见面";
                 }
 
                 const toneNames = Array.from(state.selectedTones).map(id => {
@@ -5527,7 +5534,7 @@ async function showPersonaGreetingWizard() {
 
                 state.generatedGreeting = await generateGreetingFromPrompt(prompt, state.charData, state.selectedPersona);
                 dlg.find('#ugp_greeting_preview_text').val(state.generatedGreeting);
-                toastr.success('Regenerated!');
+                toastr.success("已重新生成！");
             } catch (e) {
                 toastr.error(e.message);
             }
@@ -5544,23 +5551,23 @@ async function showPersonaGreetingWizard() {
         dlg.find('#ugp_save_greeting').on('click', async function () {
             const greeting = dlg.find('#ugp_greeting_preview_text').val().trim();
             if (!greeting) {
-                toastr.warning('Add greeting text');
+                toastr.warning("请填写开场白");
                 return;
             }
 
             setButtonLoading($(this), true);
             try {
                 const num = await saveAlternateGreeting(state.charIndex, greeting);
-                toastr.success(`Greeting #${num} saved to ${state.charData.name}!`);
+                toastr.success(`开场白第 ${num} 条已保存到 ${state.charData.name} 的角色卡！`);
 
-                dlg.find('#ugp_success_message').text(`Greeting #${num} featuring ${state.selectedPersona.name} has been added to ${state.charData.name}!`);
+                dlg.find('#ugp_success_message').text(`第 ${num} 条开场白（${state.selectedPersona.name} 登场）已添加到 ${state.charData.name} 的角色卡！`);
                 dlg.find('.ugp-step').hide();
                 dlg.find('.ugp-step[data-step="success"]').show().addClass('up-visible');
                 dlg.find('.up-progress-step').addClass('completed');
 
                 launchConfetti(dlg.find('#ugp_confetti_canvas')[0]);
             } catch (e) {
-                toastr.error('Failed: ' + e.message);
+                toastr.error("操作失败：" + e.message);
             }
             setButtonLoading($(this), false);
         });
@@ -5587,7 +5594,7 @@ async function showPersonaGreetingWizard() {
             dlg.find('.ugp-persona-card, .up-char-card, .ugw-preset-chip, .ugw-beat-chip, .ugw-tone-chip, .ugw-story-card, .ugw-idea-chip, .ugp-focus-option, .ugw-canon-chip, .up-au-option, .up-nsfw-option').removeClass('selected');
             dlg.find('.ugp-focus-option[data-focus="balanced"]').addClass('selected');
             dlg.find('#ugp_selected_preset, #ugp_selected_beats_display, #ugp_quick_ideas, #ugp_persona_preview, #ugp_pairing_preview, #ugp_greeting_preview, #ugp_canon_elements, #ugp_au_elements, #ugp_nsfw_elements, #ugp_nsfw_tones_group').hide();
-            dlg.find('#ugp_selected_persona_name').text('None');
+            dlg.find('#ugp_selected_persona_name').text("无");
             dlg.find('#ugp_scenario_custom').val('');
             currentStep = 1;
             updateStepDisplay();
@@ -5598,10 +5605,10 @@ async function showPersonaGreetingWizard() {
         });
 
         updateStepDisplay();
-        await callGenericPopup(dlg, POPUP_TYPE.TEXT, '', { wide: true, large: true, okButton: false, cancelButton: 'Close', allowVerticalScrolling: true });
+        await callGenericPopup(dlg, POPUP_TYPE.TEXT, '', { wide: true, large: true, okButton: false, cancelButton: "关闭", allowVerticalScrolling: true });
     } catch (e) {
         console.error('[Ultimate Persona] Persona greeting wizard error:', e);
-        toastr.error('Failed to open: ' + e.message);
+        toastr.error("打开失败：" + e.message);
     }
 }
 
@@ -5618,11 +5625,11 @@ function showQuickMenu(btn) {
     let recentHtml = '';
     if (recentHistory.length > 0) {
         recentHtml = `
-            <div class="up-quick-menu-header">Recent Personas</div>
+            <div class="up-quick-menu-header">最近创建的人设</div>
             ${recentHistory.map(h => `
                 <div class="up-quick-menu-item up-quick-recent" data-id="${h.id}">
                     <i class="fa-solid fa-clock-rotate-left"></i>
-                    <span>${h.name || 'Unnamed'} (${h.characterName || '?'})</span>
+                    <span>${h.name || "未命名"} (${h.characterName || '?'})</span>
                 </div>
             `).join('')}
             <div class="up-quick-menu-divider"></div>
@@ -5631,30 +5638,30 @@ function showQuickMenu(btn) {
 
     const menu = $(`
         <div class="up-quick-menu">
-            <div class="up-quick-menu-header">Create Persona</div>
+            <div class="up-quick-menu-header">创建用户人设</div>
             <div class="up-quick-menu-item" id="up_quick_new">
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <span>New Persona (from Character)</span>
+                <span>根据角色卡新建人设</span>
             </div>
             <div class="up-quick-menu-item" id="up_quick_standalone">
                 <i class="fa-solid fa-bolt"></i>
-                <span>Quick Standalone Persona</span>
+                <span>快速创建独立人设</span>
             </div>
             <div class="up-quick-menu-divider"></div>
-            <div class="up-quick-menu-header">Create Greeting</div>
+            <div class="up-quick-menu-header">创建开场白</div>
             <div class="up-quick-menu-item" id="up_quick_greeting">
                 <i class="fa-solid fa-message"></i>
-                <span>New Alternate Greeting</span>
+                <span>新建备用开场白</span>
             </div>
             <div class="up-quick-menu-item" id="up_quick_greeting_persona">
                 <i class="fa-solid fa-user-pen"></i>
-                <span>Greeting with Persona</span>
+                <span>带用户人设的开场白</span>
             </div>
             <div class="up-quick-menu-divider"></div>
             ${recentHtml}
             <div class="up-quick-menu-item" id="up_quick_settings">
                 <i class="fa-solid fa-gear"></i>
-                <span>Settings</span>
+                <span>设置</span>
             </div>
         </div>
     `);
@@ -5714,7 +5721,7 @@ function addUltimatePersonaButton() {
     // Remove any existing button first
     $('#ultimate_persona_button').remove();
 
-    const btn = $('<div id="ultimate_persona_button" class="fa-solid fa-wand-magic-sparkles menu_button menu_button_icon interactable" title="Ultimate Persona Generator"></div>');
+    const btn = $("<div id=\"ultimate_persona_button\" class=\"fa-solid fa-wand-magic-sparkles menu_button menu_button_icon interactable\" title=\"Ultimate Persona 人设生成器\"></div>");
 
     // Try multiple possible locations
     const targetSelectors = [

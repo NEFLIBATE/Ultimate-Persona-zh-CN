@@ -1,4 +1,4 @@
-<div class="ultimate-persona-container ugw-container">
+<div class="ultimate-persona-container ugw-container" lang="zh-Hans">
     <!-- Confetti Canvas -->
     <canvas id="ugw_confetti_canvas" class="up-confetti-canvas"></canvas>
 
@@ -6,49 +6,49 @@
     <div class="up-progress-bar">
         <div class="up-progress-step active" data-step="1">
             <div class="up-progress-icon">1</div>
-            <span>Character</span>
+            <span>角色</span>
         </div>
         <div class="up-progress-line"></div>
         <div class="up-progress-step" data-step="2">
             <div class="up-progress-icon">2</div>
-            <span>Story Type</span>
+            <span>故事类型</span>
         </div>
         <div class="up-progress-line"></div>
         <div class="up-progress-step" data-step="3">
             <div class="up-progress-icon">3</div>
-            <span>Premise</span>
+            <span>故事背景</span>
         </div>
         <div class="up-progress-line"></div>
         <div class="up-progress-step" data-step="4">
             <div class="up-progress-icon">4</div>
-            <span>Plot Hooks</span>
+            <span>剧情引子</span>
         </div>
         <div class="up-progress-line"></div>
         <div class="up-progress-step" data-step="5">
             <div class="up-progress-icon">5</div>
-            <span>Details</span>
+            <span>细节</span>
         </div>
         <div class="up-progress-line"></div>
         <div class="up-progress-step" data-step="6">
             <div class="up-progress-icon">6</div>
-            <span>Generate</span>
+            <span>生成</span>
         </div>
     </div>
 
     <!-- Step 1: Character Selection -->
     <div class="ugw-step up-step-animate" data-step="1">
         <div class="up-step-header">
-            <h2><i class="fa-solid fa-message"></i> Create Alternate Greeting</h2>
-            <p class="up-subtitle">Generate a new greeting for any character</p>
+            <h2><i class="fa-solid fa-message"></i> 创建备用开场白</h2>
+            <p class="up-subtitle">为任意角色生成新开场白</p>
         </div>
 
         <!-- Search and Actions -->
         <div class="up-char-search-row">
             <div class="up-search-box">
                 <i class="fa-solid fa-search"></i>
-                <input type="text" id="ugw_char_search" class="up-input" placeholder="Search characters...">
+                <input type="text" id="ugw_char_search" class="up-input" placeholder="搜索角色……">
             </div>
-            <button id="ugw_random_char" class="up-btn up-btn-outline" title="Random character">
+            <button id="ugw_random_char" class="up-btn up-btn-outline" title="随机角色">
                 <i class="fa-solid fa-dice"></i>
             </button>
         </div>
@@ -67,27 +67,27 @@
         </div>
 
         <div class="up-selected-char-display">
-            <span class="up-selected-label">Selected:</span>
-            <span id="ugw_selected_char_name" class="up-selected-name">None</span>
+            <span class="up-selected-label">已选：</span>
+            <span id="ugw_selected_char_name" class="up-selected-name">无</span>
         </div>
 
         <!-- Character Greeting Preview -->
         <div class="ugw-greeting-preview" id="ugw_greeting_preview" style="display: none;">
             <div class="ugw-preview-header">
                 <i class="fa-solid fa-eye"></i>
-                <span>Existing Greetings: <strong id="ugw_greeting_count">0</strong></span>
+                <span>已有开场白： <strong id="ugw_greeting_count">0</strong></span>
             </div>
             <div class="ugw-preview-sample" id="ugw_greeting_sample"></div>
         </div>
 
         <div class="up-info-box">
             <i class="fa-solid fa-circle-info"></i>
-            <span>The AI will analyze this character's existing greetings to match their style and voice.</span>
+            <span>AI 将分析这个角色已有的开场白，以贴合其风格和口吻。</span>
         </div>
 
         <div class="up-actions">
             <button id="ugw_next_to_type" class="up-btn up-btn-primary">
-                <span class="btn-text">Continue</span> <i class="fa-solid fa-arrow-right"></i>
+                <span class="btn-text">继续</span> <i class="fa-solid fa-arrow-right"></i>
             </button>
         </div>
     </div>
@@ -95,8 +95,8 @@
     <!-- Step 2: Story Type Selection -->
     <div class="ugw-step up-step-animate" data-step="2" style="display: none;">
         <div class="up-step-header">
-            <h2><i class="fa-solid fa-book-open"></i> Story Type</h2>
-            <p class="up-subtitle">What kind of greeting for <strong id="ugw_char_name_display"></strong>?</p>
+            <h2><i class="fa-solid fa-book-open"></i> 故事类型</h2>
+            <p class="up-subtitle">你想为 <strong id="ugw_char_name_display"></strong> 生成怎样的开场白？</p>
         </div>
 
         <div class="ugw-story-type-cards">
@@ -104,12 +104,12 @@
                 <div class="ugw-story-icon">
                     <i class="fa-solid fa-scroll"></i>
                 </div>
-                <h3>Canon</h3>
-                <p>Stay true to the character's established world, lore, and storyline. The greeting fits naturally into their universe.</p>
+                <h3>原作世界观</h3>
+                <p>遵循角色已有的世界观、背景和故事，让开场白自然融入原作。</p>
                 <div class="ugw-story-examples">
-                    <span class="ugw-example-tag">In-universe events</span>
-                    <span class="ugw-example-tag">Canonical settings</span>
-                    <span class="ugw-example-tag">Lore-accurate</span>
+                    <span class="ugw-example-tag">原作事件</span>
+                    <span class="ugw-example-tag">原作场景</span>
+                    <span class="ugw-example-tag">符合原作设定</span>
                 </div>
             </div>
 
@@ -117,12 +117,12 @@
                 <div class="ugw-story-icon">
                     <i class="fa-solid fa-shuffle"></i>
                 </div>
-                <h3>Alternate Universe</h3>
-                <p>Place the character in a new context. Focus on their personality and appearance in a different setting.</p>
+                <h3>平行世界</h3>
+                <p>把角色放入新的环境，保留其个性和外貌，探索角色在新背景中的表现。</p>
                 <div class="ugw-story-examples">
-                    <span class="ugw-example-tag">Modern day</span>
-                    <span class="ugw-example-tag">Coffee shop</span>
-                    <span class="ugw-example-tag">Role swap</span>
+                    <span class="ugw-example-tag">现代背景</span>
+                    <span class="ugw-example-tag">咖啡馆</span>
+                    <span class="ugw-example-tag">身份互换</span>
                 </div>
             </div>
 
@@ -130,12 +130,12 @@
                 <div class="ugw-story-icon">
                     <i class="fa-solid fa-heart"></i>
                 </div>
-                <h3>Romantic / NSFW</h3>
-                <p>An intimate or romantic encounter with the character. Focus on tension, chemistry, and emotional connection.</p>
+                <h3>浪漫 / 成人</h3>
+                <p>与角色展开亲密或浪漫的情节，着重描写张力、默契与情感联系。</p>
                 <div class="ugw-story-examples">
-                    <span class="ugw-example-tag">First kiss</span>
-                    <span class="ugw-example-tag">Confession</span>
-                    <span class="ugw-example-tag">Intimate</span>
+                    <span class="ugw-example-tag">初吻</span>
+                    <span class="ugw-example-tag">告白</span>
+                    <span class="ugw-example-tag">亲密</span>
                 </div>
             </div>
         </div>
@@ -143,8 +143,8 @@
         <!-- Scenarios Section (shown based on selected story type) -->
         <div class="ugw-scenarios-section" id="ugw_scenarios_section" style="display: none;">
             <div class="up-step-header">
-                <h3><i class="fa-solid fa-list"></i> Scenarios</h3>
-                <p class="up-subtitle" id="ugw_scenarios_subtitle">Select a scenario to expand upon in the next step</p>
+                <h3><i class="fa-solid fa-list"></i> 场景</h3>
+                <p class="up-subtitle" id="ugw_scenarios_subtitle">选择一个场景，在下一步进一步展开</p>
             </div>
             
             <!-- Canon Scenarios (Tropes) -->
@@ -165,10 +165,10 @@
 
         <div class="up-actions up-actions-split">
             <button id="ugw_back_to_char" class="up-btn up-btn-secondary">
-                <i class="fa-solid fa-arrow-left"></i> Back
+                <i class="fa-solid fa-arrow-left"></i> 返回
             </button>
             <button id="ugw_next_to_premise" class="up-btn up-btn-primary">
-                <span class="btn-text">Continue</span> <i class="fa-solid fa-arrow-right"></i>
+                <span class="btn-text">继续</span> <i class="fa-solid fa-arrow-right"></i>
             </button>
         </div>
     </div>
@@ -176,16 +176,16 @@
     <!-- Step 3: Premise Selection (Preset vs Custom) -->
     <div class="ugw-step up-step-animate" data-step="3" style="display: none;">
         <div class="up-step-header">
-            <h2><i class="fa-solid fa-compass"></i> Choose Your Premise</h2>
-            <p class="up-subtitle">Start with a preset or build your own scenario</p>
+            <h2><i class="fa-solid fa-compass"></i> 选择故事背景</h2>
+            <p class="up-subtitle">从预设开始，也可以自己构建场景</p>
         </div>
 
         <div class="ugw-premise-tabs">
             <button class="ugw-premise-tab active" data-tab="preset">
-                <i class="fa-solid fa-tags"></i> Popular Presets
+                <i class="fa-solid fa-tags"></i> 热门预设
             </button>
             <button class="ugw-premise-tab" data-tab="custom">
-                <i class="fa-solid fa-pencil"></i> Custom Scenario
+                <i class="fa-solid fa-pencil"></i> 自定义场景
             </button>
         </div>
 
@@ -193,17 +193,17 @@
         <div class="ugw-premise-panel active" data-panel="preset">
             <div class="ugw-preset-categories">
                 <div class="ugw-category-label">
-                    <i class="fa-solid fa-heart"></i> Relationship Dynamics
+                    <i class="fa-solid fa-heart"></i> 关系模式
                 </div>
                 <div class="ugw-preset-chips" id="ugw_relationship_presets"></div>
 
                 <div class="ugw-category-label">
-                    <i class="fa-solid fa-masks-theater"></i> Tropes & Scenarios
+                    <i class="fa-solid fa-masks-theater"></i> 常见桥段和场景
                 </div>
                 <div class="ugw-preset-chips" id="ugw_trope_presets"></div>
 
                 <div class="ugw-category-label">
-                    <i class="fa-solid fa-bolt"></i> Encounters
+                    <i class="fa-solid fa-bolt"></i> 相遇方式
                 </div>
                 <div class="ugw-preset-chips" id="ugw_encounter_presets"></div>
             </div>
@@ -211,7 +211,7 @@
             <div class="ugw-selected-preset" id="ugw_selected_preset" style="display: none;">
                 <div class="ugw-selected-preset-header">
                     <i class="fa-solid fa-bookmark"></i>
-                    <span>Selected Premise</span>
+                    <span>已选故事背景</span>
                 </div>
                 <div class="ugw-selected-preset-content" id="ugw_preset_content"></div>
             </div>
@@ -220,30 +220,30 @@
         <!-- Custom Panel -->
         <div class="ugw-premise-panel" data-panel="custom" style="display: none;">
             <div class="up-form-group">
-                <label><i class="fa-solid fa-users"></i> Your Relationship with the Character</label>
+                <label><i class="fa-solid fa-users"></i> 你与角色的关系</label>
                 <div class="ugw-relationship-chips" id="ugw_relationship_chips"></div>
-                <input type="text" id="ugw_relationship_custom" class="up-input up-mt-10" placeholder="Or describe your own relationship...">
+                <input type="text" id="ugw_relationship_custom" class="up-input up-mt-10" placeholder="或者自定义双方的关系……">
             </div>
 
             <div class="up-form-group">
-                <label><i class="fa-solid fa-location-dot"></i> Where is this happening?</label>
+                <label><i class="fa-solid fa-location-dot"></i> 故事发生在哪里？</label>
                 <div class="ugw-location-chips" id="ugw_location_chips"></div>
-                <input type="text" id="ugw_location_custom" class="up-input up-mt-10" placeholder="Or describe a custom location...">
+                <input type="text" id="ugw_location_custom" class="up-input up-mt-10" placeholder="或者描述自定义地点……">
             </div>
 
             <div class="up-form-group">
-                <label><i class="fa-solid fa-film"></i> What's happening in the scene?</label>
-                <p class="up-subtitle" style="margin-bottom: 10px; font-size: 0.85em;">Click to add story beats, or write your own scenario</p>
+                <label><i class="fa-solid fa-film"></i> 这个场景发生了什么？</label>
+                <p class="up-subtitle" style="margin-bottom: 10px; font-size: 0.85em;">点击添加情节，也可以自行编写场景</p>
                 
                 <div class="ugw-beats-section">
                     <div class="ugw-beats-column">
                         <div class="ugw-beats-header">
-                            <span><i class="fa-solid fa-sun"></i> Positive Beats</span>
+                            <span><i class="fa-solid fa-sun"></i> 正面情节</span>
                             <div>
-                                <button id="ugw_add_positive_beat" class="up-btn-icon" title="Add custom positive beat" style="margin-right: 5px;">
+                                <button id="ugw_add_positive_beat" class="up-btn-icon" title="添加自定义正面情节" style="margin-right: 5px;">
                                     <i class="fa-solid fa-plus"></i>
                                 </button>
-                                <button id="ugw_refresh_positive_beats" class="up-btn-icon" title="Refresh">
+                                <button id="ugw_refresh_positive_beats" class="up-btn-icon" title="刷新">
                                     <i class="fa-solid fa-rotate"></i>
                                 </button>
                             </div>
@@ -252,12 +252,12 @@
                     </div>
                     <div class="ugw-beats-column">
                         <div class="ugw-beats-header">
-                            <span><i class="fa-solid fa-cloud"></i> Tension / Conflict</span>
+                            <span><i class="fa-solid fa-cloud"></i> 张力 / 冲突</span>
                             <div>
-                                <button id="ugw_add_negative_beat" class="up-btn-icon" title="Add custom negative beat" style="margin-right: 5px;">
+                                <button id="ugw_add_negative_beat" class="up-btn-icon" title="添加自定义冲突情节" style="margin-right: 5px;">
                                     <i class="fa-solid fa-plus"></i>
                                 </button>
-                                <button id="ugw_refresh_negative_beats" class="up-btn-icon" title="Refresh">
+                                <button id="ugw_refresh_negative_beats" class="up-btn-icon" title="刷新">
                                     <i class="fa-solid fa-rotate"></i>
                                 </button>
                             </div>
@@ -267,13 +267,13 @@
                 </div>
 
                 <div class="ugw-selected-beats" id="ugw_selected_beats_display" style="display: none;">
-                    <span class="ugw-beats-label">Selected beats:</span>
+                    <span class="ugw-beats-label">已选情节：</span>
                     <div id="ugw_selected_beats_list"></div>
                 </div>
 
                 <div class="up-textarea-with-magic up-mt-10">
-                    <textarea id="ugw_scenario_custom" class="up-textarea" rows="3" placeholder="Describe the scenario in detail, or combine it with selected beats above..."></textarea>
-                    <button id="ugw_enhance_scenario" class="up-btn-magic" title="Enhance with AI">
+                    <textarea id="ugw_scenario_custom" class="up-textarea" rows="3" placeholder="详细描述场景，也可以结合上方已选的情节……"></textarea>
+                    <button id="ugw_enhance_scenario" class="up-btn-magic" title="AI 润色">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                     </button>
                 </div>
@@ -282,10 +282,10 @@
 
         <div class="up-actions up-actions-split">
             <button id="ugw_back_to_type" class="up-btn up-btn-secondary">
-                <i class="fa-solid fa-arrow-left"></i> Back
+                <i class="fa-solid fa-arrow-left"></i> 返回
             </button>
             <button id="ugw_next_to_hooks" class="up-btn up-btn-primary">
-                <span class="btn-text">Continue</span> <i class="fa-solid fa-arrow-right"></i>
+                <span class="btn-text">继续</span> <i class="fa-solid fa-arrow-right"></i>
             </button>
         </div>
     </div>
@@ -293,23 +293,23 @@
     <!-- Step 4: Plot Hook Generation -->
     <div class="ugw-step up-step-animate" data-step="4" style="display: none;">
         <div class="up-step-header">
-            <h2><i class="fa-solid fa-bookmark"></i> Generate Plot Hooks</h2>
-            <p class="up-subtitle">Preview scenario ideas before generating the greeting</p>
+            <h2><i class="fa-solid fa-bookmark"></i> 生成剧情引子</h2>
+            <p class="up-subtitle">生成开场白前先预览场景点子</p>
         </div>
 
         <div class="up-hook-section">
             <div class="up-hooks-header">
-                <h3><i class="fa-solid fa-bookmark"></i> Plot Hook</h3>
+                <h3><i class="fa-solid fa-bookmark"></i> 剧情引子</h3>
                 <button id="ugw_generate_hooks" class="up-btn up-btn-primary up-btn-small">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Ideas
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> 生成点子
                 </button>
             </div>
 
             <div class="up-hooks-list" id="ugw_hooks_list">
                 <div class="up-empty-state">
                     <i class="fa-solid fa-bookmark"></i>
-                    <p>No hooks generated yet</p>
-                    <span>Click "Generate Ideas" to create plot hooks</span>
+                    <p>尚未生成剧情引子</p>
+                    <span>点击“生成点子”创建剧情引子</span>
                 </div>
             </div>
 
@@ -319,11 +319,11 @@
                         <input type="checkbox" id="ugw_use_custom_hook">
                         <div class="up-checkbox-custom"></div>
                     </div>
-                    <span>Use My Own Scenario</span>
+                    <span>使用自定义场景</span>
                 </label>
                 <div class="up-textarea-with-magic up-mt-10">
-                    <textarea id="ugw_custom_hook_text" class="up-textarea" rows="3" placeholder="Write a custom scenario... (checking the box above will use this instead of generated hooks)"></textarea>
-                    <button id="ugw_enhance_hook" class="up-btn-magic" title="Enhance with AI">
+                    <textarea id="ugw_custom_hook_text" class="up-textarea" rows="3" placeholder="填写自定义场景。勾选上方选项后将直接使用这段内容。"></textarea>
+                    <button id="ugw_enhance_hook" class="up-btn-magic" title="AI 润色">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                     </button>
                 </div>
@@ -332,10 +332,10 @@
 
         <div class="up-actions up-actions-split">
             <button id="ugw_back_to_premise" class="up-btn up-btn-secondary">
-                <i class="fa-solid fa-arrow-left"></i> Back
+                <i class="fa-solid fa-arrow-left"></i> 返回
             </button>
             <button id="ugw_next_to_details" class="up-btn up-btn-primary">
-                <span class="btn-text">Continue</span> <i class="fa-solid fa-arrow-right"></i>
+                <span class="btn-text">继续</span> <i class="fa-solid fa-arrow-right"></i>
             </button>
         </div>
     </div>
@@ -343,24 +343,24 @@
     <!-- Step 5: Final Details -->
     <div class="ugw-step up-step-animate" data-step="5" style="display: none;">
         <div class="up-step-header">
-            <h2><i class="fa-solid fa-sliders"></i> Fine-Tune Your Greeting</h2>
-            <p class="up-subtitle">Adjust the final details before generation</p>
+            <h2><i class="fa-solid fa-sliders"></i> 微调开场白</h2>
+            <p class="up-subtitle">生成前调整最后的细节</p>
         </div>
 
         <!-- Summary of selections -->
         <div class="ugw-summary-box">
-            <h3><i class="fa-solid fa-clipboard-list"></i> Your Scenario</h3>
+            <h3><i class="fa-solid fa-clipboard-list"></i> 你的场景</h3>
             <div class="ugw-summary-content">
                 <div class="ugw-summary-row">
-                    <span class="ugw-summary-label">Character:</span>
+                    <span class="ugw-summary-label">角色：</span>
                     <span id="ugw_summary_char" class="ugw-summary-value"></span>
                 </div>
                 <div class="ugw-summary-row">
-                    <span class="ugw-summary-label">Story Type:</span>
+                    <span class="ugw-summary-label">故事类型：</span>
                     <span id="ugw_summary_type" class="ugw-summary-value"></span>
                 </div>
                 <div class="ugw-summary-row">
-                    <span class="ugw-summary-label">Premise:</span>
+                    <span class="ugw-summary-label">故事背景：</span>
                     <span id="ugw_summary_premise" class="ugw-summary-value"></span>
                 </div>
             </div>
@@ -368,53 +368,53 @@
 
         <!-- Narration Style -->
         <div class="up-form-group">
-            <label><i class="fa-solid fa-feather"></i> Narration Style</label>
+            <label><i class="fa-solid fa-feather"></i> 叙事视角</label>
             <div class="up-narration-options" id="ugw_narration_options"></div>
         </div>
 
         <!-- Length Preference -->
         <div class="up-form-group">
-            <label><i class="fa-solid fa-ruler-horizontal"></i> Greeting Length</label>
+            <label><i class="fa-solid fa-ruler-horizontal"></i> 开场白长度</label>
             <div class="ugw-length-options">
                 <div class="ugw-length-option" data-length="short">
-                    <div class="ugw-length-name">Short</div>
-                    <div class="ugw-length-desc">1-2 paragraphs</div>
+                    <div class="ugw-length-name">短</div>
+                    <div class="ugw-length-desc">1–2 段</div>
                 </div>
                 <div class="ugw-length-option selected" data-length="medium">
-                    <div class="ugw-length-name">Medium</div>
-                    <div class="ugw-length-desc">3-4 paragraphs</div>
+                    <div class="ugw-length-name">中等</div>
+                    <div class="ugw-length-desc">3–4 段</div>
                 </div>
                 <div class="ugw-length-option" data-length="long">
-                    <div class="ugw-length-name">Long</div>
-                    <div class="ugw-length-desc">5+ paragraphs</div>
+                    <div class="ugw-length-name">长</div>
+                    <div class="ugw-length-desc">5 段以上</div>
                 </div>
             </div>
         </div>
 
         <!-- Tone Adjustment -->
         <div class="up-form-group">
-            <label><i class="fa-solid fa-palette"></i> Tone Emphasis</label>
+            <label><i class="fa-solid fa-palette"></i> 侧重语气</label>
             <div class="ugw-tone-chips" id="ugw_tone_chips"></div>
         </div>
 
         <!-- NSFW-specific tones (shown when NSFW is selected) -->
         <div class="up-form-group" id="ugw_nsfw_tones_group" style="display: none;">
-            <label><i class="fa-solid fa-fire"></i> Intimate Tone <span class="up-optional">(NSFW-specific)</span></label>
+            <label><i class="fa-solid fa-fire"></i> 亲密语气 <span class="up-optional">（成人剧情专用）</span></label>
             <div class="ugw-tone-chips" id="ugw_nsfw_tone_chips"></div>
         </div>
 
         <!-- Additional Instructions -->
         <div class="up-form-group">
-            <label><i class="fa-solid fa-message"></i> Additional Instructions <span class="up-optional">(optional)</span></label>
-            <textarea id="ugw_additional_instructions" class="up-textarea" rows="2" placeholder="Any specific details, dialogue, or elements you want included..."></textarea>
+            <label><i class="fa-solid fa-message"></i> 补充要求 <span class="up-optional">（可选）</span></label>
+            <textarea id="ugw_additional_instructions" class="up-textarea" rows="2" placeholder="希望加入的细节、对白或情节……"></textarea>
         </div>
 
         <div class="up-actions up-actions-split">
             <button id="ugw_back_to_hooks" class="up-btn up-btn-secondary">
-                <i class="fa-solid fa-arrow-left"></i> Back
+                <i class="fa-solid fa-arrow-left"></i> 返回
             </button>
             <button id="ugw_generate_greeting" class="up-btn up-btn-primary up-btn-large">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> <span class="btn-text">Generate Greeting</span>
+                <i class="fa-solid fa-wand-magic-sparkles"></i> <span class="btn-text">生成开场白</span>
             </button>
         </div>
     </div>
@@ -422,40 +422,40 @@
     <!-- Step 6: Review & Save -->
     <div class="ugw-step up-step-animate" data-step="6" style="display: none;">
         <div class="up-step-header">
-            <h2><i class="fa-solid fa-check-double"></i> Review Your Greeting</h2>
-            <p class="up-subtitle">Edit, enhance, and save to <strong id="ugw_final_char_name"></strong></p>
+            <h2><i class="fa-solid fa-check-double"></i> 审核开场白</h2>
+            <p class="up-subtitle">编辑和润色开场白后，保存到 <strong id="ugw_final_char_name"></strong> 的角色卡</p>
         </div>
 
         <div class="up-form-group">
             <label for="ugw_greeting_preview_text">
-                <i class="fa-solid fa-message"></i> Generated Greeting
+                <i class="fa-solid fa-message"></i> 生成的开场白
             </label>
-            <textarea id="ugw_greeting_preview_text" class="up-textarea up-textarea-large" rows="14" placeholder="Your greeting will appear here..."></textarea>
+            <textarea id="ugw_greeting_preview_text" class="up-textarea up-textarea-large" rows="14" placeholder="开场白将显示在这里……"></textarea>
         </div>
 
         <!-- Enhancement Options -->
         <div class="ugw-enhance-options">
-            <span class="ugw-enhance-label">Quick Enhance:</span>
+            <span class="ugw-enhance-label">快速润色：</span>
             <button id="ugw_more_description" class="up-btn up-btn-outline up-btn-small">
-                <i class="fa-solid fa-image"></i> More Description
+                <i class="fa-solid fa-image"></i> 增加描写
             </button>
             <button id="ugw_more_dialogue" class="up-btn up-btn-outline up-btn-small">
-                <i class="fa-solid fa-comments"></i> More Dialogue
+                <i class="fa-solid fa-comments"></i> 增加对白
             </button>
             <button id="ugw_adjust_tone" class="up-btn up-btn-outline up-btn-small">
-                <i class="fa-solid fa-palette"></i> Adjust Tone
+                <i class="fa-solid fa-palette"></i> 调整语气
             </button>
         </div>
 
         <div class="up-actions up-actions-three">
             <button id="ugw_back_to_details" class="up-btn up-btn-secondary">
-                <i class="fa-solid fa-arrow-left"></i> Back
+                <i class="fa-solid fa-arrow-left"></i> 返回
             </button>
             <button id="ugw_regenerate_greeting" class="up-btn up-btn-outline">
-                <i class="fa-solid fa-rotate"></i> <span class="btn-text">Regenerate</span>
+                <i class="fa-solid fa-rotate"></i> <span class="btn-text">重新生成</span>
             </button>
             <button id="ugw_save_greeting" class="up-btn up-btn-success up-btn-large">
-                <i class="fa-solid fa-save"></i> <span class="btn-text">Save to Character</span>
+                <i class="fa-solid fa-save"></i> <span class="btn-text">保存到角色卡</span>
             </button>
         </div>
     </div>
@@ -466,15 +466,15 @@
             <div class="up-success-icon">
                 <i class="fa-solid fa-check-circle"></i>
             </div>
-            <h2>Greeting Saved!</h2>
-            <p class="up-success-message" id="ugw_success_message">Your greeting has been added successfully!</p>
+            <h2>开场白已保存！</h2>
+            <p class="up-success-message" id="ugw_success_message">开场白已成功添加！</p>
 
             <div class="up-success-actions">
                 <button id="ugw_create_another" class="up-btn up-btn-primary up-btn-large">
-                    <i class="fa-solid fa-plus"></i> Create Another
+                    <i class="fa-solid fa-plus"></i> 再创建一个
                 </button>
                 <button id="ugw_close_wizard" class="up-btn up-btn-secondary">
-                    <i class="fa-solid fa-times"></i> Close
+                    <i class="fa-solid fa-times"></i> 关闭
                 </button>
             </div>
         </div>
