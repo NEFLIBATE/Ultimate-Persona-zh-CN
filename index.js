@@ -63,6 +63,16 @@ let offlineData = {
     booruTagMappings: {},
 };
 
+const settingLabels = {
+    modern: '现代',
+    fantasy: '奇幻',
+    scifi: '科幻',
+    ancient: '古风',
+    wuxia: '武侠',
+    steampunk: '蒸汽朋克',
+    postapoc: '末世',
+};
+
 // Default settings
 const defaultSettings = {
     // Prompts
@@ -786,6 +796,7 @@ async function generateFinalPersona(charData, charAnalysis, personaData) {
         .replace('{{background_info}}', backgroundParts.join('\n') || 'Create a fitting backstory.')
         .replace(/\{\{dynamic_type\}\}/g, personaData.dynamicType)
         .replace('{{dynamic_description}}', dynamicDesc);
+    prompt += `\n\n背景 / 时代：${settingLabels[personaData.setting] || '未指定'}。请让人物经历、社会环境、服装与用语符合这一设定。`;
     if (!personaData.name) {
         prompt += '\n\n请为用户人设取名，并在开头添加一行“姓名：具体名字”。';
     }
@@ -1387,6 +1398,7 @@ async function generateStandalonePersona(personaData) {
 名字：${personaData.name || '请起一个合适的名字'}
 性别：${genderLabels[personaData.gender] || '未指定'}
 气质：${personaData.vibe || '自由发挥'}
+背景 / 时代：${settingLabels[personaData.setting] || '未指定'}（请确保人物经历、社会环境、服装与用语符合这一设定）
 职业：${personaData.profession || '未指定'}
 
 外貌设定：
@@ -1449,6 +1461,10 @@ async function showQuickPersonaPopup() {
             upbringing: '', motivation: '', backgroundFull: '',
             personaAvatarId: null,
         };
+
+        dlg.find('.upq-setting-tab').removeClass('active').filter(function () {
+            return $(this).data('setting') === state.setting;
+        }).addClass('active');
 
         let currentStep = 1;
 
@@ -1688,6 +1704,7 @@ async function showQuickPersonaPopup() {
             try {
                 const result = await generateStandalonePersona({
                     name: state.personaName,
+                    setting: state.setting,
                     gender: state.gender,
                     vibe: state.vibe,
                     height: state.height,
@@ -1725,6 +1742,7 @@ async function showQuickPersonaPopup() {
             try {
                 const result = await generateStandalonePersona({
                     name: dlg.find('#upq_final_name').val().trim(),
+                    setting: state.setting,
                     gender: state.gender,
                     vibe: state.vibe,
                     height: state.height,
@@ -1884,6 +1902,10 @@ async function showUltimatePersonaPopup() {
             plotMode: settings.defaultPlotMode, auType: '', nsfwType: '',
             personaAvatarId: null, generatedGreeting: '', length: 'medium',
         };
+
+        dlg.find('.up-setting-tab').removeClass('active').filter(function () {
+            return $(this).data('setting') === state.setting;
+        }).addClass('active');
 
         let currentStep = 1;
 
@@ -2513,6 +2535,7 @@ async function showUltimatePersonaPopup() {
             try {
                 const result = await generateFinalPersona(state.charData, state.charAnalysis, {
                     name: state.personaName || null,
+                    setting: state.setting,
                     gender: state.gender, vibe: state.vibe,
                     height: state.height, bodyType: state.bodyType,
                     hairColor: state.hairColor, hairType: state.hairType,
@@ -2545,6 +2568,7 @@ async function showUltimatePersonaPopup() {
             try {
                 const result = await generateFinalPersona(state.charData, state.charAnalysis, {
                     name: dlg.find('#up_final_name').val().trim() || null,
+                    setting: state.setting,
                     gender: state.gender, vibe: state.vibe,
                     height: state.height, bodyType: state.bodyType,
                     hairColor: state.hairColor, hairType: state.hairType,

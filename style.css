@@ -427,14 +427,15 @@
 
 /* Setting Tabs */
 .up-setting-tabs {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
     gap: 8px;
     margin-bottom: 10px;
 }
 
 .up-setting-tab {
-    flex: 1;
-    padding: 10px 15px;
+    min-width: 0;
+    padding: 10px 8px;
     border: 2px solid var(--SmartThemeBorderColor);
     border-radius: 8px;
     background: transparent;
@@ -2932,7 +2933,7 @@
     }
 
     .up-setting-tabs {
-        flex-direction: column;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .up-actions-split,
