@@ -104,6 +104,7 @@ const DEFAULT_PERSONA_PROMPT = `根据以下设定，用简体中文创建详细
 
 用户人设资料
 - 名字：{{persona_name}}
+- 年龄：{{age}}
 - 性别：{{gender}}
 - 气质 / 风格：{{vibe}}
 - 职业：{{profession}}
@@ -140,6 +141,7 @@ const DEFAULT_HOOKS_PROMPT = `为这两个人物生成 {{hook_count}} 条简体�
 特质：{{char_traits}}
 
 用户人设：{{persona_name}}
+年龄：{{age}}
 职业：{{profession}}
 关系模式：{{dynamic_type}}
 优点：{{positive_traits}}
@@ -428,7 +430,7 @@ Return only valid JSON. For card_type, choose one exact value from the three val
     }
 }
 
-async function generateTraitsFromAI(charAnalysis, dynamicType, gender, vibe, existingSelected = []) {
+async function generateTraitsFromAI(charAnalysis, dynamicType, gender, vibe, existingSelected = [], age = '') {
     const settings = getSettings();
     const cardType = charAnalysis?.card_type || 'single_character';
     const subjectContext = (charAnalysis?.subjects || []).map(subject => `${subject.name || subject.role || '角色'}: ${[...subject.traits, subject.motivation].filter(Boolean).join(', ')}`).filter(Boolean).join('; ');
@@ -437,7 +439,7 @@ async function generateTraitsFromAI(charAnalysis, dynamicType, gender, vibe, exi
         : cardType === 'multiple_characters'
             ? `The persona may have a ${dynamicType || 'complement'} dynamic with relevant members of the group; keep each person's identity and relationships distinct.`
             : `The persona has a ${dynamicType || 'complement'} relationship with the card's central character.`;
-    const prompt = `Generate traits for a ${gender || 'any gender'} persona with vibe "${vibe || 'interesting'}".
+    const prompt = `Generate traits for a ${gender || 'any gender'} persona with age "${age || 'unspecified'}" and vibe "${vibe || 'interesting'}".
 Reference card type: ${CHARACTER_CARD_TYPE_LABELS[cardType] || cardType}
 Card focus: ${charAnalysis?.focus || 'not specified'}
 Card summary: ${charAnalysis?.summary || 'not specified'}
@@ -684,6 +686,7 @@ World/Setting: ${charData.scenario || 'Not specified'}
 Interpretation rule: ${cardGuidance}
 
 PERSONA: ${personaData?.name || '{{user}}'}
+Age: ${personaData?.age || 'unspecified'}
 Profession: ${personaData?.profession || 'unspecified'}
 Dynamic: ${dynamicType}
 Traits: ${(personaData?.positiveTraits || []).join(', ')}
@@ -891,10 +894,12 @@ async function generateFinalPersona(charData, charAnalysis, personaData) {
         if (personaData.secret) backgroundParts.push(`Secret: ${personaData.secret}`);
     }
 
+    const hasAgePlaceholder = settings.personaPrompt.includes('{{age}}');
     let prompt = settings.personaPrompt
         .replace(/\{\{char_name\}\}/g, charData.name)
         .replace('{{char_traits}}', getCharacterAnalysisPreview(charAnalysis, 'traits') || charAnalysis.summary || '')
         .replace(/\{\{persona_name\}\}/g, personaData.name || '{{user}}')
+        .replace(/\{\{age\}\}/g, personaData.age || '未指定')
         .replace('{{gender}}', genderLabels[personaData.gender] || '未指定')
         .replace('{{vibe}}', personaData.vibe || 'unique')
         .replace('{{profession}}', personaData.profession || 'unspecified')
@@ -904,6 +909,9 @@ async function generateFinalPersona(charData, charAnalysis, personaData) {
         .replace('{{background_info}}', backgroundParts.join('\n') || 'Create a fitting backstory.')
         .replace(/\{\{dynamic_type\}\}/g, personaData.dynamicType)
         .replace('{{dynamic_description}}', dynamicDesc);
+    if (personaData.age && !hasAgePlaceholder) {
+        prompt += `\n\n用户指定年龄：${personaData.age}。请将这一年龄设定准确融入人物档案。`;
+    }
     prompt += `\n\n背景 / 时代：${settingLabels[personaData.setting] || '未指定'}。请让人物经历、社会环境、服装与用语符合这一设定。`;
     const cardType = charAnalysis?.card_type || 'single_character';
     const subjectContext = (charAnalysis?.subjects || []).map(subject => `${subject.name || subject.role}${subject.role ? `（${subject.role}）` : ''}：${[...subject.traits, subject.motivation].filter(Boolean).join('、')}`).filter(Boolean).join('；');
@@ -2003,7 +2011,7 @@ async function showUltimatePersonaPopup() {
         const state = {
             charIndex: this_chid >= 0 ? this_chid : -1,
             charData: null, charAnalysis: null,
-            personaName: '', gender: '', vibe: '',
+            personaName: '', age: '', gender: '', vibe: '',
             setting: settings.defaultSetting,
             height: '', bodyType: '', hairColor: '', hairType: '', eyeColor: '', clothing: '', profession: '', weapon: '', physicalNotes: '',
             positiveTraits: [], negativeTraits: [],
@@ -2052,6 +2060,7 @@ async function showUltimatePersonaPopup() {
 
         const updateSummary = () => {
             dlg.find('#up_summary_name').text(state.personaName || "（由 AI 生成）");
+            dlg.find('#up_summary_age').text(state.age || "（未指定）");
             dlg.find('#up_summary_gender').text(genderLabels[state.gender] || '不限');
             dlg.find('#up_summary_profession').text(state.profession || "（未指定）");
             dlg.find('#up_summary_vibe').text(state.vibe || "（未指定）");
@@ -2149,6 +2158,9 @@ async function showUltimatePersonaPopup() {
 
         // Step 2 handlers
         dlg.find('#up_back_to_character').on('click', () => { currentStep = 1; updateStepDisplay(); });
+        dlg.find('#up_persona_age').on('input', function () {
+            state.age = $(this).val().trim();
+        });
 
         dlg.on('click', '.up-vibe-chip', function () {
             dlg.find('.up-vibe-chip').removeClass('selected');
@@ -2176,6 +2188,7 @@ async function showUltimatePersonaPopup() {
 
         dlg.find('#up_next_to_appearance').on('click', () => {
             state.personaName = dlg.find('#up_persona_name').val().trim();
+            state.age = dlg.find('#up_persona_age').val().trim();
             state.gender = dlg.find('#up_persona_gender').val();
             state.vibe = dlg.find('#up_persona_vibe').val().trim();
             currentStep = 3;
@@ -2183,7 +2196,14 @@ async function showUltimatePersonaPopup() {
         });
 
         // Step 3 handlers
-        dlg.find('#up_back_to_identity').on('click', () => { currentStep = 2; updateStepDisplay(); });
+        dlg.find('#up_back_to_identity').on('click', () => {
+            dlg.find('#up_persona_name').val(state.personaName);
+            dlg.find('#up_persona_age').val(state.age);
+            dlg.find('#up_persona_gender').val(state.gender);
+            dlg.find('#up_persona_vibe').val(state.vibe);
+            currentStep = 2;
+            updateStepDisplay();
+        });
 
         dlg.on('click', '.up-setting-tab', function () {
             dlg.find('.up-setting-tab').removeClass('active');
@@ -2253,7 +2273,7 @@ async function showUltimatePersonaPopup() {
 
             setButtonLoading($(this), true);
             try {
-                let traits = await generateTraitsFromAI(state.charAnalysis, 'complement', state.gender, state.vibe);
+                let traits = await generateTraitsFromAI(state.charAnalysis, 'complement', state.gender, state.vibe, [], state.age);
                 if (!traits?.positive?.length) traits = getTraitsFromOffline();
                 state.positiveTraits = traits.positive;
                 state.negativeTraits = traits.negative;
@@ -2352,7 +2372,7 @@ async function showUltimatePersonaPopup() {
         dlg.find('#up_regen_positive').on('click', async function () {
             $(this).find('i').addClass('fa-spin');
             const selected = Array.from(state.selectedPositive);
-            const traits = await generateTraitsFromAI(state.charAnalysis, state.dynamicType || 'complement', state.gender, state.vibe, [...selected, ...Array.from(state.selectedNegative)]);
+            const traits = await generateTraitsFromAI(state.charAnalysis, state.dynamicType || 'complement', state.gender, state.vibe, [...selected, ...Array.from(state.selectedNegative)], state.age);
             const newTraits = traits?.positive?.length ? traits.positive : getRandomFromOffline('positiveTraits', settings.traitCount, state.positiveTraits);
             state.positiveTraits = [...selected, ...newTraits.slice(0, settings.traitCount - selected.length)];
             renderTraitChips(dlg.find('#up_positive_traits'), state.positiveTraits, state.selectedPositive);
@@ -2363,7 +2383,7 @@ async function showUltimatePersonaPopup() {
         dlg.find('#up_regen_negative').on('click', async function () {
             $(this).find('i').addClass('fa-spin');
             const selected = Array.from(state.selectedNegative);
-            const traits = await generateTraitsFromAI(state.charAnalysis, state.dynamicType || 'complement', state.gender, state.vibe, [...selected, ...Array.from(state.selectedPositive)]);
+            const traits = await generateTraitsFromAI(state.charAnalysis, state.dynamicType || 'complement', state.gender, state.vibe, [...selected, ...Array.from(state.selectedPositive)], state.age);
             const count = Math.max(3, settings.traitCount - 1);
             const newTraits = traits?.negative?.length ? traits.negative : getRandomFromOffline('negativeTraits', count, state.negativeTraits);
             state.negativeTraits = [...selected, ...newTraits.slice(0, count - selected.length)];
@@ -2621,6 +2641,7 @@ async function showUltimatePersonaPopup() {
             try {
                 state.hooks = await generateHooks(state.charData, state.charAnalysis, {
                     name: state.personaName,
+                    age: state.age,
                     positiveTraits: Array.from(state.selectedPositive),
                     negativeTraits: Array.from(state.selectedNegative),
                     profession: state.profession,
@@ -2668,6 +2689,7 @@ async function showUltimatePersonaPopup() {
                 const result = await generateFinalPersona(state.charData, state.charAnalysis, {
                     name: state.personaName || null,
                     setting: state.setting,
+                    age: state.age,
                     gender: state.gender, vibe: state.vibe,
                     height: state.height, bodyType: state.bodyType,
                     hairColor: state.hairColor, hairType: state.hairType,
@@ -2701,6 +2723,7 @@ async function showUltimatePersonaPopup() {
                 const result = await generateFinalPersona(state.charData, state.charAnalysis, {
                     name: dlg.find('#up_final_name').val().trim() || null,
                     setting: state.setting,
+                    age: state.age,
                     gender: state.gender, vibe: state.vibe,
                     height: state.height, bodyType: state.bodyType,
                     hairColor: state.hairColor, hairType: state.hairType,

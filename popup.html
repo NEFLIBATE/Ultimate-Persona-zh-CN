@@ -106,7 +106,7 @@
         </div>
     </div>
 
-    <!-- Step 2: Identity (Name, Gender, Vibe) -->
+    <!-- Step 2: Identity (Name, Age, Gender, Vibe) -->
     <div class="up-step up-step-animate" data-step="2" style="display: none;">
         <div class="up-step-header">
             <h2><i class="fa-solid fa-id-card"></i> 人设身份</h2>
@@ -120,6 +120,11 @@
                     <span class="up-optional">（留空由 AI 建议）</span>
                 </label>
                 <input type="text" id="up_persona_name" class="up-input" placeholder="输入名字……">
+            </div>
+
+            <div class="up-form-group up-form-flex">
+                <label for="up_persona_age">年龄 <span class="up-optional">（可留空）</span></label>
+                <input type="text" id="up_persona_age" class="up-input" placeholder="例如：25岁、约300岁" autocomplete="off">
             </div>
 
             <div class="up-form-group">
@@ -515,6 +520,10 @@
                 <div class="up-summary-row">
                     <span class="up-summary-label">名字：</span>
                     <span id="up_summary_name" class="up-summary-value"></span>
+                </div>
+                <div class="up-summary-row">
+                    <span class="up-summary-label">年龄：</span>
+                    <span id="up_summary_age" class="up-summary-value"></span>
                 </div>
                 <div class="up-summary-row">
                     <span class="up-summary-label">性别：</span>
