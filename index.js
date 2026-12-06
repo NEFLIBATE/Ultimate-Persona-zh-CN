@@ -99,8 +99,8 @@ const defaultSettings = {
 // Default prompts
 const DEFAULT_PERSONA_PROMPT = `根据以下设定，用简体中文创建详细的用户人设。
 
-参考角色：{{char_name}}
-角色特质：{{char_traits}}
+参考卡片：{{char_name}}
+核心特质 / 主题：{{char_traits}}
 
 用户人设资料
 - 名字：{{persona_name}}
@@ -330,29 +330,124 @@ function launchConfetti(canvas) {
 
 // ==================== AI FUNCTIONS ====================
 
+const CHARACTER_CARD_TYPE_LABELS = {
+    single_character: '单角色卡（一位角色为核心）',
+    multiple_characters: '多角色卡（多位角色为核心）',
+    world_lore: '大世界 / 世界观卡（设定、势力、地点或规则为核心）',
+};
+
+const CHARACTER_CARD_TYPE_GUIDANCE = {
+    single_character: '以卡片中的核心人物为对象，分析其个人性格、动机与经历。',
+    multiple_characters: '分别分析重要人物及其关系，不要把多人揉成一个角色；人设应能与其中一位或多位人物自然互动。',
+    world_lore: '把卡片视为世界设定，不要把世界、地点或势力当成人物；围绕其规则、势力、氛围与冲突分析，并让人设合理地生活或行动在这个世界中。',
+};
+
+function normalizeCharacterAnalysis(analysis, charData) {
+    const allowedTypes = Object.keys(CHARACTER_CARD_TYPE_LABELS);
+    const rawCardType = String(analysis?.card_type || '').trim().toLowerCase();
+    const cardType = allowedTypes.includes(rawCardType) ? rawCardType
+        : /multiple|multi|多位|多角色/.test(rawCardType) ? 'multiple_characters'
+            : /world|lore|大世界|世界观/.test(rawCardType) ? 'world_lore'
+                : /single|一位角色|单角色/.test(rawCardType) ? 'single_character' : '';
+    const toList = value => Array.isArray(value)
+        ? value.map(item => String(item ?? '').trim()).filter(Boolean)
+        : typeof value === 'string' && value.trim() ? [value.trim()] : [];
+    const subjects = Array.isArray(analysis?.subjects) ? analysis.subjects.map(subject => ({
+        name: String(subject?.name || '').trim(),
+        role: String(subject?.role || '').trim(),
+        traits: toList(subject?.traits),
+        motivation: String(subject?.motivation || '').trim(),
+    })).filter(subject => subject.name || subject.role || subject.traits.length || subject.motivation) : [];
+    const keyEntities = toList(analysis?.key_entities);
+
+    return {
+        card_type: cardType,
+        focus: String(analysis?.focus || charData.name || '卡片中的核心内容').trim(),
+        summary: String(analysis?.summary || '根据卡片中提供的信息进行分析；未提及的细节不作推断。').trim(),
+        key_entities: keyEntities.length ? keyEntities : subjects.map(subject => subject.name).filter(Boolean),
+        subjects,
+        relationships: toList(analysis?.relationships),
+        worldbuilding: toList(analysis?.worldbuilding),
+        traits: toList(analysis?.traits),
+        motivations: toList(analysis?.motivations),
+        story_hooks: toList(analysis?.story_hooks),
+    };
+}
+
+function getCharacterAnalysisPreview(analysis, field) {
+    if (analysis?.card_type === 'multiple_characters' && analysis.subjects?.length && ['traits', 'motivations'].includes(field)) {
+        return analysis.subjects.map(subject => {
+            const detail = field === 'traits' ? subject.traits.join('、') : subject.motivation;
+            return detail ? `${subject.name || subject.role || '角色'}：${detail}` : '';
+        }).filter(Boolean).join('；') || (analysis[field] || []).join('、');
+    }
+    if (analysis?.card_type === 'world_lore' && field === 'traits') {
+        return (analysis.worldbuilding?.length ? analysis.worldbuilding : analysis.traits || []).join('、');
+    }
+    return (analysis?.[field] || []).join('、');
+}
+
 async function analyzeCharacter(charData) {
-    const prompt = `Analyze this character:
+    const prompt = `Analyze this character card and adapt the analysis to what the card actually represents.
 Name: ${charData.name}
 Description: ${charData.description}
 Personality: ${charData.personality}
-Scenario: ${charData.scenario}
+Scenario / setting: ${charData.scenario}
+Opening message: ${charData.first_mes}
 
-Provide JSON: { "traits": [...], "motivations": [...], "story_hooks": [...] }`;
+First classify the card as exactly one of these literal values (do not translate them):
+- single_character: one identifiable character is the clear focus.
+- multiple_characters: two or more identifiable characters are substantially defined; mentioning other people in passing does not qualify.
+- world_lore: the main focus is a setting, universe, lore, factions, places, or world rules rather than one central character.
+When uncertain, choose the type best supported by the actual content. Do not invent details that are not in the card.
+
+Return only valid JSON. For card_type, choose one exact value from the three values above; do not copy the placeholder or return a list:
+{
+  "card_type": "<single_character OR multiple_characters OR world_lore>",
+  "focus": "the main person, group, or world focus",
+  "summary": "a concise analysis grounded in the card",
+  "key_entities": ["important people, groups, places, or concepts"],
+  "subjects": [{"name": "person", "role": "role in the card", "traits": ["individual traits"], "motivation": "individual motivation"}],
+  "relationships": ["important relationships among the named subjects, when the card defines them"],
+  "worldbuilding": ["setting tone, rules, factions, or conflicts when relevant"],
+  "traits": ["for a single character: core personality traits; for a group: only shared dynamics; for a world: only its tone/themes"],
+  "motivations": ["for a single character: core drives; for a group/world: group drivers or setting conflicts"],
+  "story_hooks": ["specific hooks grounded in the card"]
+}`;
 
     try {
         const response = await generateLocalizedText({ prompt, systemPrompt: 'Respond only with valid JSON.' });
         const match = response.match(/\{[\s\S]*\}/);
-        if (match) return JSON.parse(match[0]);
+        if (!match) throw new Error('No JSON analysis returned');
+        const analysis = normalizeCharacterAnalysis(JSON.parse(match[0]), charData);
+        if (!analysis.card_type) throw new Error('No valid card type returned');
+        return analysis;
     } catch (e) {
         console.error('[Ultimate Persona] Analysis error:', e);
+        throw new Error('AI 未能明确判断角色卡类型或返回有效分析，请重试。');
     }
-    return { traits: ['complex'], motivations: ['connection'], story_hooks: ['meeting'] };
 }
 
 async function generateTraitsFromAI(charAnalysis, dynamicType, gender, vibe, existingSelected = []) {
     const settings = getSettings();
+    const cardType = charAnalysis?.card_type || 'single_character';
+    const subjectContext = (charAnalysis?.subjects || []).map(subject => `${subject.name || subject.role || '角色'}: ${[...subject.traits, subject.motivation].filter(Boolean).join(', ')}`).filter(Boolean).join('; ');
+    const relationshipInstruction = cardType === 'world_lore'
+        ? `Build a persona who can live and act in this setting; do not treat the setting itself as a relationship partner. The ${dynamicType || 'complement'} preference applies only to a relevant in-world person or conflict supported by the card.`
+        : cardType === 'multiple_characters'
+            ? `The persona may have a ${dynamicType || 'complement'} dynamic with relevant members of the group; keep each person's identity and relationships distinct.`
+            : `The persona has a ${dynamicType || 'complement'} relationship with the card's central character.`;
     const prompt = `Generate traits for a ${gender || 'any gender'} persona with vibe "${vibe || 'interesting'}".
-They have a ${dynamicType || 'complement'} relationship with someone with traits: ${(charAnalysis.traits || []).join(', ')}.
+Reference card type: ${CHARACTER_CARD_TYPE_LABELS[cardType] || cardType}
+Card focus: ${charAnalysis?.focus || 'not specified'}
+Card summary: ${charAnalysis?.summary || 'not specified'}
+Distinct people: ${subjectContext || (charAnalysis?.key_entities || []).join(', ') || 'not specified'}
+Relationships between subjects: ${(charAnalysis?.relationships || []).join('; ') || 'not specified'}
+Character traits / world themes: ${(charAnalysis?.traits || []).join(', ')}
+Motivations / conflicts: ${(charAnalysis?.motivations || []).join(', ')}
+Worldbuilding: ${(charAnalysis?.worldbuilding || []).join('; ') || 'not specified'}
+Adaptation rule: ${CHARACTER_CARD_TYPE_GUIDANCE[cardType] || CHARACTER_CARD_TYPE_GUIDANCE.single_character}
+Relationship design: ${relationshipInstruction}
 ${existingSelected.length > 0 ? `EXCLUDE: ${existingSelected.join(', ')}` : ''}
 
 Respond with JSON: { "positive": [...${settings.traitCount} traits], "negative": [...${Math.max(3, settings.traitCount - 1)} flaws] }`;
@@ -557,23 +652,36 @@ async function generateHooks(charData, charAnalysis, personaData, dynamicType, p
 
     if (plotMode === 'canon') {
         modeName = 'CANON INTEGRATION';
-        modeInstructions = 'Stay within the character\'s established world and lore.';
+        modeInstructions = 'Stay within the selected card\'s established characters, world, and lore; use its classified focus as the source of canon.';
     } else if (plotMode === 'au') {
         const auInfo = offlineData.auTypes.find(a => a.id === auType);
         modeName = `AU: ${auInfo?.name || "平行世界"}`;
-        modeInstructions = `Alternate Universe: ${auInfo?.description || 'Different setting'}. Place BOTH characters in this new context.`;
+        modeInstructions = `Alternate Universe: ${auInfo?.description || 'Different setting'}. Adapt the selected card and the user's persona to this new context while preserving the card's distinct characters or world rules.`;
     } else if (plotMode === 'nsfw') {
         const nsfwInfo = offlineData.nsfwScenarios.find(n => n.id === nsfwType);
         modeName = `ROMANTIC: ${nsfwInfo?.name || 'Romance'}`;
         modeInstructions = `Romantic scenario: ${nsfwInfo?.description || 'Intimate encounter'}. Focus on tension and chemistry.`;
     }
 
-    // Build fresh prompt to ensure hook count is always correct
-    const prompt = `Generate exactly ${hookCount} plot hooks for these two characters.
+    const cardType = charAnalysis?.card_type || 'single_character';
+    const cardTypeLabel = CHARACTER_CARD_TYPE_LABELS[cardType] || cardType;
+    const cardGuidance = CHARACTER_CARD_TYPE_GUIDANCE[cardType] || CHARACTER_CARD_TYPE_GUIDANCE.single_character;
+    const subjectContext = (charAnalysis?.subjects || []).map(subject => `${subject.name || subject.role || '角色'}: ${[...subject.traits, subject.motivation].filter(Boolean).join(', ')}`).filter(Boolean).join('; ');
 
-CHARACTER: ${charData.name}
+    // Build fresh prompt to ensure hook count is always correct
+    const prompt = `Generate exactly ${hookCount} plot hooks grounded in this reference card and the user's persona.
+
+REFERENCE CARD: ${charData.name} (${cardTypeLabel})
+Card focus: ${charAnalysis?.focus || 'Not specified'}
+Card summary: ${charAnalysis?.summary || 'Not specified'}
+People / key entities: ${subjectContext || (charAnalysis?.key_entities || []).join(', ') || 'Not specified'}
+Relationships between subjects: ${(charAnalysis?.relationships || []).join('; ') || 'Not specified'}
+Character traits / world themes: ${(charAnalysis?.traits || []).join(', ')}
+Motivations / conflicts: ${(charAnalysis?.motivations || []).join(', ')}
+Worldbuilding: ${(charAnalysis?.worldbuilding || []).join('; ') || 'Not specified'}
+Story cues from the card: ${(charAnalysis?.story_hooks || []).join('; ') || 'Not specified'}
 World/Setting: ${charData.scenario || 'Not specified'}
-Traits: ${(charAnalysis?.traits || []).join(', ')}
+Interpretation rule: ${cardGuidance}
 
 PERSONA: ${personaData?.name || '{{user}}'}
 Profession: ${personaData?.profession || 'unspecified'}
@@ -785,7 +893,7 @@ async function generateFinalPersona(charData, charAnalysis, personaData) {
 
     let prompt = settings.personaPrompt
         .replace(/\{\{char_name\}\}/g, charData.name)
-        .replace('{{char_traits}}', (charAnalysis.traits || []).join(', '))
+        .replace('{{char_traits}}', getCharacterAnalysisPreview(charAnalysis, 'traits') || charAnalysis.summary || '')
         .replace(/\{\{persona_name\}\}/g, personaData.name || '{{user}}')
         .replace('{{gender}}', genderLabels[personaData.gender] || '未指定')
         .replace('{{vibe}}', personaData.vibe || 'unique')
@@ -797,6 +905,15 @@ async function generateFinalPersona(charData, charAnalysis, personaData) {
         .replace(/\{\{dynamic_type\}\}/g, personaData.dynamicType)
         .replace('{{dynamic_description}}', dynamicDesc);
     prompt += `\n\n背景 / 时代：${settingLabels[personaData.setting] || '未指定'}。请让人物经历、社会环境、服装与用语符合这一设定。`;
+    const cardType = charAnalysis?.card_type || 'single_character';
+    const subjectContext = (charAnalysis?.subjects || []).map(subject => `${subject.name || subject.role}${subject.role ? `（${subject.role}）` : ''}：${[...subject.traits, subject.motivation].filter(Boolean).join('、')}`).filter(Boolean).join('；');
+    prompt += `\n\n参考卡片识别：${CHARACTER_CARD_TYPE_LABELS[cardType] || cardType}。`;
+    prompt += `\n分析焦点：${charAnalysis?.focus || charData.name || '未指定'}。\n分析摘要：${charAnalysis?.summary || '仅依据卡片已有内容，不补造设定。'}`;
+    if (subjectContext) prompt += `\n重要人物及其差异：${subjectContext}`;
+    if (charAnalysis?.relationships?.length) prompt += `\n人物关系：${charAnalysis.relationships.join('；')}`;
+    if (charAnalysis?.key_entities?.length) prompt += `\n相关人物 / 世界要素：${charAnalysis.key_entities.join('、')}`;
+    if (charAnalysis?.worldbuilding?.length) prompt += `\n世界设定要点：${charAnalysis.worldbuilding.join('；')}`;
+    prompt += `\n生成要求：${CHARACTER_CARD_TYPE_GUIDANCE[cardType] || CHARACTER_CARD_TYPE_GUIDANCE.single_character}`;
     if (!personaData.name) {
         prompt += '\n\n请为用户人设取名，并在开头添加一行“姓名：具体名字”。';
     }
@@ -2006,9 +2123,24 @@ async function showUltimatePersonaPopup() {
             setButtonLoading($(this), true);
             try {
                 state.charAnalysis = await analyzeCharacter(state.charData);
+                const cardType = state.charAnalysis.card_type;
+                dlg.find('#up_preview_card_type').text(CHARACTER_CARD_TYPE_LABELS[cardType] || cardType);
+                dlg.find('#up_preview_focus').text(state.charAnalysis.focus || '未明确');
+                dlg.find('#up_preview_summary').text(state.charAnalysis.summary || '未明确');
+                dlg.find('#up_preview_entities').text((state.charAnalysis.key_entities || []).join('、') || '未明确');
+                const relationshipSection = dlg.find('#up_preview_relationship_section');
+                if (cardType === 'multiple_characters') {
+                    dlg.find('#up_preview_relationships').text((state.charAnalysis.relationships || []).join('；') || '卡片未明确说明');
+                    relationshipSection.show();
+                } else {
+                    relationshipSection.hide();
+                }
+                dlg.find('#up_preview_story_hooks').text(getCharacterAnalysisPreview(state.charAnalysis, 'story_hooks') || '未明确');
+                dlg.find('#up_analysis_traits_label').text(cardType === 'world_lore' ? '世界特征 / 主题：' : '人物特质：');
+                dlg.find('#up_analysis_motivations_label').text(cardType === 'world_lore' ? '核心冲突：' : '人物动机：');
                 dlg.find('#up_char_name_display').text(state.charData.name);
-                dlg.find('#up_preview_traits').text((state.charAnalysis.traits || []).join(', '));
-                dlg.find('#up_preview_motivations').text((state.charAnalysis.motivations || []).join(', '));
+                dlg.find('#up_preview_traits').text(getCharacterAnalysisPreview(state.charAnalysis, 'traits') || '未明确');
+                dlg.find('#up_preview_motivations').text(getCharacterAnalysisPreview(state.charAnalysis, 'motivations') || '未明确');
                 currentStep = 2;
                 updateStepDisplay();
             } catch (e) { toastr.error(e.message); }

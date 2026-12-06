@@ -96,7 +96,7 @@
 
         <div class="up-info-box">
             <i class="fa-solid fa-circle-info"></i>
-            <span>AI 将分析这个角色的性格，为你创建与之匹配的用户人设。</span>
+            <span>AI 会先判断这张卡以一位角色、多位角色还是大世界为主体，再据此分析并创建适配的人设。</span>
         </div>
 
         <div class="up-actions">
@@ -110,7 +110,7 @@
     <div class="up-step up-step-animate" data-step="2" style="display: none;">
         <div class="up-step-header">
             <h2><i class="fa-solid fa-id-card"></i> 人设身份</h2>
-            <p class="up-subtitle">设定 <strong id="up_char_name_display"></strong> 的搭档资料</p>
+            <p class="up-subtitle">根据 <strong id="up_char_name_display"></strong> 这张卡的分析，完善你的用户人设</p>
         </div>
 
         <div class="up-form-row">
@@ -148,14 +148,38 @@
         </div>
 
         <div class="up-analysis-preview">
-            <h3><i class="fa-solid fa-clipboard-list"></i> 角色分析</h3>
+            <h3><i class="fa-solid fa-clipboard-list"></i> 角色卡分析</h3>
             <div class="up-analysis-mini">
                 <div class="up-analysis-mini-section">
-                    <strong>特质：</strong>
+                    <strong>卡片类型：</strong>
+                    <span id="up_preview_card_type" class="up-analysis-type-badge"></span>
+                </div>
+                <div class="up-analysis-mini-section">
+                    <strong>分析焦点：</strong>
+                    <span id="up_preview_focus"></span>
+                </div>
+                <div class="up-analysis-mini-section">
+                    <strong>分析摘要：</strong>
+                    <span id="up_preview_summary"></span>
+                </div>
+                <div class="up-analysis-mini-section">
+                    <strong>关键人物 / 要素：</strong>
+                    <span id="up_preview_entities"></span>
+                </div>
+                <div id="up_preview_relationship_section" class="up-analysis-mini-section" style="display: none;">
+                    <strong>人物关系：</strong>
+                    <span id="up_preview_relationships"></span>
+                </div>
+                <div class="up-analysis-mini-section">
+                    <strong>卡片故事线索：</strong>
+                    <span id="up_preview_story_hooks"></span>
+                </div>
+                <div class="up-analysis-mini-section">
+                    <strong id="up_analysis_traits_label">特质 / 主题：</strong>
                     <span id="up_preview_traits"></span>
                 </div>
                 <div class="up-analysis-mini-section">
-                    <strong>动机：</strong>
+                    <strong id="up_analysis_motivations_label">动机 / 冲突：</strong>
                     <span id="up_preview_motivations"></span>
                 </div>
             </div>
