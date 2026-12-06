@@ -46,6 +46,40 @@ export const RELATIONSHIP_PROFILES = Object.freeze({
     }),
 });
 
-export function getRelationshipProfile(cardType) {
-    return RELATIONSHIP_PROFILES[cardType] || RELATIONSHIP_PROFILES.single_character;
+export function getRelationshipTargets(analysis) {
+    const seen = new Set();
+    return (Array.isArray(analysis?.subjects) ? analysis.subjects : [])
+        .map(subject => ({
+            name: String(subject?.name || '').trim(),
+            role: String(subject?.role || '').trim(),
+        }))
+        .filter(subject => {
+            if (!subject.name) return false;
+            const key = subject.name.toLocaleLowerCase();
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
+}
+
+export function getRelationshipProfile(cardType, relationshipTarget = '') {
+    const profile = RELATIONSHIP_PROFILES[cardType] || RELATIONSHIP_PROFILES.single_character;
+    const target = String(relationshipTarget || '').trim();
+    if (cardType !== 'multiple_characters' || !target) return profile;
+
+    return {
+        heading: '人物关系',
+        summaryLabel: '关系对象与模式：',
+        question: `你的用户人设将如何与「${target}」建立关系？`,
+        options: {
+            complement: {
+                label: '互补关系',
+                description: `让你的人设与「${target}」彼此理解、互相支撑；可以性格或能力互补，也可以价值观相近、自然合拍。其他角色作为故事背景，保留群像差异。`,
+            },
+            friction: {
+                label: '人物张力',
+                description: `让你的人设与「${target}」因立场、目标或性格差异产生张力，可从对立、竞争或误解发展出理解或合作；其他角色仍保持各自身份。`,
+            },
+        },
+    };
 }

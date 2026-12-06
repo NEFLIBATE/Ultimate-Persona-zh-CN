@@ -7,7 +7,7 @@ import { tags, tag_map, addTagsToEntity, getTagKeyForEntity } from '../../../tag
 import { filterCharacterWorldBookEntries, formatCharacterWorldBookEntries, loadCharacterWorldBookEntries } from './worldbook.mjs';
 import { formatSelectedOpeningMessages, getCharacterGreetingFields, getCharacterOpeningMessages } from './opening-selection.mjs';
 import { ensureFullCharacterAtIndex } from './character-loading.mjs';
-import { getRelationshipProfile } from './relationship-options.mjs';
+import { getRelationshipProfile, getRelationshipTargets } from './relationship-options.mjs';
 import { getSettingOptions, SETTING_LABELS, SETTING_OPTIONS } from './setting-options.mjs';
 // Simple UUID generator
 function uuidv4() {
@@ -687,7 +687,7 @@ function generateNaturalPrompt(personaData) {
     return parts.join(' ').replace(/\s+/g, ' ').trim();
 }
 
-async function generateHooks(charData, charAnalysis, personaData, dynamicType, plotMode, auType, nsfwType) {
+async function generateHooks(charData, charAnalysis, personaData, dynamicType, plotMode, auType, nsfwType, relationshipTarget = '') {
     const settings = getSettings();
     const hookCount = settings.hookCount || 4;
     let modeInstructions = '', modeName = '';
@@ -729,6 +729,7 @@ PERSONA: ${personaData?.name || '{{user}}'}
 Age: ${personaData?.age || 'unspecified'}
 Profession: ${personaData?.profession || 'unspecified'}
 Dynamic: ${dynamicType}
+Relationship target: ${relationshipTarget ? `Focus the user's relationship on ${relationshipTarget}; keep other people as distinct supporting characters.` : 'No single person is selected; use the group dynamic without treating every character as an equal relationship target.'}
 Traits: ${(personaData?.positiveTraits || []).join(', ')}
 Flaws: ${(personaData?.negativeTraits || []).join(', ')}
 
@@ -962,6 +963,16 @@ async function generateFinalPersona(charData, charAnalysis, personaData) {
     if (charAnalysis?.key_entities?.length) prompt += `\n相关人物 / 世界要素：${charAnalysis.key_entities.join('、')}`;
     if (charAnalysis?.worldbuilding?.length) prompt += `\n世界设定要点：${charAnalysis.worldbuilding.join('；')}`;
     prompt += `\n生成要求：${CHARACTER_CARD_TYPE_GUIDANCE[cardType] || CHARACTER_CARD_TYPE_GUIDANCE.single_character}`;
+    const relationshipProfile = getRelationshipProfile(cardType, personaData.relationshipTarget);
+    const selectedRelationship = relationshipProfile.options[personaData.dynamicType];
+    prompt += `\n用户选择的关系模式：${selectedRelationship?.label || (personaData.dynamicType === 'complement' ? '互补' : '冲突')}。${selectedRelationship?.description || ''}`;
+    if (cardType === 'multiple_characters') {
+        if (personaData.relationshipTarget) {
+            prompt += `\n用户指定的关系对象：${personaData.relationshipTarget}。请将用户人设与这位角色的关系作为重点，其他人物保留为不同的群像成员，不要将他们写成同等的关系对象。`;
+        } else {
+            prompt += '\n用户未指定单一关系对象，以群像互动为主；不要擅自把用户人设与每位人物分别设为同等的核心关系。';
+        }
+    }
     if (!personaData.name) {
         prompt += '\n\n请为用户人设取名，并在开头添加一行“姓名：具体名字”。';
     }
@@ -2066,7 +2077,7 @@ async function showUltimatePersonaPopup() {
             motivation: '', motivationId: '', secret: '', secretId: '',
             backgroundFull: '',
             // Dynamic & Output
-            dynamicType: '', hooks: [], selectedHookIndex: -1,
+            dynamicType: '', relationshipTarget: '', hooks: [], selectedHookIndex: -1,
             useCustomHook: false,
             outputOption: 'persona-only', narrationStyle: settings.defaultNarration,
             plotMode: settings.defaultPlotMode, auType: '', nsfwType: '',
@@ -2250,10 +2261,11 @@ async function showUltimatePersonaPopup() {
             dlg.find('#up_summary_gender').text(genderLabels[state.gender] || '不限');
             dlg.find('#up_summary_profession').text(state.profession || "（未指定）");
             dlg.find('#up_summary_vibe').text(state.vibe || "（未指定）");
-            const relationshipProfile = getRelationshipProfile(state.charAnalysis?.card_type);
+            const relationshipProfile = getRelationshipProfile(state.charAnalysis?.card_type, state.relationshipTarget);
             const selectedRelationship = relationshipProfile.options[state.dynamicType];
             dlg.find('#up_summary_dynamic_label').text(relationshipProfile.summaryLabel);
-            dlg.find('#up_summary_dynamic').text(`${state.dynamicType === 'complement' ? '💕 ' : '🔥 '}${selectedRelationship?.label || (state.dynamicType === 'complement' ? '互补' : '冲突')}`);
+            const relationshipSummary = [state.relationshipTarget, selectedRelationship?.label || (state.dynamicType === 'complement' ? '互补' : '冲突')].filter(Boolean).join(' · ');
+            dlg.find('#up_summary_dynamic').text(`${state.dynamicType === 'complement' ? '💕 ' : '🔥 '}${relationshipSummary}`);
             dlg.find('#up_summary_appearance').text([state.height, state.bodyType, state.hairColor, state.hairType, state.eyeColor].filter(Boolean).join(', ') || "（未指定）");
             // Background summary
             const bgParts = [state.upbringing, state.lifeEvent, state.motivation].filter(Boolean);
@@ -2264,7 +2276,22 @@ async function showUltimatePersonaPopup() {
         };
 
         const updateRelationshipStep = () => {
-            const profile = getRelationshipProfile(state.charAnalysis?.card_type);
+            const cardType = state.charAnalysis?.card_type;
+            const targets = cardType === 'multiple_characters' ? getRelationshipTargets(state.charAnalysis) : [];
+            const targetGroup = dlg.find('#up_relationship_target_group');
+            const targetSelect = dlg.find('#up_relationship_target').empty();
+            $('<option></option>').val('').text('群像互动（不指定单人）').appendTo(targetSelect);
+            targets.forEach(target => {
+                const label = target.role ? `${target.name}（${target.role}）` : target.name;
+                $('<option></option>').val(target.name).text(label).appendTo(targetSelect);
+            });
+            if (state.relationshipTarget && !targets.some(target => target.name === state.relationshipTarget)) {
+                state.relationshipTarget = '';
+            }
+            targetSelect.val(state.relationshipTarget);
+            targetGroup.toggle(targets.length > 0);
+
+            const profile = getRelationshipProfile(cardType, state.relationshipTarget);
             dlg.find('#up_dynamic_step_heading').text(profile.heading);
             dlg.find('#up_dynamic_step_question').text(profile.question);
             dlg.find('.up-type-card').each(function () {
@@ -2794,6 +2821,11 @@ async function showUltimatePersonaPopup() {
         // Step 6 handlers (Dynamic)
         dlg.find('#up_back_to_background').on('click', () => { currentStep = 5; updateStepDisplay(); });
 
+        dlg.find('#up_relationship_target').on('change', function () {
+            state.relationshipTarget = String($(this).val() || '').trim();
+            updateRelationshipStep();
+        });
+
         dlg.find('.up-type-card').on('click', function () {
             dlg.find('.up-type-card').removeClass('selected');
             $(this).addClass('selected');
@@ -2879,7 +2911,7 @@ async function showUltimatePersonaPopup() {
                     positiveTraits: Array.from(state.selectedPositive),
                     negativeTraits: Array.from(state.selectedNegative),
                     profession: state.profession,
-                }, state.dynamicType, state.plotMode, state.auType, state.nsfwType);
+                }, state.dynamicType, state.plotMode, state.auType, state.nsfwType, state.relationshipTarget);
                 state.selectedHookIndex = 0;
                 state.useCustomHook = false;
                 dlg.find('#up_use_custom_hook').prop('checked', false);
@@ -2933,6 +2965,7 @@ async function showUltimatePersonaPopup() {
                     positiveTraits: Array.from(state.selectedPositive),
                     negativeTraits: Array.from(state.selectedNegative),
                     dynamicType: state.dynamicType,
+                    relationshipTarget: state.relationshipTarget,
                     // Background
                     upbringing: state.upbringing,
                     lifeEvent: state.lifeEvent,
@@ -2967,6 +3000,7 @@ async function showUltimatePersonaPopup() {
                     positiveTraits: Array.from(state.selectedPositive),
                     negativeTraits: Array.from(state.selectedNegative),
                     dynamicType: state.dynamicType,
+                    relationshipTarget: state.relationshipTarget,
                     upbringing: state.upbringing,
                     lifeEvent: state.lifeEvent,
                     motivation: state.motivation,
@@ -3021,7 +3055,7 @@ async function showUltimatePersonaPopup() {
                             auType: state.auType,
                             nsfwScenario: state.nsfwType,
                             plotHook: hook,
-                            relationship: state.dynamicType,
+                            relationship: state.relationshipTarget ? `${state.dynamicType}；关系对象：${state.relationshipTarget}` : state.dynamicType,
                             narrationStyle: state.narrationStyle,
                             length: state.length,
                             personaData: { name: finalName, description: finalDescription },
