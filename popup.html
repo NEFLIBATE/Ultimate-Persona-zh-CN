@@ -104,9 +104,26 @@
             <div id="up_opening_message_options" class="up-opening-option-list"></div>
         </div>
 
+        <div class="up-worldbook-selection">
+            <div class="up-worldbook-selection-heading">
+                <h3><i class="fa-solid fa-book-open"></i> 浏览并选择世界书条目</h3>
+                <span id="up_worldbook_selected_count" class="up-worldbook-count">正在读取…</span>
+            </div>
+            <p class="up-opening-selection-hint">默认全选可用条目。这里只列出角色卡内嵌与角色绑定主世界书中已启用的条目；列表不代表它们当前已被 SillyTavern 触发。勾选内容会发送给当前模型。</p>
+            <div class="up-worldbook-toolbar">
+                <div class="up-search-box">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="search" id="up_worldbook_search" class="up-input" placeholder="搜索标题、关键词或正文……" aria-label="搜索世界书条目">
+                </div>
+                <button id="up_worldbook_select_all" class="up-btn up-btn-outline up-btn-small" type="button">全选结果</button>
+                <button id="up_worldbook_select_none" class="up-btn up-btn-outline up-btn-small" type="button">取消结果</button>
+            </div>
+            <div id="up_worldbook_entry_options" class="up-worldbook-entry-list" aria-live="polite"></div>
+        </div>
+
         <div class="up-info-box">
             <i class="fa-solid fa-circle-info"></i>
-            <span>角色卡资料、相关世界书条目和你勾选的开场白会发送给当前模型；未勾选的开场白不会纳入分析。</span>
+            <span>角色卡资料、勾选的世界书条目和开场白会发送给当前模型；未勾选的开场白或世界书条目不会纳入分析。</span>
         </div>
 
         <div class="up-actions">

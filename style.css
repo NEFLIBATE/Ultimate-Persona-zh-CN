@@ -3119,3 +3119,146 @@
         height: 55px;
     }
 }
+
+
+/* World Book browsing and fine-grained selection */
+.up-worldbook-selection {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.up-worldbook-selection-heading,
+.up-worldbook-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.up-worldbook-selection-heading {
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.up-worldbook-selection-heading h3 {
+    margin: 0;
+    font-size: 1em;
+}
+
+.up-worldbook-selection-heading h3 i {
+    color: var(--SmartThemeQuoteColor);
+}
+
+.up-worldbook-count {
+    flex: 0 0 auto;
+    font-size: 0.78em;
+    opacity: 0.75;
+}
+
+.up-worldbook-toolbar {
+    margin: 10px 0;
+}
+
+.up-worldbook-toolbar .up-search-box {
+    flex: 1 1 220px;
+    min-width: 150px;
+}
+
+.up-worldbook-toolbar .up-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.up-worldbook-entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 3px;
+}
+
+.up-worldbook-entry {
+    padding: 9px 10px;
+    border: 1px solid var(--SmartThemeBorderColor);
+    border-radius: 8px;
+}
+
+.up-worldbook-entry-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    cursor: pointer;
+}
+
+.up-worldbook-entry-checkbox {
+    flex: 0 0 auto;
+    margin-top: 3px;
+    accent-color: var(--SmartThemeQuoteColor);
+}
+
+.up-worldbook-entry-heading {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.up-worldbook-entry-heading strong,
+.up-worldbook-entry-heading small {
+    display: block;
+}
+
+.up-worldbook-entry-heading small {
+    margin-top: 2px;
+    font-size: 0.75em;
+    opacity: 0.68;
+}
+
+.up-worldbook-entry-excerpt,
+.up-worldbook-entry-full-text {
+    margin: 7px 0 0 25px;
+    font-size: 0.82em;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.up-worldbook-entry-details {
+    margin: 5px 0 0 25px;
+    font-size: 0.78em;
+}
+
+.up-worldbook-entry-details summary {
+    cursor: pointer;
+    color: var(--SmartThemeQuoteColor);
+}
+
+.up-worldbook-entry-full-text {
+    margin-left: 0;
+    padding: 7px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.up-worldbook-empty {
+    margin: 0;
+    padding: 12px 8px;
+    font-size: 0.82em;
+    text-align: center;
+    opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+    .up-worldbook-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .up-worldbook-toolbar .up-search-box {
+        flex-basis: 100%;
+    }
+
+    .up-worldbook-toolbar .up-btn {
+        flex: 1 1 0;
+    }
+}
