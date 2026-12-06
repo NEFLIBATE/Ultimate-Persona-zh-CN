@@ -6,7 +6,7 @@ import { power_user } from '../../../power-user.js';
 import { tags, tag_map, addTagsToEntity, getTagKeyForEntity } from '../../../tags.js';
 import { readCharacterWorldBook } from './worldbook.mjs';
 import { formatSelectedOpeningMessages, getCharacterGreetingFields, getCharacterOpeningMessages } from './opening-selection.mjs';
-
+import { ensureFullCharacterAtIndex } from './character-loading.mjs';
 // Simple UUID generator
 function uuidv4() {
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -241,6 +241,11 @@ function getCharacterData(charIndex) {
         character_book: data.character_book || char.character_book || null,
         world: data.extensions?.world || '',
     };
+}
+
+async function ensureCharacterLoaded(charIndex) {
+    const { getOneCharacter } = getContext();
+    return ensureFullCharacterAtIndex(characters, charIndex, getOneCharacter);
 }
 
 function setButtonLoading(btn, loading) {
@@ -1001,10 +1006,10 @@ function addTagToCharacter(charAvatar) {
 }
 
 async function saveAlternateGreeting(charIndex, greeting) {
-    const char = characters[charIndex];
+    const char = await ensureCharacterLoaded(charIndex);
     if (!char) throw new Error("找不到角色");
 
-    const newGreetings = [...(char.data?.alternate_greetings || []), greeting];
+    const newGreetings = [...getCharacterGreetingFields(char).alternate_greetings, greeting];
 
     const response = await fetch('/api/characters/merge-attributes', {
         method: 'POST',
@@ -1033,6 +1038,9 @@ async function saveAlternateGreeting(charIndex, greeting) {
         if (charIndex >= 0) {
             characters[charIndex].data = characters[charIndex].data || {};
             characters[charIndex].data.alternate_greetings = newGreetings;
+            if (Array.isArray(characters[charIndex].alternate_greetings)) {
+                characters[charIndex].alternate_greetings = newGreetings;
+            }
         }
     } catch (e) { }
 
@@ -2053,11 +2061,32 @@ async function showUltimatePersonaPopup() {
 
         let currentStep = 1;
 
-        const renderOpeningMessageOptions = () => {
+        let openingRenderRequest = 0;
+        const renderOpeningMessageOptions = async () => {
+            const requestId = ++openingRenderRequest;
+            const charIndex = Number(state.charIndex);
             const container = dlg.find('#up_opening_message_options').empty();
-            const openings = state.charIndex >= 0 ? getCharacterOpeningMessages(characters[state.charIndex]) : [];
             dlg.find('#up_no_opening_messages').prop('checked', state.selectedOpeningMessageIds.size === 0);
 
+            if (!Number.isInteger(charIndex) || charIndex < 0) {
+                container.append($('<p class="up-opening-empty"></p>').text('请先选择角色卡。'));
+                return;
+            }
+
+            container.append($('<p class="up-opening-empty"></p>').text('正在读取角色卡开场白…'));
+            let openings;
+            try {
+                const character = await ensureCharacterLoaded(charIndex);
+                if (requestId !== openingRenderRequest || Number(state.charIndex) !== charIndex) return;
+                openings = getCharacterOpeningMessages(character);
+            } catch (error) {
+                if (requestId !== openingRenderRequest || Number(state.charIndex) !== charIndex) return;
+                console.error('[Ultimate Persona] Failed to load character openings:', error);
+                container.empty().append($('<p class="up-opening-empty"></p>').text(`读取角色卡开场白失败：${error.message}`));
+                return;
+            }
+
+            container.empty();
             if (!openings.length) {
                 container.append($('<p class="up-opening-empty"></p>').text('所选角色卡没有可用开场白。'));
                 return;
@@ -2189,11 +2218,12 @@ async function showUltimatePersonaPopup() {
 
         dlg.find('#up_next_to_identity').on('click', async function () {
             if (state.charIndex < 0) { toastr.warning("请选择角色"); return; }
-            state.charData = getCharacterData(state.charIndex);
-            if (!state.charData) { toastr.error("加载角色失败"); return; }
 
             setButtonLoading($(this), true);
             try {
+                await ensureCharacterLoaded(state.charIndex);
+                state.charData = getCharacterData(state.charIndex);
+                if (!state.charData) throw new Error("加载角色失败");
                 state.charAnalysis = await analyzeCharacter(state.charData, state.selectedOpeningMessageIds);
                 const cardType = state.charAnalysis.card_type;
                 dlg.find('#up_preview_card_type').text(CHARACTER_CARD_TYPE_LABELS[cardType] || cardType);
@@ -4137,37 +4167,50 @@ async function showGreetingWizard() {
             showGreetingPreview();
         });
 
-        function showGreetingPreview() {
-            if (state.charIndex < 0) return;
-            const char = characters[state.charIndex];
-            if (!char) return;
+        async function showGreetingPreview() {
+            const charIndex = Number(state.charIndex);
+            if (!Number.isInteger(charIndex) || charIndex < 0) return;
 
-            const altGreetings = char.data?.alternate_greetings || [];
-            const firstMes = char.first_mes || char.data?.first_mes || '';
+            try {
+                const char = await ensureCharacterLoaded(charIndex);
+                if (Number(state.charIndex) !== charIndex) return;
+                const { first_mes: firstMes, alternate_greetings: altGreetings } = getCharacterGreetingFields(char);
+                dlg.find('#ugw_greeting_count').text(altGreetings.length);
 
-            dlg.find('#ugw_greeting_count').text(altGreetings.length);
-
-            if (firstMes || altGreetings.length > 0) {
-                const sample = firstMes || altGreetings[0];
-                dlg.find('#ugw_greeting_sample').text(sample.substring(0, 200) + (sample.length > 200 ? '...' : ''));
+                if (firstMes || altGreetings.length > 0) {
+                    const sample = firstMes || altGreetings[0];
+                    dlg.find('#ugw_greeting_sample').text(sample.substring(0, 200) + (sample.length > 200 ? '...' : ''));
+                    dlg.find('#ugw_greeting_preview').show();
+                } else {
+                    dlg.find('#ugw_greeting_preview').hide();
+                }
+            } catch (error) {
+                if (Number(state.charIndex) !== charIndex) return;
+                console.error('[Ultimate Persona] Failed to load greeting preview:', error);
                 dlg.find('#ugw_greeting_preview').show();
-            } else {
-                dlg.find('#ugw_greeting_preview').hide();
+                dlg.find('#ugw_greeting_sample').text(`读取开场白失败：${error.message}`);
             }
         }
 
-        dlg.find('#ugw_next_to_type').on('click', () => {
+        dlg.find('#ugw_next_to_type').on('click', async () => {
             if (state.charIndex < 0) {
                 toastr.warning("请选择角色");
                 return;
             }
-            state.charData = getCharacterData(state.charIndex);
-            state.charData.alternate_greetings = characters[state.charIndex].data?.alternate_greetings || [];
-            state.greetingStyle = analyzeGreetingStyle(state.charData);
 
-            dlg.find('#ugw_char_name_display').text(state.charData.name);
-            currentStep = 2;
-            updateStepDisplay();
+            try {
+                await ensureCharacterLoaded(state.charIndex);
+                state.charData = getCharacterData(state.charIndex);
+                if (!state.charData) throw new Error("加载角色失败");
+                state.charData.alternate_greetings = getCharacterGreetingFields(characters[state.charIndex]).alternate_greetings;
+                state.greetingStyle = analyzeGreetingStyle(state.charData);
+
+                dlg.find('#ugw_char_name_display').text(state.charData.name);
+                currentStep = 2;
+                updateStepDisplay();
+            } catch (error) {
+                toastr.error(`加载角色失败：${error.message}`);
+            }
         });
 
         // Step 2: Story Type
@@ -5037,13 +5080,14 @@ async function showPersonaGreetingWizard() {
             updateCharDisplay();
         });
 
-        function updateCharDisplay() {
-            const name = state.charIndex >= 0 ? characters[state.charIndex]?.name : "无";
+        async function updateCharDisplay() {
+            const charIndex = Number(state.charIndex);
+            const name = charIndex >= 0 ? characters[charIndex]?.name : "无";
             dlg.find('#ugp_selected_char_name').text(name || "无");
 
             // Show pairing preview
-            if (state.selectedPersona && state.charIndex >= 0) {
-                const char = characters[state.charIndex];
+            if (state.selectedPersona && charIndex >= 0) {
+                const char = characters[charIndex];
                 dlg.find('#ugp_pairing_persona_name').text(state.selectedPersona.name);
                 dlg.find('#ugp_pairing_persona_img').attr('src', `/User Avatars/${encodeURIComponent(state.selectedPersona.avatarId)}`);
                 dlg.find('#ugp_pairing_char_name').text(char.name);
@@ -5051,31 +5095,48 @@ async function showPersonaGreetingWizard() {
                 dlg.find('#ugp_pairing_preview').show();
 
                 // Greeting preview
-                const altGreetings = char.data?.alternate_greetings || [];
-                const firstMes = char.first_mes || char.data?.first_mes || '';
-                dlg.find('#ugp_greeting_count').text(altGreetings.length);
-                if (firstMes || altGreetings.length > 0) {
-                    const sample = firstMes || altGreetings[0];
-                    dlg.find('#ugp_greeting_sample').text(sample.substring(0, 200) + (sample.length > 200 ? '...' : ''));
+                try {
+                    const fullCharacter = await ensureCharacterLoaded(charIndex);
+                    if (Number(state.charIndex) !== charIndex || !state.selectedPersona) return;
+                    const { first_mes: firstMes, alternate_greetings: altGreetings } = getCharacterGreetingFields(fullCharacter);
+                    dlg.find('#ugp_greeting_count').text(altGreetings.length);
+                    if (firstMes || altGreetings.length > 0) {
+                        const sample = firstMes || altGreetings[0];
+                        dlg.find('#ugp_greeting_sample').text(sample.substring(0, 200) + (sample.length > 200 ? '...' : ''));
+                        dlg.find('#ugp_greeting_preview').show();
+                    } else {
+                        dlg.find('#ugp_greeting_preview').hide();
+                    }
+                } catch (error) {
+                    if (Number(state.charIndex) !== charIndex) return;
+                    console.error('[Ultimate Persona] Failed to load greeting preview:', error);
                     dlg.find('#ugp_greeting_preview').show();
+                    dlg.find('#ugp_greeting_sample').text(`读取开场白失败：${error.message}`);
                 }
             }
         }
 
-        dlg.find('#ugp_next_to_type').on('click', () => {
+        dlg.find('#ugp_next_to_type').on('click', async () => {
             if (state.charIndex < 0) {
                 toastr.warning("请选择角色");
                 return;
             }
-            state.charData = getCharacterData(state.charIndex);
-            state.charData.alternate_greetings = characters[state.charIndex].data?.alternate_greetings || [];
-            state.greetingStyle = analyzeGreetingStyle(state.charData);
 
-            dlg.find('#ugp_persona_name_display').text(state.selectedPersona.name);
-            dlg.find('#ugp_char_name_display').text(state.charData.name);
+            try {
+                await ensureCharacterLoaded(state.charIndex);
+                state.charData = getCharacterData(state.charIndex);
+                if (!state.charData) throw new Error("加载角色失败");
+                state.charData.alternate_greetings = getCharacterGreetingFields(characters[state.charIndex]).alternate_greetings;
+                state.greetingStyle = analyzeGreetingStyle(state.charData);
 
-            currentStep = 3;
-            updateStepDisplay();
+                dlg.find('#ugp_persona_name_display').text(state.selectedPersona.name);
+                dlg.find('#ugp_char_name_display').text(state.charData.name);
+
+                currentStep = 3;
+                updateStepDisplay();
+            } catch (error) {
+                toastr.error(`加载角色失败：${error.message}`);
+            }
         });
 
         // Step 3: Story Type (same logic as greeting wizard)
