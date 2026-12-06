@@ -7,6 +7,7 @@ import { tags, tag_map, addTagsToEntity, getTagKeyForEntity } from '../../../tag
 import { filterCharacterWorldBookEntries, formatCharacterWorldBookEntries, loadCharacterWorldBookEntries } from './worldbook.mjs';
 import { formatSelectedOpeningMessages, getCharacterGreetingFields, getCharacterOpeningMessages } from './opening-selection.mjs';
 import { ensureFullCharacterAtIndex } from './character-loading.mjs';
+import { getRelationshipProfile } from './relationship-options.mjs';
 // Simple UUID generator
 function uuidv4() {
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -2232,7 +2233,10 @@ async function showUltimatePersonaPopup() {
             dlg.find('#up_summary_gender').text(genderLabels[state.gender] || '不限');
             dlg.find('#up_summary_profession').text(state.profession || "（未指定）");
             dlg.find('#up_summary_vibe').text(state.vibe || "（未指定）");
-            dlg.find('#up_summary_dynamic').text(state.dynamicType === 'complement' ? "💕 互补" : "🔥 冲突");
+            const relationshipProfile = getRelationshipProfile(state.charAnalysis?.card_type);
+            const selectedRelationship = relationshipProfile.options[state.dynamicType];
+            dlg.find('#up_summary_dynamic_label').text(relationshipProfile.summaryLabel);
+            dlg.find('#up_summary_dynamic').text(`${state.dynamicType === 'complement' ? '💕 ' : '🔥 '}${selectedRelationship?.label || (state.dynamicType === 'complement' ? '互补' : '冲突')}`);
             dlg.find('#up_summary_appearance').text([state.height, state.bodyType, state.hairColor, state.hairType, state.eyeColor].filter(Boolean).join(', ') || "（未指定）");
             // Background summary
             const bgParts = [state.upbringing, state.lifeEvent, state.motivation].filter(Boolean);
@@ -2240,6 +2244,18 @@ async function showUltimatePersonaPopup() {
             dlg.find('#up_summary_positive').html(Array.from(state.selectedPositive).map(t => `<span class="up-summary-trait">${t}</span>`).join(' ') || "<em>无</em>");
             dlg.find('#up_summary_negative').html(Array.from(state.selectedNegative).map(t => `<span class="up-summary-trait">${t}</span>`).join(' ') || "<em>无</em>");
             dlg.find('#up_option_char_name').text(state.charData?.name || "所选角色");
+        };
+
+        const updateRelationshipStep = () => {
+            const profile = getRelationshipProfile(state.charAnalysis?.card_type);
+            dlg.find('#up_dynamic_step_heading').text(profile.heading);
+            dlg.find('#up_dynamic_step_question').text(profile.question);
+            dlg.find('.up-type-card').each(function () {
+                const option = profile.options[$(this).data('type')];
+                if (!option) return;
+                $(this).find('h3').text(option.label);
+                $(this).find('p').text(option.description);
+            });
         };
 
         const refreshSuggestions = () => {
@@ -2753,6 +2769,7 @@ async function showUltimatePersonaPopup() {
         dlg.find('#up_next_to_dynamic').on('click', () => {
             // Get final background text if provided
             state.backgroundFull = dlg.find('#up_background_full').val().trim();
+            updateRelationshipStep();
             currentStep = 6;
             updateStepDisplay();
         });
