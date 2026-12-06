@@ -9,6 +9,7 @@ import { formatSelectedOpeningMessages, getCharacterGreetingFields, getCharacter
 import { ensureFullCharacterAtIndex } from './character-loading.mjs';
 import { getRelationshipProfile, getRelationshipTargets } from './relationship-options.mjs';
 import { getSettingOptions, SETTING_LABELS, SETTING_OPTIONS } from './setting-options.mjs';
+import { PERSONA_SECTIONS, buildPersonaDescription, getRegenerableSections, mergeSectionCandidate, parseHookItems, parsePersonaSections, serializeHookItems } from './persona-sections.mjs';
 // Simple UUID generator
 function uuidv4() {
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -143,7 +144,10 @@ const DEFAULT_PERSONA_PROMPT = `根据以下设定，用简体中文创建详细
 背景要素
 {{background_info}}
 
-请撰写描述人物当前状态的档案。避免加入剧情建议、未来发展、潜在场景或冒险构想。按以下四节输出：
+请撰写描述人物当前状态的档案。避免加入剧情建议、未来发展、潜在场景或冒险构想。按以下五节输出：
+
+## 身份与年龄
+准确描述人物身份、年龄、性别、气质与职业；保留用户明确指定的信息。
 
 ## 外貌
 用具体、生动的细节描写人物现在的外貌。
@@ -911,7 +915,7 @@ function generatedPersonaName(response) {
     return match?.[1].trim() || '新建人设';
 }
 
-async function generateFinalPersona(charData, charAnalysis, personaData) {
+async function generateFinalPersona(charData, charAnalysis, personaData, generationOptions = {}) {
     const settings = getSettings();
     const dynamicDesc = personaData.dynamicType === 'complement' ? 'harmony' : 'tension and conflict';
 
@@ -973,6 +977,16 @@ async function generateFinalPersona(charData, charAnalysis, personaData) {
             prompt += '\n用户未指定单一关系对象，以群像互动为主；不要擅自把用户人设与每位人物分别设为同等的核心关系。';
         }
     }
+    const requestedSections = getRegenerableSections({}, generationOptions.sectionIds || null).filter((id) => id !== 'hooks');
+    if (generationOptions.sectionIds) {
+        const sectionLabels = Object.fromEntries(PERSONA_SECTIONS.map(({ id, label }) => [id, label]));
+        const sectionContext = Object.entries(generationOptions.currentSections || {})
+            .filter(([id, content]) => id !== 'hooks' && String(content || '').trim())
+            .map(([id, content]) => `## ${sectionLabels[id] || id}\n${content}`)
+            .join('\n\n');
+        const requestedLabels = requestedSections.map((id) => sectionLabels[id]).filter(Boolean);
+        prompt += `\n\n你现在执行“分区再生成”。这项要求优先于本提示词中其他输出格式要求。只输出以下区块，不要重写或输出其他区块：${requestedLabels.join('、')}。每个区块使用完全一致的 Markdown 标题（例如 ## 身份与年龄）。\n已确认的人设内容仅供连贯性参考，必须视为不可随意改写的固定设定；尤其不得改变用户明确指定的年龄、关系对象或锁定内容。\n\n当前已确认内容：\n${sectionContext || '暂无已确认的人设正文。'}`;
+    }
     if (!personaData.name) {
         prompt += '\n\n请为用户人设取名，并在开头添加一行“姓名：具体名字”。';
     }
@@ -988,7 +1002,7 @@ STRICT RULES:
 4. Write in present tense for current traits, past tense for backstory
 5. The "Interaction Style" section describes HOW they typically behave, NOT story possibilities
 
-This is a CHARACTER SHEET, not a story pitch. No speculation about the future.`,
+This is a CHARACTER SHEET, not a story pitch. No speculation about the future.${generationOptions.sectionIds ? ` Output only these exact Markdown sections: ${requestedSections.map((id) => PERSONA_SECTIONS.find((section) => section.id === id)?.label).filter(Boolean).join(', ')}. Never include locked or unrequested sections.` : ''}`,
         });
         return { name: personaData.name || generatedPersonaName(response), description: response.trim() };
     } catch (e) {
@@ -2079,6 +2093,11 @@ async function showUltimatePersonaPopup() {
             // Dynamic & Output
             dynamicType: '', relationshipTarget: '', hooks: [], selectedHookIndex: -1,
             useCustomHook: false,
+            hookCandidate: null,
+            personaSections: null,
+            sectionLocks: Object.fromEntries(PERSONA_SECTIONS.map(({ id }) => [id, false])),
+            sectionCandidate: null,
+            sectionCandidateIds: [],
             outputOption: 'persona-only', narrationStyle: settings.defaultNarration,
             plotMode: settings.defaultPlotMode, auType: '', nsfwType: '',
             personaAvatarId: null, generatedGreeting: '', length: 'medium',
@@ -2308,6 +2327,156 @@ async function showUltimatePersonaPopup() {
         };
 
         const getFinalHook = () => state.useCustomHook ? dlg.find('#up_custom_hook').val().trim() : state.hooks[state.selectedHookIndex] || '';
+        const getCurrentHookSectionText = () => state.useCustomHook
+            ? dlg.find('#up_custom_hook').val().trim()
+            : serializeHookItems(state.hooks);
+        const getPersonaGenerationData = (name = '') => ({
+            name: name || state.personaName || null,
+            setting: state.setting,
+            age: state.age,
+            gender: state.gender,
+            genderLabel: genderLabels[state.gender] || '',
+            vibe: state.vibe,
+            height: state.height,
+            bodyType: state.bodyType,
+            hairColor: state.hairColor,
+            hairType: state.hairType,
+            eyeColor: state.eyeColor,
+            clothing: state.clothing,
+            profession: state.profession,
+            weapon: state.weapon,
+            physicalNotes: state.physicalNotes,
+            positiveTraits: Array.from(state.selectedPositive),
+            negativeTraits: Array.from(state.selectedNegative),
+            dynamicType: state.dynamicType,
+            relationshipTarget: state.relationshipTarget,
+            upbringing: state.upbringing,
+            lifeEvent: state.lifeEvent,
+            motivation: state.motivation,
+            secret: state.secret,
+            backgroundFull: state.backgroundFull,
+        });
+
+        const renderSectionEditors = () => {
+            const container = dlg.find('#up_persona_sections').empty();
+            if (!state.personaSections) return;
+            PERSONA_SECTIONS.forEach(({ id, label }) => {
+                const card = $('<section></section>').addClass('up-section-editor').toggleClass('is-locked', Boolean(state.sectionLocks[id]));
+                const header = $('<div></div>').addClass('up-section-editor-header');
+                $('<span></span>').addClass('up-section-editor-title').text(label).appendTo(header);
+                const lockLabel = $('<label></label>').addClass('up-section-lock');
+                $('<input type="checkbox">').addClass('up-section-lock-toggle').attr('data-section', id).prop('checked', Boolean(state.sectionLocks[id])).appendTo(lockLabel);
+                $('<span></span>').text('锁定').appendTo(lockLabel);
+                lockLabel.appendTo(header);
+                header.appendTo(card);
+                $('<textarea></textarea>').addClass('up-textarea up-section-editor-text')
+                    .attr({ 'data-section': id, 'aria-label': `${label}内容` })
+                    .val(state.personaSections[id] || '')
+                    .appendTo(card);
+                card.appendTo(container);
+            });
+        };
+
+        const renderSectionCandidate = () => {
+            const container = dlg.find('#up_section_candidate_list').empty();
+            const candidates = state.sectionCandidate || {};
+            const ids = state.sectionCandidateIds.filter((id) => String(candidates[id] || '').trim());
+            ids.forEach((id) => {
+                const section = PERSONA_SECTIONS.find((item) => item.id === id);
+                if (!section) return;
+                const card = $('<section></section>').addClass('up-section-candidate');
+                $('<div></div>').addClass('up-section-candidate-header').append(
+                    $('<span></span>').addClass('up-section-candidate-title').text(section.label),
+                    $('<span></span>').text(state.sectionLocks[id] ? '已锁定（不会应用）' : '候选内容'),
+                ).appendTo(card);
+                $('<textarea readonly></textarea>').addClass('up-textarea').val(candidates[id]).appendTo(card);
+                card.appendTo(container);
+            });
+            dlg.find('#up_section_candidate_preview').toggle(ids.length > 0);
+        };
+
+        const clearSectionCandidate = () => {
+            state.sectionCandidate = null;
+            state.sectionCandidateIds = [];
+            dlg.find('#up_section_candidate_preview').hide();
+            dlg.find('#up_section_candidate_list').empty();
+        };
+
+        const renderHookCandidate = () => {
+            const hasCandidate = Array.isArray(state.hookCandidate);
+            dlg.find('#up_hook_candidate_text').val(hasCandidate ? serializeHookItems(state.hookCandidate) : '');
+            dlg.find('#up_hook_candidate_preview').toggle(hasCandidate);
+        };
+
+        const applyHookList = (hooks) => {
+            state.hooks = [...hooks];
+            state.selectedHookIndex = state.hooks.length ? 0 : -1;
+            state.useCustomHook = false;
+            dlg.find('#up_custom_hook').val('');
+            dlg.find('#up_use_custom_hook').prop('checked', false);
+            renderHooks(dlg.find('#up_plot_hooks'), state.hooks, state.selectedHookIndex);
+            if (state.personaSections) state.personaSections.hooks = serializeHookItems(state.hooks);
+            if (state.personaSections) renderSectionEditors();
+        };
+
+        const resetHooksForModeChange = () => {
+            state.hookCandidate = null;
+            renderHookCandidate();
+            if (state.sectionLocks.hooks) return;
+            state.hooks = [];
+            state.selectedHookIndex = -1;
+            state.useCustomHook = false;
+            dlg.find('#up_custom_hook').val('');
+            dlg.find('#up_use_custom_hook').prop('checked', false);
+            dlg.find('#up_plot_hooks').empty();
+            if (state.personaSections) {
+                state.personaSections.hooks = '';
+                renderSectionEditors();
+            }
+        };
+
+        const sectionSelect = dlg.find('#up_regenerate_section_select').empty();
+        PERSONA_SECTIONS.forEach(({ id, label }) => $('<option></option>').val(id).text(label).appendTo(sectionSelect));
+
+        const generateSectionCandidate = async (requestedIds = null) => {
+            const eligibleIds = getRegenerableSections(state.sectionLocks, requestedIds);
+            if (!eligibleIds.length) {
+                toastr.warning(requestedIds ? '所选区块已锁定，先取消锁定再生成。' : '所有区块都已锁定，没有可重新生成的内容。');
+                return false;
+            }
+            const candidate = {};
+            const personaIds = eligibleIds.filter((id) => id !== 'hooks');
+            if (personaIds.length) {
+                const personaData = getPersonaGenerationData(dlg.find('#up_final_name').val()?.trim());
+                const result = await generateFinalPersona(state.charData, state.charAnalysis, personaData, {
+                    sectionIds: personaIds,
+                    currentSections: state.personaSections || {},
+                });
+                const parsed = parsePersonaSections(result.description, personaData);
+                personaIds.forEach((id) => {
+                    if (String(parsed[id] || '').trim()) candidate[id] = parsed[id].trim();
+                });
+                if (personaIds.length === 1 && String(parsed.background || '').trim() === result.description.trim()) {
+                    candidate[personaIds[0]] = result.description.trim();
+                }
+            }
+            if (eligibleIds.includes('hooks')) {
+                const hooks = await generateHooks(state.charData, state.charAnalysis, {
+                    name: dlg.find('#up_final_name').val()?.trim() || state.personaName,
+                    age: state.age,
+                    positiveTraits: Array.from(state.selectedPositive),
+                    negativeTraits: Array.from(state.selectedNegative),
+                    profession: state.profession,
+                }, state.dynamicType, state.plotMode, state.auType, state.nsfwType, state.relationshipTarget);
+                candidate.hooks = serializeHookItems(hooks);
+            }
+            const returnedIds = eligibleIds.filter((id) => String(candidate[id] || '').trim());
+            if (!returnedIds.length) throw new Error('模型没有返回可用的区块内容，请重试。');
+            state.sectionCandidate = candidate;
+            state.sectionCandidateIds = returnedIds;
+            renderSectionCandidate();
+            return true;
+        };
 
         // Template quick load
         dlg.on('click', '.up-template-chip', function () {
@@ -2855,17 +3024,14 @@ async function showUltimatePersonaPopup() {
             state.plotMode = $(this).data('mode');
             dlg.find('#up_au_section').toggle(state.plotMode === 'au');
             dlg.find('#up_nsfw_section').toggle(state.plotMode === 'nsfw');
-            state.hooks = [];
-            dlg.find('#up_plot_hooks').empty();
-            state.selectedHookIndex = -1;
+            resetHooksForModeChange();
         });
 
         dlg.on('click', '.up-au-option', function () {
             dlg.find('.up-au-option').removeClass('selected');
             $(this).addClass('selected');
             state.auType = $(this).data('au');
-            state.hooks = [];
-            dlg.find('#up_plot_hooks').empty();
+            resetHooksForModeChange();
         });
 
         dlg.find('#up_random_au').on('click', () => {
@@ -2874,6 +3040,7 @@ async function showUltimatePersonaPopup() {
                 dlg.find('.up-au-option').removeClass('selected');
                 dlg.find(`.up-au-option[data-au="${random.id}"]`).addClass('selected');
                 state.auType = random.id;
+                resetHooksForModeChange();
             }
         });
 
@@ -2881,8 +3048,7 @@ async function showUltimatePersonaPopup() {
             dlg.find('.up-nsfw-option').removeClass('selected');
             $(this).addClass('selected');
             state.nsfwType = $(this).data('nsfw');
-            state.hooks = [];
-            dlg.find('#up_plot_hooks').empty();
+            resetHooksForModeChange();
         });
 
         dlg.on('click', '.up-narration-option', function () {
@@ -2897,6 +3063,10 @@ async function showUltimatePersonaPopup() {
                 dlg.find('.up-hook-item').removeClass('selected');
                 state.selectedHookIndex = -1;
             }
+            if (state.personaSections) {
+                state.personaSections.hooks = getCurrentHookSectionText();
+                renderSectionEditors();
+            }
         });
 
         dlg.find('#up_regen_hooks').on('click', async function () {
@@ -2905,19 +3075,33 @@ async function showUltimatePersonaPopup() {
 
             setButtonLoading($(this), true);
             try {
-                state.hooks = await generateHooks(state.charData, state.charAnalysis, {
+                state.hookCandidate = await generateHooks(state.charData, state.charAnalysis, {
                     name: state.personaName,
                     age: state.age,
                     positiveTraits: Array.from(state.selectedPositive),
                     negativeTraits: Array.from(state.selectedNegative),
                     profession: state.profession,
                 }, state.dynamicType, state.plotMode, state.auType, state.nsfwType, state.relationshipTarget);
-                state.selectedHookIndex = 0;
-                state.useCustomHook = false;
-                dlg.find('#up_use_custom_hook').prop('checked', false);
-                renderHooks(dlg.find('#up_plot_hooks'), state.hooks, state.selectedHookIndex);
+                renderHookCandidate();
             } catch (e) { toastr.error("操作失败"); }
             setButtonLoading($(this), false);
+        });
+
+        dlg.find('#up_apply_hook_candidate').on('click', function () {
+            if (!Array.isArray(state.hookCandidate)) return;
+            if (state.sectionLocks.hooks && state.personaSections) {
+                toastr.warning('故事钩子区已锁定，取消锁定后才能应用候选。');
+                return;
+            }
+            applyHookList(state.hookCandidate);
+            state.hookCandidate = null;
+            renderHookCandidate();
+            toastr.success('已应用新剧情引子。');
+        });
+
+        dlg.find('#up_discard_hook_candidate').on('click', function () {
+            state.hookCandidate = null;
+            renderHookCandidate();
         });
 
         dlg.on('click', '.up-hook-item', function () {
@@ -2926,6 +3110,10 @@ async function showUltimatePersonaPopup() {
             state.selectedHookIndex = parseInt($(this).data('hook'));
             state.useCustomHook = false;
             dlg.find('#up_use_custom_hook').prop('checked', false);
+            if (state.personaSections) {
+                state.personaSections.hooks = serializeHookItems(state.hooks);
+                renderSectionEditors();
+            }
         });
 
         dlg.find('#up_enhance_hook').on('click', async function () {
@@ -2937,6 +3125,10 @@ async function showUltimatePersonaPopup() {
                 state.useCustomHook = true;
                 dlg.find('#up_use_custom_hook').prop('checked', true);
                 dlg.find('.up-hook-item').removeClass('selected');
+                if (state.personaSections) {
+                    state.personaSections.hooks = getCurrentHookSectionText();
+                    renderSectionEditors();
+                }
             } catch (e) { toastr.error("操作失败"); }
             $(this).prop('disabled', false).find('i').removeClass('fa-spin');
         });
@@ -2947,34 +3139,30 @@ async function showUltimatePersonaPopup() {
                 dlg.find('#up_use_custom_hook').prop('checked', true);
                 dlg.find('.up-hook-item').removeClass('selected');
             }
+            if (state.personaSections) {
+                state.personaSections.hooks = getCurrentHookSectionText();
+                renderSectionEditors();
+            }
         });
 
         dlg.find('#up_generate_final').on('click', async function () {
             setButtonLoading($(this), true);
             try {
-                const result = await generateFinalPersona(state.charData, state.charAnalysis, {
-                    name: state.personaName || null,
-                    setting: state.setting,
-                    age: state.age,
-                    gender: state.gender, vibe: state.vibe,
-                    height: state.height, bodyType: state.bodyType,
-                    hairColor: state.hairColor, hairType: state.hairType,
-                    eyeColor: state.eyeColor,
-                    clothing: state.clothing, profession: state.profession,
-                    weapon: state.weapon, physicalNotes: state.physicalNotes,
-                    positiveTraits: Array.from(state.selectedPositive),
-                    negativeTraits: Array.from(state.selectedNegative),
-                    dynamicType: state.dynamicType,
-                    relationshipTarget: state.relationshipTarget,
-                    // Background
-                    upbringing: state.upbringing,
-                    lifeEvent: state.lifeEvent,
-                    motivation: state.motivation,
-                    secret: state.secret,
-                    backgroundFull: state.backgroundFull,
-                });
+                if (state.personaSections) {
+                    currentStep = 8;
+                    updateStepDisplay();
+                    const generated = await generateSectionCandidate();
+                    if (generated) toastr.success('候选内容已生成，请预览后应用或舍弃。');
+                    return;
+                }
+                const personaData = getPersonaGenerationData();
+                const result = await generateFinalPersona(state.charData, state.charAnalysis, personaData);
                 dlg.find('#up_final_name').val(state.personaName || result.name);
-                dlg.find('#up_final_description').val(result.description);
+                state.personaSections = parsePersonaSections(result.description, personaData);
+                state.personaSections.hooks = getCurrentHookSectionText();
+                state.sectionLocks = Object.fromEntries(PERSONA_SECTIONS.map(({ id }) => [id, false]));
+                clearSectionCandidate();
+                renderSectionEditors();
                 currentStep = 8;
                 updateStepDisplay();
             } catch (e) { toastr.error(e.message); }
@@ -2984,38 +3172,80 @@ async function showUltimatePersonaPopup() {
         // Step 8 handlers (Review Persona)
         dlg.find('#up_back_to_summary').on('click', () => { currentStep = 7; updateStepDisplay(); });
 
-        dlg.find('#up_regenerate').on('click', async function () {
+        dlg.on('input', '.up-section-editor-text', function () {
+            const sectionId = $(this).data('section');
+            if (!state.personaSections || !sectionId) return;
+            state.personaSections[sectionId] = $(this).val();
+            if (sectionId === 'hooks') {
+                state.hooks = parseHookItems($(this).val());
+                state.selectedHookIndex = state.hooks.length ? 0 : -1;
+                state.useCustomHook = false;
+                dlg.find('#up_custom_hook').val('');
+                dlg.find('#up_use_custom_hook').prop('checked', false);
+                renderHooks(dlg.find('#up_plot_hooks'), state.hooks, state.selectedHookIndex);
+            }
+        });
+
+        dlg.on('change', '.up-section-lock-toggle', function () {
+            const sectionId = $(this).data('section');
+            state.sectionLocks[sectionId] = $(this).is(':checked');
+            $(this).closest('.up-section-editor').toggleClass('is-locked', state.sectionLocks[sectionId]);
+            renderSectionCandidate();
+        });
+
+        dlg.find('#up_regenerate_unlocked').on('click', async function () {
             setButtonLoading($(this), true);
             try {
-                const result = await generateFinalPersona(state.charData, state.charAnalysis, {
-                    name: dlg.find('#up_final_name').val().trim() || null,
-                    setting: state.setting,
-                    age: state.age,
-                    gender: state.gender, vibe: state.vibe,
-                    height: state.height, bodyType: state.bodyType,
-                    hairColor: state.hairColor, hairType: state.hairType,
-                    eyeColor: state.eyeColor,
-                    clothing: state.clothing, profession: state.profession,
-                    weapon: state.weapon, physicalNotes: state.physicalNotes,
-                    positiveTraits: Array.from(state.selectedPositive),
-                    negativeTraits: Array.from(state.selectedNegative),
-                    dynamicType: state.dynamicType,
-                    relationshipTarget: state.relationshipTarget,
-                    upbringing: state.upbringing,
-                    lifeEvent: state.lifeEvent,
-                    motivation: state.motivation,
-                    secret: state.secret,
-                    backgroundFull: state.backgroundFull,
-                });
-                dlg.find('#up_final_description').val(result.description);
-                toastr.success("已重新生成！");
+                const generated = await generateSectionCandidate();
+                if (generated) toastr.success('候选内容已生成，请预览后应用或舍弃。');
             } catch (e) { toastr.error(e.message); }
-            setButtonLoading($(this), false);
+            finally { setButtonLoading($(this), false); }
+        });
+
+        dlg.find('#up_regenerate_selected').on('click', async function () {
+            const sectionId = dlg.find('#up_regenerate_section_select').val();
+            if (!sectionId) { toastr.warning('请选择要重新生成的区块。'); return; }
+            setButtonLoading($(this), true);
+            try {
+                const generated = await generateSectionCandidate([sectionId]);
+                if (generated) toastr.success('候选内容已生成，请预览后应用或舍弃。');
+            } catch (e) { toastr.error(e.message); }
+            finally { setButtonLoading($(this), false); }
+        });
+
+        dlg.find('#up_apply_section_candidate').on('click', function () {
+            if (!state.sectionCandidate || !state.personaSections) return;
+            const appliedIds = state.sectionCandidateIds.filter((id) => !state.sectionLocks[id] && String(state.sectionCandidate[id] || '').trim());
+            if (!appliedIds.length) {
+                toastr.warning('候选对应的区块目前都已锁定；取消锁定后再应用，或舍弃候选。');
+                return;
+            }
+            state.personaSections = mergeSectionCandidate(state.personaSections, state.sectionCandidate, state.sectionLocks, state.sectionCandidateIds);
+            if (appliedIds.includes('hooks')) {
+                state.hooks = parseHookItems(state.personaSections.hooks);
+                state.selectedHookIndex = state.hooks.length ? 0 : -1;
+                state.useCustomHook = false;
+                dlg.find('#up_custom_hook').val('');
+                dlg.find('#up_use_custom_hook').prop('checked', false);
+                renderHooks(dlg.find('#up_plot_hooks'), state.hooks, state.selectedHookIndex);
+            }
+            clearSectionCandidate();
+            renderSectionEditors();
+            toastr.success('已应用候选内容。');
+        });
+
+        dlg.find('#up_discard_section_candidate').on('click', function () {
+            clearSectionCandidate();
+            toastr.info('已舍弃候选内容，原有区块保持不变。');
         });
 
         dlg.find('#up_next_to_greeting').on('click', async function () {
             const finalName = dlg.find('#up_final_name').val().trim() || "新建人设";
-            const finalDescription = dlg.find('#up_final_description').val().trim();
+            dlg.find('.up-section-editor-text').each(function () {
+                const sectionId = $(this).data('section');
+                if (sectionId && state.personaSections) state.personaSections[sectionId] = $(this).val();
+            });
+            const finalDescription = buildPersonaDescription(state.personaSections || {}).trim();
             if (!finalDescription) { toastr.warning("请填写描述"); return; }
 
             setButtonLoading($(this), true);
@@ -3113,7 +3343,7 @@ async function showUltimatePersonaPopup() {
 
         dlg.find('#up_more_persona').on('click', async function () {
             const current = dlg.find('#up_greeting_preview').val();
-            const personaDummy = { name: dlg.find('#up_final_name').val(), description: dlg.find('#up_final_description').val() };
+            const personaDummy = { name: dlg.find('#up_final_name').val(), description: buildPersonaDescription(state.personaSections || {}) };
             if (!current) return;
             setButtonLoading($(this), true);
             try {
@@ -3145,7 +3375,7 @@ async function showUltimatePersonaPopup() {
             try {
                 // Construct standard prompt
                 const personaName = dlg.find('#up_final_name').val().trim();
-                const personaDesc = dlg.find('#up_final_description').val().trim();
+                const personaDesc = buildPersonaDescription(state.personaSections || {}).trim();
 
                 const prompt = buildGreetingPrompt({
                     charData: state.charData,

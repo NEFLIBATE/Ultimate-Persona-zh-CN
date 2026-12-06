@@ -626,6 +626,16 @@
 
             <div id="up_plot_hooks" class="up-hooks-list"></div>
 
+            <div id="up_hook_candidate_preview" class="up-candidate-panel" style="display: none;">
+                <h4><i class="fa-solid fa-eye"></i> 新剧情引子候选</h4>
+                <p class="up-candidate-note">原有引子会保留；确认应用后才会替换。</p>
+                <textarea id="up_hook_candidate_text" class="up-textarea" rows="5" readonly></textarea>
+                <div class="up-candidate-actions">
+                    <button id="up_apply_hook_candidate" class="up-btn up-btn-success up-btn-small">应用候选</button>
+                    <button id="up_discard_hook_candidate" class="up-btn up-btn-secondary up-btn-small">舍弃候选</button>
+                </div>
+            </div>
+
             <div class="up-form-group up-custom-hook-group">
                 <label for="up_custom_hook" class="up-custom-hook-label">
                     <div class="up-custom-hook-checkbox">
@@ -670,17 +680,34 @@
             <input type="text" id="up_final_name" class="up-input">
         </div>
 
-        <div class="up-form-group">
-            <label for="up_final_description">人设描述</label>
-            <textarea id="up_final_description" class="up-textarea" rows="14" placeholder="用户人设描述……"></textarea>
+        <p class="up-section-lock-help">逐项编辑或锁定内容。重新生成时，锁定区会保持原样并作为其他区块的设定参考。</p>
+        <div id="up_persona_sections" class="up-persona-sections"></div>
+
+        <div class="up-section-regenerate-controls">
+            <button id="up_regenerate_unlocked" class="up-btn up-btn-outline">
+                <i class="fa-solid fa-rotate"></i> 重新生成未锁定区块
+            </button>
+            <div class="up-regenerate-selected-row">
+                <select id="up_regenerate_section_select" class="up-select" aria-label="选择要重新生成的区块"></select>
+                <button id="up_regenerate_selected" class="up-btn up-btn-outline">
+                    <i class="fa-solid fa-arrows-rotate"></i> 只生成此区块
+                </button>
+            </div>
+        </div>
+
+        <div id="up_section_candidate_preview" class="up-candidate-panel" style="display: none;">
+            <h3><i class="fa-solid fa-eye"></i> 再生成候选预览</h3>
+            <p class="up-candidate-note">下方仅显示候选内容；当前区块在点击“应用候选”前不会改变。锁定区块不会被替换。</p>
+            <div id="up_section_candidate_list" class="up-section-candidate-list"></div>
+            <div class="up-candidate-actions">
+                <button id="up_apply_section_candidate" class="up-btn up-btn-success">应用候选</button>
+                <button id="up_discard_section_candidate" class="up-btn up-btn-secondary">舍弃候选</button>
+            </div>
         </div>
 
         <div class="up-actions up-actions-three">
             <button id="up_back_to_summary" class="up-btn up-btn-secondary">
                 <i class="fa-solid fa-arrow-left"></i> 返回
-            </button>
-            <button id="up_regenerate" class="up-btn up-btn-outline">
-                <i class="fa-solid fa-rotate"></i> <span class="btn-text">重新生成</span>
             </button>
             <button id="up_next_to_greeting" class="up-btn up-btn-success up-btn-large">
                 <i class="fa-solid fa-user-plus"></i> <span class="btn-text">创建用户人设</span>
