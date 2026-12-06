@@ -751,6 +751,7 @@
 
 .up-traits-column {
     flex: 1;
+    min-width: 0;
     padding: 15px;
     background: rgba(0, 0, 0, 0.1);
     border-radius: 10px;
@@ -854,8 +855,23 @@
 
 .up-trait-add {
     display: flex;
+    align-items: center;
     gap: 6px;
     margin-top: 12px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.up-trait-add .up-input-small {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.up-trait-add .up-btn-icon-add {
+    flex: 0 0 32px;
 }
 
 .up-trait-suggestions {
