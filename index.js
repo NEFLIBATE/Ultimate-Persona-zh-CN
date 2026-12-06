@@ -2132,15 +2132,10 @@ async function showUltimatePersonaPopup() {
                 $('<small></small>').text([entry.sourceName, entry.keys.length ? `关键词：${entry.keys.join('、')}` : ''].filter(Boolean).join(' · ')).appendTo(heading);
                 choice.append(checkbox, heading).appendTo(item);
 
-                const hasMoreContent = entry.content.length > 180;
-                const excerpt = hasMoreContent ? `${entry.content.slice(0, 180)}…` : entry.content;
-                $('<p class="up-worldbook-entry-excerpt"></p>').text(excerpt).appendTo(item);
-                if (hasMoreContent) {
-                    const details = $('<details class="up-worldbook-entry-details"></details>');
-                    $('<summary></summary>').text('查看完整正文').appendTo(details);
-                    $('<div class="up-worldbook-entry-full-text"></div>').text(entry.content).appendTo(details);
-                    details.appendTo(item);
-                }
+                const details = $('<details class="up-worldbook-entry-details"></details>').prop('open', false);
+                $('<summary></summary>').text(`查看正文（${entry.content.length} 字）`).appendTo(details);
+                $('<div class="up-worldbook-entry-full-text"></div>').text(entry.content).appendTo(details);
+                details.appendTo(item);
                 container.append(item);
             });
             return filteredEntries;

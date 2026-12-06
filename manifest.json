@@ -6,7 +6,7 @@
     "js": "index.js",
     "css": "style.css",
     "author": "Bob The Bin Chicken",
-    "version": "1.1.8",
+    "version": "1.1.9",
     "homePage": "https://github.com/BobTheBinChicken/Ultimate-Persona",
     "description": "根据单角色、多角色群像或世界观卡片生成适配的用户人设、互动关系、剧情引子和备用开场白。"
 }
