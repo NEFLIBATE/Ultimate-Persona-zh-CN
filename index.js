@@ -5,7 +5,7 @@ import { initPersona, getUserAvatars, setUserAvatar, user_avatar } from '../../.
 import { power_user } from '../../../power-user.js';
 import { tags, tag_map, addTagsToEntity, getTagKeyForEntity } from '../../../tags.js';
 import { readCharacterWorldBook } from './worldbook.mjs';
-import { formatSelectedOpeningMessages, getCharacterOpeningMessages } from './opening-selection.mjs';
+import { formatSelectedOpeningMessages, getCharacterGreetingFields, getCharacterOpeningMessages } from './opening-selection.mjs';
 
 // Simple UUID generator
 function uuidv4() {
@@ -229,13 +229,14 @@ function getCharacterData(charIndex) {
     if (charIndex < 0 || charIndex >= characters.length) return null;
     const char = characters[charIndex];
     const data = char.data || {};
+    const greetingFields = getCharacterGreetingFields(char);
     return {
         name: char.name || '',
         description: char.description || data.description || '',
         personality: char.personality || data.personality || '',
         scenario: char.scenario || data.scenario || '',
-        first_mes: char.first_mes || data.first_mes || '',
-        alternate_greetings: data.alternate_greetings || char.alternate_greetings || [],
+        first_mes: greetingFields.first_mes,
+        alternate_greetings: greetingFields.alternate_greetings,
         avatar: char.avatar || '',
         character_book: data.character_book || char.character_book || null,
         world: data.extensions?.world || '',

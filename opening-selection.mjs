@@ -1,9 +1,24 @@
+function nonEmptyText(value) {
+    const text = String(value ?? '').trim();
+    return text || null;
+}
+
+export function getCharacterGreetingFields(character) {
+    const data = character?.data && typeof character.data === 'object' ? character.data : {};
+    const greetingLists = [character?.alternate_greetings, data.alternate_greetings]
+        .filter(Array.isArray);
+    const alternateGreetings = greetingLists.find(greetings => greetings.some(nonEmptyText))
+        ?? greetingLists[0]
+        ?? [];
+
+    return {
+        first_mes: nonEmptyText(character?.first_mes) ?? nonEmptyText(data.first_mes) ?? '',
+        alternate_greetings: alternateGreetings,
+    };
+}
+
 export function getCharacterOpeningMessages(character) {
-    const data = character?.data || {};
-    const firstMes = String(character?.first_mes || data.first_mes || '').trim();
-    const alternateGreetings = Array.isArray(character?.alternate_greetings)
-        ? character.alternate_greetings
-        : Array.isArray(data.alternate_greetings) ? data.alternate_greetings : [];
+    const { first_mes: firstMes, alternate_greetings: alternateGreetings } = getCharacterGreetingFields(character);
     const openings = [];
 
     if (firstMes) openings.push({ id: 'first_mes', label: '主开场白', text: firstMes });
