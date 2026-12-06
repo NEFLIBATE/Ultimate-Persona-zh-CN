@@ -8,6 +8,7 @@ import { filterCharacterWorldBookEntries, formatCharacterWorldBookEntries, loadC
 import { formatSelectedOpeningMessages, getCharacterGreetingFields, getCharacterOpeningMessages } from './opening-selection.mjs';
 import { ensureFullCharacterAtIndex } from './character-loading.mjs';
 import { getRelationshipProfile } from './relationship-options.mjs';
+import { getSettingOptions, SETTING_LABELS, SETTING_OPTIONS } from './setting-options.mjs';
 // Simple UUID generator
 function uuidv4() {
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -66,15 +67,34 @@ let offlineData = {
     booruTagMappings: {},
 };
 
-const settingLabels = {
-    modern: '现代',
-    fantasy: '奇幻',
-    scifi: '科幻',
-    ancient: '古风',
-    wuxia: '武侠',
-    steampunk: '蒸汽朋克',
-    postapoc: '末世',
-};
+const settingLabels = SETTING_LABELS;
+
+function getSettingPresetOptions(category, setting) {
+    return getSettingOptions(offlineData, category, setting);
+}
+
+function renderSettingTabs(container, selectedSetting, isQuick = false) {
+    container.empty();
+    SETTING_OPTIONS.forEach(({ id, label, icon }) => {
+        const button = $('<button>', {
+            type: 'button',
+            class: `up-setting-tab${isQuick ? ' upq-setting-tab' : ''}`,
+            'data-setting': id,
+        });
+        if (id === selectedSetting) button.addClass('active');
+        button.append($('<i>').addClass(`fa-solid ${icon}`));
+        button.append(document.createTextNode(` ${label}`));
+        container.append(button);
+    });
+}
+
+function renderSettingSelect(container, selectedSetting) {
+    container.empty();
+    SETTING_OPTIONS.forEach(({ id, label }) => {
+        container.append($('<option>', { value: id, text: label }));
+    });
+    container.val(selectedSetting);
+}
 
 // Default settings
 const defaultSettings = {
@@ -1279,7 +1299,7 @@ async function showSettingsPopup() {
         // Populate settings values
         dlg.find('#up_default_plot_mode').val(settings.defaultPlotMode);
         dlg.find('#up_default_narration').val(settings.defaultNarration);
-        dlg.find('#up_default_setting').val(settings.defaultSetting);
+        renderSettingSelect(dlg.find('#up_default_setting'), settings.defaultSetting);
         dlg.find('#up_trait_count').val(settings.traitCount);
         dlg.find('#up_hook_count').val(settings.hookCount);
         dlg.find('#up_enable_animations').prop('checked', settings.enableAnimations);
@@ -1587,13 +1607,14 @@ async function showQuickPersonaPopup() {
         const settings = getSettings();
 
         // Initialize UI
+        renderSettingTabs(dlg.find('#upq_setting_tabs'), settings.defaultSetting, true);
         renderVibePresets(dlg.find('#upq_vibe_presets'));
         renderSelectOptions(dlg.find('#upq_height'), offlineData.heights);
         renderSelectOptions(dlg.find('#upq_body_type'), offlineData.bodyTypes);
         renderSelectOptions(dlg.find('#upq_hair_color'), offlineData.hairColors);
         renderSelectOptions(dlg.find('#upq_hair_type'), offlineData.hairTypes);
-        renderSelectOptions(dlg.find('#upq_clothing'), offlineData.clothing[settings.defaultSetting] || []);
-        renderSelectOptions(dlg.find('#upq_profession'), offlineData.professions[settings.defaultSetting] || []);
+        renderSelectOptions(dlg.find('#upq_clothing'), getSettingPresetOptions('clothing', settings.defaultSetting));
+        renderSelectOptions(dlg.find('#upq_profession'), getSettingPresetOptions('professions', settings.defaultSetting));
         renderSelectOptions(dlg.find('#upq_weapon'), offlineData.weapons);
         renderBackgroundChips(dlg.find('#upq_upbringing_chips'), offlineData.upbringings || [], '', 'upbringing');
         renderBackgroundChips(dlg.find('#upq_motivation_chips'), offlineData.motivations || [], '', 'motivation');
@@ -1681,8 +1702,8 @@ async function showQuickPersonaPopup() {
             dlg.find('.upq-setting-tab').removeClass('active');
             $(this).addClass('active');
             state.setting = $(this).data('setting');
-            renderSelectOptions(dlg.find('#upq_clothing'), offlineData.clothing[state.setting] || []);
-            renderSelectOptions(dlg.find('#upq_profession'), offlineData.professions[state.setting] || []);
+            renderSelectOptions(dlg.find('#upq_clothing'), getSettingPresetOptions('clothing', state.setting));
+            renderSelectOptions(dlg.find('#upq_profession'), getSettingPresetOptions('professions', state.setting));
         });
 
         dlg.find('#upq_randomize_appearance').on('click', () => {
@@ -1691,8 +1712,8 @@ async function showQuickPersonaPopup() {
             dlg.find('#upq_body_type').val(rand(offlineData.bodyTypes));
             dlg.find('#upq_hair_color').val(rand(offlineData.hairColors));
             dlg.find('#upq_hair_type').val(rand(offlineData.hairTypes));
-            dlg.find('#upq_clothing').val(rand(offlineData.clothing[state.setting] || []));
-            dlg.find('#upq_profession').val(rand(offlineData.professions[state.setting] || []));
+            dlg.find('#upq_clothing').val(rand(getSettingPresetOptions('clothing', state.setting)));
+            dlg.find('#upq_profession').val(rand(getSettingPresetOptions('professions', state.setting)));
         });
 
         dlg.find('#upq_next_to_traits').on('click', () => {
@@ -2004,14 +2025,15 @@ async function showUltimatePersonaPopup() {
         const settings = getSettings();
 
         // Initialize UI
+        renderSettingTabs(dlg.find('#up_setting_tabs'), settings.defaultSetting);
         renderCharacterCarousel(dlg.find('#up_character_carousel'));
         renderVibePresets(dlg.find('#up_vibe_presets'));
         renderSelectOptions(dlg.find('#up_height'), offlineData.heights);
         renderSelectOptions(dlg.find('#up_body_type'), offlineData.bodyTypes);
         renderSelectOptions(dlg.find('#up_hair_color'), offlineData.hairColors);
         renderSelectOptions(dlg.find('#up_hair_type'), offlineData.hairTypes);
-        renderSelectOptions(dlg.find('#up_clothing'), offlineData.clothing[settings.defaultSetting] || []);
-        renderSelectOptions(dlg.find('#up_profession'), offlineData.professions[settings.defaultSetting] || []);
+        renderSelectOptions(dlg.find('#up_clothing'), getSettingPresetOptions('clothing', settings.defaultSetting));
+        renderSelectOptions(dlg.find('#up_profession'), getSettingPresetOptions('professions', settings.defaultSetting));
         renderSelectOptions(dlg.find('#up_weapon'), offlineData.weapons);
         renderNarrationOptions(dlg.find('#up_narration_options'), settings.defaultNarration);
         renderPlotModeOptions(dlg.find('#up_plot_mode_options'), settings.defaultPlotMode);
@@ -2420,8 +2442,8 @@ async function showUltimatePersonaPopup() {
             dlg.find('.up-setting-tab').removeClass('active');
             $(this).addClass('active');
             state.setting = $(this).data('setting');
-            renderSelectOptions(dlg.find('#up_clothing'), offlineData.clothing[state.setting] || []);
-            renderSelectOptions(dlg.find('#up_profession'), offlineData.professions[state.setting] || []);
+            renderSelectOptions(dlg.find('#up_clothing'), getSettingPresetOptions('clothing', state.setting));
+            renderSelectOptions(dlg.find('#up_profession'), getSettingPresetOptions('professions', state.setting));
         });
 
         dlg.find('#up_randomize_appearance').on('click', () => {
@@ -2430,8 +2452,8 @@ async function showUltimatePersonaPopup() {
             dlg.find('#up_body_type').val(rand(offlineData.bodyTypes));
             dlg.find('#up_hair_color').val(rand(offlineData.hairColors));
             dlg.find('#up_hair_type').val(rand(offlineData.hairTypes));
-            dlg.find('#up_clothing').val(rand(offlineData.clothing[state.setting] || []));
-            dlg.find('#up_profession').val(rand(offlineData.professions[state.setting] || []));
+            dlg.find('#up_clothing').val(rand(getSettingPresetOptions('clothing', state.setting)));
+            dlg.find('#up_profession').val(rand(getSettingPresetOptions('professions', state.setting)));
             dlg.find('#up_weapon').val(rand(offlineData.weapons));
         });
 
