@@ -8,11 +8,20 @@ const offlineData = JSON.parse(readFileSync(new URL('../data.json', import.meta.
 test('背景/时代选项 id 唯一且中文标签齐全', () => {
     const ids = SETTING_OPTIONS.map(option => option.id);
     assert.equal(new Set(ids).size, ids.length);
-    assert.equal(SETTING_OPTIONS.length, 21);
+    assert.equal(SETTING_OPTIONS.length, 19);
     for (const option of SETTING_OPTIONS) {
         assert.ok(option.label, `${option.id} 应有中文标签`);
         assert.ok(option.icon, `${option.id} 应有图标`);
         assert.equal(SETTING_LABELS[option.id], option.label);
+    }
+});
+
+test('背景/时代包含调整后的古代、仙侠和民国选项，不再显示已移除选项', () => {
+    assert.equal(SETTING_LABELS.ancient, '古代');
+    assert.equal(SETTING_LABELS.xianxia, '仙侠');
+    assert.equal(SETTING_LABELS.republic, '民国');
+    for (const id of ['steampunk', 'nearfuture', 'prehistoric', 'noir']) {
+        assert.ok(!SETTING_OPTIONS.some(option => option.id === id), `${id} 不应再作为背景/时代选项显示`);
     }
 });
 
@@ -34,6 +43,8 @@ test('新增时代的专属服装都能生成英文绘图标签', () => {
 test('新设定使用专属预设或明确回退到相关时代分类', () => {
     assert.equal(getSettingDataKey('cyberpunk'), 'scifi');
     assert.equal(getSettingDataKey('urbanfantasy'), 'fantasy');
+    assert.equal(getSettingDataKey('xianxia'), 'wuxia');
+    assert.equal(getSettingDataKey('republic'), 'modern');
     assert.equal(getSettingDataKey('victorian'), 'victorian');
     assert.equal(getSettingDataKey('western'), 'western');
     assert.equal(getSettingDataKey('unknown-setting'), 'unknown-setting');
