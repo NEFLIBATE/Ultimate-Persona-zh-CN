@@ -269,8 +269,11 @@
         </div>
 
         <div class="up-form-group">
-            <label><i class="fa-solid fa-eye"></i> 瞳色 <span class="up-optional">（输入或留空）</span></label>
-            <input type="text" id="up_eye_color" class="up-input" placeholder="例如深蓝、异色瞳（绿 / 金）、深红……">
+            <label><i class="fa-solid fa-eye"></i> 瞳色 <span class="up-optional">（可选择或自行输入）</span></label>
+            <div class="up-combo-input">
+                <select id="up_eye_color" class="up-select up-combo-select"></select>
+                <input type="text" id="up_eye_color_custom" class="up-input up-combo-text" placeholder="或者自行输入……">
+            </div>
         </div>
 
         <!-- Setting Category -->
@@ -358,7 +361,7 @@
                 </div>
                 <div id="up_positive_traits" class="up-trait-chips"></div>
                 <div class="up-trait-add">
-                    <input type="text" id="up_add_positive" class="up-input-small" placeholder="添加自定义特质……">
+                    <input type="text" id="up_add_positive" class="up-input-small" placeholder="添加自定义优点……">
                     <button id="up_add_positive_btn" class="up-btn-icon-add"><i class="fa-solid fa-plus"></i></button>
                 </div>
                 <div class="up-trait-suggestions">
@@ -419,28 +422,48 @@
         <div class="up-form-group">
             <label><i class="fa-solid fa-home"></i> 成长经历</label>
             <div class="up-background-chips" id="up_upbringing_chips"></div>
-            <input type="text" id="up_upbringing_custom" class="up-input up-mt-10" placeholder="或者用自己的话描述成长经历……">
+            <div class="up-background-custom-list" id="up_upbringing_custom_items"></div>
+            <div class="up-background-input-row up-mt-10">
+                <input type="text" id="up_upbringing_custom" class="up-input up-background-custom-input" data-field="upbringing" placeholder="或者描述成长经历，支持添加多条……">
+                <button type="button" class="up-btn-magic up-background-enhance" data-field="upbringing" title="AI 润色"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                <button type="button" class="up-btn-icon-add up-background-add" data-field="upbringing" title="添加"><i class="fa-solid fa-plus"></i></button>
+            </div>
         </div>
 
         <!-- Life-Defining Event -->
         <div class="up-form-group">
             <label><i class="fa-solid fa-bolt"></i> 影响一生的事件</label>
             <div class="up-background-chips" id="up_life_event_chips"></div>
-            <input type="text" id="up_life_event_custom" class="up-input up-mt-10" placeholder="或者描述一个关键时刻……">
+            <div class="up-background-custom-list" id="up_life_event_custom_items"></div>
+            <div class="up-background-input-row up-mt-10">
+                <input type="text" id="up_life_event_custom" class="up-input up-background-custom-input" data-field="lifeEvent" placeholder="或者描述关键时刻，支持添加多条……">
+                <button type="button" class="up-btn-magic up-background-enhance" data-field="lifeEvent" title="AI 润色"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                <button type="button" class="up-btn-icon-add up-background-add" data-field="lifeEvent" title="添加"><i class="fa-solid fa-plus"></i></button>
+            </div>
         </div>
 
         <!-- Core Motivation -->
         <div class="up-form-group">
             <label><i class="fa-solid fa-compass"></i> 核心动机</label>
             <div class="up-background-chips" id="up_motivation_chips"></div>
-            <input type="text" id="up_motivation_custom" class="up-input up-mt-10" placeholder="或者描述行动动机……">
+            <div class="up-background-custom-list" id="up_motivation_custom_items"></div>
+            <div class="up-background-input-row up-mt-10">
+                <input type="text" id="up_motivation_custom" class="up-input up-background-custom-input" data-field="motivation" placeholder="或者描述行动动机，支持添加多条……">
+                <button type="button" class="up-btn-magic up-background-enhance" data-field="motivation" title="AI 润色"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                <button type="button" class="up-btn-icon-add up-background-add" data-field="motivation" title="添加"><i class="fa-solid fa-plus"></i></button>
+            </div>
         </div>
 
         <!-- Secret (Optional) -->
         <div class="up-form-group">
             <label><i class="fa-solid fa-mask"></i> 秘密 <span class="up-optional">（可选）</span></label>
             <div class="up-background-chips" id="up_secret_chips"></div>
-            <input type="text" id="up_secret_custom" class="up-input up-mt-10" placeholder="或者描述一项隐秘真相……">
+            <div class="up-background-custom-list" id="up_secret_custom_items"></div>
+            <div class="up-background-input-row up-mt-10">
+                <input type="text" id="up_secret_custom" class="up-input up-background-custom-input" data-field="secret" placeholder="或者描述隐秘真相，支持添加多条……">
+                <button type="button" class="up-btn-magic up-background-enhance" data-field="secret" title="AI 润色"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                <button type="button" class="up-btn-icon-add up-background-add" data-field="secret" title="添加"><i class="fa-solid fa-plus"></i></button>
+            </div>
         </div>
 
         <!-- Full Background Textarea -->

@@ -10,6 +10,7 @@ import { ensureFullCharacterAtIndex } from './character-loading.mjs';
 import { getRelationshipProfile, getRelationshipTargets } from './relationship-options.mjs';
 import { getSettingOptions, SETTING_LABELS, SETTING_OPTIONS } from './setting-options.mjs';
 import { PERSONA_SECTIONS, buildPersonaDescription, getRegenerableSections, mergeSectionCandidate, parseHookItems, parsePersonaSections, serializeHookItems } from './persona-sections.mjs';
+import { addBackgroundItem, combineBackgroundValues, removeBackgroundItemAt } from './background-items.mjs';
 // Simple UUID generator
 function uuidv4() {
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
@@ -33,7 +34,7 @@ const TAG_COLOR2 = '#c084fc';
 // Offline data
 let offlineData = {
     vibes: [], positiveTraits: [], negativeTraits: [],
-    heights: [], bodyTypes: [], hairColors: [], hairTypes: [],
+    heights: [], bodyTypes: [], hairColors: [], eyeColors: ['黑色', '深棕色', '棕色', '琥珀色', '金色', '灰色', '蓝色', '深蓝色', '绿色', '青绿色', '紫色', '红色', '粉色', '银色', '白色', '异色瞳（绿 / 金）', '异色瞳（蓝 / 棕）'], hairTypes: [],
     clothing: {}, professions: {}, weapons: [],
     narrationStyles: [], plotModes: [], auTypes: [], nsfwScenarios: [],
     upbringings: [], lifeEvents: [], motivations: [], secrets: [],
@@ -558,9 +559,11 @@ Write ONLY the background paragraph. No headers or formatting.`;
 function imagePromptValue(value) {
     const eyeColors = {
         '黑色': 'black', '深蓝': 'deep blue', '深蓝色': 'deep blue', '蓝色': 'blue',
-        '绿色': 'green', '棕色': 'brown', '琥珀色': 'amber', '金色': 'gold',
+        '绿色': 'green', '青绿色': 'teal', '棕色': 'brown', '深棕色': 'dark brown', '琥珀色': 'amber', '金色': 'gold',
         '红色': 'red', '深红': 'crimson', '深红色': 'crimson', '灰色': 'gray',
-        '紫色': 'purple', '异色瞳': 'heterochromia'
+        '紫色': 'purple', '粉色': 'pink', '银色': 'silver', '白色': 'white', '异色瞳': 'heterochromia',
+        '异色瞳（绿 / 金）': 'heterochromia, one green eye and one gold eye',
+        '异色瞳（蓝 / 棕）': 'heterochromia, one blue eye and one brown eye'
     };
     return (Object.hasOwn(eyeColors, value) ? eyeColors[value] : value).toLowerCase();
 }
@@ -930,14 +933,11 @@ async function generateFinalPersona(charData, charAnalysis, personaData, generat
 
     // Build background info
     const backgroundParts = [];
-    if (personaData.backgroundFull) {
-        backgroundParts.push(personaData.backgroundFull);
-    } else {
-        if (personaData.upbringing) backgroundParts.push(`Upbringing: ${personaData.upbringing}`);
-        if (personaData.lifeEvent) backgroundParts.push(`Life Event: ${personaData.lifeEvent}`);
-        if (personaData.motivation) backgroundParts.push(`Motivation: ${personaData.motivation}`);
-        if (personaData.secret) backgroundParts.push(`Secret: ${personaData.secret}`);
-    }
+    if (personaData.backgroundFull) backgroundParts.push(`Background story: ${personaData.backgroundFull}`);
+    if (personaData.upbringing) backgroundParts.push(`Upbringing: ${personaData.upbringing}`);
+    if (personaData.lifeEvent) backgroundParts.push(`Life Event: ${personaData.lifeEvent}`);
+    if (personaData.motivation) backgroundParts.push(`Motivation: ${personaData.motivation}`);
+    if (personaData.secret) backgroundParts.push(`Secret: ${personaData.secret}`);
 
     const hasAgePlaceholder = settings.personaPrompt.includes('{{age}}');
     let prompt = settings.personaPrompt
@@ -1310,6 +1310,20 @@ function renderBackgroundChips(container, items, selectedId, dataAttr) {
                 ${item.name}
             </div>
         `);
+    });
+}
+
+function renderBackgroundCustomItems(container, items, field) {
+    container.empty();
+    items.forEach((item, index) => {
+        const chip = $('<span>').addClass('up-background-custom-chip');
+        $('<span>').addClass('up-background-custom-chip-label').text(item).appendTo(chip);
+        $('<button type="button">')
+            .addClass('up-background-custom-remove')
+            .attr({ 'aria-label': `删除自定义${field}条目`, 'data-field': field, 'data-index': index, title: '删除' })
+            .append($('<i>').addClass('fa-solid fa-xmark'))
+            .appendTo(chip);
+        container.append(chip);
     });
 }
 
@@ -2057,6 +2071,7 @@ async function showUltimatePersonaPopup() {
         renderSelectOptions(dlg.find('#up_body_type'), offlineData.bodyTypes);
         renderSelectOptions(dlg.find('#up_hair_color'), offlineData.hairColors);
         renderSelectOptions(dlg.find('#up_hair_type'), offlineData.hairTypes);
+        renderSelectOptions(dlg.find('#up_eye_color'), offlineData.eyeColors || []);
         renderSelectOptions(dlg.find('#up_clothing'), getSettingPresetOptions('clothing', settings.defaultSetting));
         renderSelectOptions(dlg.find('#up_profession'), getSettingPresetOptions('professions', settings.defaultSetting));
         renderSelectOptions(dlg.find('#up_weapon'), offlineData.weapons);
@@ -2087,8 +2102,8 @@ async function showUltimatePersonaPopup() {
             positiveTraits: [], negativeTraits: [],
             selectedPositive: new Set(), selectedNegative: new Set(),
             // Background
-            upbringing: '', upbringingId: '', lifeEvent: '', lifeEventId: '',
-            motivation: '', motivationId: '', secret: '', secretId: '',
+            upbringing: '', upbringingId: '', upbringingCustoms: [], lifeEvent: '', lifeEventId: '', lifeEventCustoms: [],
+            motivation: '', motivationId: '', motivationCustoms: [], secret: '', secretId: '', secretCustoms: [],
             backgroundFull: '',
             // Dynamic & Output
             dynamicType: '', relationshipTarget: '', hooks: [], selectedHookIndex: -1,
@@ -2272,6 +2287,44 @@ async function showUltimatePersonaPopup() {
             const selectVal = dlg.find(`#${selectId}`).val();
             const customVal = dlg.find(`#${customId}`).val().trim();
             return customVal || selectVal || '';
+        };
+
+        const backgroundFields = {
+            upbringing: { input: '#up_upbringing_custom', chips: '#up_upbringing_chips', items: '#up_upbringing_custom_items', dataAttr: 'upbringing', valueKey: 'upbringing', idKey: 'upbringingId', customKey: 'upbringingCustoms' },
+            lifeEvent: { input: '#up_life_event_custom', chips: '#up_life_event_chips', items: '#up_life_event_custom_items', dataAttr: 'lifeevent', valueKey: 'lifeEvent', idKey: 'lifeEventId', customKey: 'lifeEventCustoms' },
+            motivation: { input: '#up_motivation_custom', chips: '#up_motivation_chips', items: '#up_motivation_custom_items', dataAttr: 'motivation', valueKey: 'motivation', idKey: 'motivationId', customKey: 'motivationCustoms' },
+            secret: { input: '#up_secret_custom', chips: '#up_secret_chips', items: '#up_secret_custom_items', dataAttr: 'secret', valueKey: 'secret', idKey: 'secretId', customKey: 'secretCustoms' },
+        };
+        const renderBackgroundFieldItems = field => {
+            const config = backgroundFields[field];
+            renderBackgroundCustomItems(dlg.find(config.items), state[config.customKey], field);
+        };
+        const syncBackgroundField = field => {
+            const config = backgroundFields[field];
+            const selected = dlg.find(`${config.chips} .up-background-chip.selected`).first();
+            const preset = selected.length ? selected.data('name') : '';
+            state[config.idKey] = selected.length ? String(selected.data(config.dataAttr) || '') : '';
+            state[config.valueKey] = combineBackgroundValues(preset, state[config.customKey]);
+        };
+        const commitBackgroundField = field => {
+            const config = backgroundFields[field];
+            const input = dlg.find(config.input);
+            const value = String(input.val() || '').trim();
+            if (value) state[config.customKey] = addBackgroundItem(state[config.customKey], value);
+            input.val('');
+            renderBackgroundFieldItems(field);
+            syncBackgroundField(field);
+        };
+        const commitBackgroundInputs = () => Object.keys(backgroundFields).forEach(commitBackgroundField);
+        const clearBackgroundInputs = () => {
+            Object.entries(backgroundFields).forEach(([field, config]) => {
+                state[config.valueKey] = '';
+                state[config.idKey] = '';
+                state[config.customKey] = [];
+                dlg.find(`${config.chips} .up-background-chip`).removeClass('selected');
+                dlg.find(config.input).val('');
+                renderBackgroundFieldItems(field);
+            });
         };
 
         const updateSummary = () => {
@@ -2654,7 +2707,7 @@ async function showUltimatePersonaPopup() {
         });
 
         dlg.find('#up_clear_appearance').on('click', () => {
-            dlg.find('#up_height, #up_body_type, #up_hair_color, #up_hair_type, #up_clothing, #up_profession, #up_weapon, #up_physical_notes').val('');
+            dlg.find('#up_height, #up_body_type, #up_hair_color, #up_hair_type, #up_eye_color, #up_eye_color_custom, #up_clothing, #up_profession, #up_weapon, #up_physical_notes').val('');
         });
 
         dlg.find('#up_enhance_physical').on('click', async function () {
@@ -2684,7 +2737,7 @@ async function showUltimatePersonaPopup() {
             state.bodyType = getComboValue('up_body_type', 'up_body_type_custom');
             state.hairColor = getComboValue('up_hair_color', 'up_hair_color_custom');
             state.hairType = getComboValue('up_hair_type', 'up_hair_type_custom');
-            state.eyeColor = dlg.find('#up_eye_color').val().trim();
+            state.eyeColor = getComboValue('up_eye_color', 'up_eye_color_custom');
             state.clothing = getComboValue('up_clothing', 'up_clothing_custom');
             state.profession = getComboValue('up_profession', 'up_profession_custom');
             state.weapon = getComboValue('up_weapon', 'up_weapon_custom');
@@ -2841,68 +2894,61 @@ async function showUltimatePersonaPopup() {
         // Step 5 handlers (Background)
         dlg.find('#up_back_to_traits').on('click', () => { currentStep = 4; updateStepDisplay(); });
 
-        // Background chip handlers
-        dlg.on('click', '#up_upbringing_chips .up-background-chip', function () {
-            dlg.find('#up_upbringing_chips .up-background-chip').removeClass('selected');
-            $(this).addClass('selected');
-            state.upbringingId = $(this).data('upbringing');
-            state.upbringing = $(this).data('name');
-            dlg.find('#up_upbringing_custom').val('');
+        Object.entries(backgroundFields).forEach(([field, config]) => {
+            dlg.on('click', `${config.chips} .up-background-chip`, function () {
+                dlg.find(`${config.chips} .up-background-chip`).removeClass('selected');
+                $(this).addClass('selected');
+                syncBackgroundField(field);
+            });
         });
 
-        dlg.find('#up_upbringing_custom').on('input', function () {
-            if ($(this).val().trim()) {
-                dlg.find('#up_upbringing_chips .up-background-chip').removeClass('selected');
-                state.upbringingId = '';
-                state.upbringing = $(this).val().trim();
+        dlg.on('click', '.up-background-add', function () {
+            const field = $(this).data('field');
+            const input = dlg.find(backgroundFields[field]?.input);
+            if (!input.length || !String(input.val() || '').trim()) {
+                toastr.warning('请先输入自定义内容');
+                return;
             }
+            commitBackgroundField(field);
         });
 
-        dlg.on('click', '#up_life_event_chips .up-background-chip', function () {
-            dlg.find('#up_life_event_chips .up-background-chip').removeClass('selected');
-            $(this).addClass('selected');
-            state.lifeEventId = $(this).data('lifeevent');
-            state.lifeEvent = $(this).data('name');
-            dlg.find('#up_life_event_custom').val('');
+        dlg.on('keydown', '.up-background-custom-input', function (event) {
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            const field = $(this).data('field');
+            dlg.find(`.up-background-add[data-field="${field}"]`).trigger('click');
         });
 
-        dlg.find('#up_life_event_custom').on('input', function () {
-            if ($(this).val().trim()) {
-                dlg.find('#up_life_event_chips .up-background-chip').removeClass('selected');
-                state.lifeEventId = '';
-                state.lifeEvent = $(this).val().trim();
+        dlg.on('click', '.up-background-custom-remove', function () {
+            const field = $(this).data('field');
+            const config = backgroundFields[field];
+            if (!config) return;
+            state[config.customKey] = removeBackgroundItemAt(state[config.customKey], Number($(this).data('index')));
+            renderBackgroundFieldItems(field);
+            syncBackgroundField(field);
+        });
+
+        dlg.on('click', '.up-background-enhance', async function () {
+            const field = $(this).data('field');
+            const input = dlg.find(backgroundFields[field]?.input);
+            const source = String(input.val() || '').trim();
+            if (!source) {
+                toastr.warning('请先输入要润色的内容');
+                return;
             }
-        });
-
-        dlg.on('click', '#up_motivation_chips .up-background-chip', function () {
-            dlg.find('#up_motivation_chips .up-background-chip').removeClass('selected');
-            $(this).addClass('selected');
-            state.motivationId = $(this).data('motivation');
-            state.motivation = $(this).data('name');
-            dlg.find('#up_motivation_custom').val('');
-        });
-
-        dlg.find('#up_motivation_custom').on('input', function () {
-            if ($(this).val().trim()) {
-                dlg.find('#up_motivation_chips .up-background-chip').removeClass('selected');
-                state.motivationId = '';
-                state.motivation = $(this).val().trim();
-            }
-        });
-
-        dlg.on('click', '#up_secret_chips .up-background-chip', function () {
-            dlg.find('#up_secret_chips .up-background-chip').removeClass('selected');
-            $(this).addClass('selected');
-            state.secretId = $(this).data('secret');
-            state.secret = $(this).data('name');
-            dlg.find('#up_secret_custom').val('');
-        });
-
-        dlg.find('#up_secret_custom').on('input', function () {
-            if ($(this).val().trim()) {
-                dlg.find('#up_secret_chips .up-background-chip').removeClass('selected');
-                state.secretId = '';
-                state.secret = $(this).val().trim();
+            const button = $(this);
+            button.prop('disabled', true).find('i').addClass('fa-spin');
+            try {
+                const enhanced = await enhanceText(source);
+                if (String(input.val() || '').trim() === source) {
+                    input.val(enhanced);
+                } else {
+                    toastr.warning('润色期间内容已更改，请重新润色');
+                }
+            } catch (e) {
+                toastr.error('AI 润色失败');
+            } finally {
+                button.prop('disabled', false).find('i').removeClass('fa-spin');
             }
         });
 
@@ -2910,11 +2956,12 @@ async function showUltimatePersonaPopup() {
         dlg.find('#up_generate_background').on('click', async function () {
             $(this).prop('disabled', true).find('i').addClass('fa-spin');
             try {
+                commitBackgroundInputs();
                 const generated = await generateBackgroundStory(
-                    state.upbringing || dlg.find('#up_upbringing_custom').val().trim(),
-                    state.lifeEvent || dlg.find('#up_life_event_custom').val().trim(),
-                    state.motivation || dlg.find('#up_motivation_custom').val().trim(),
-                    state.secret || dlg.find('#up_secret_custom').val().trim()
+                    state.upbringing,
+                    state.lifeEvent,
+                    state.motivation,
+                    state.secret
                 );
                 dlg.find('#up_background_full').val(generated);
                 state.backgroundFull = generated;
@@ -2933,8 +2980,7 @@ async function showUltimatePersonaPopup() {
             if (upbringing) {
                 dlg.find('#up_upbringing_chips .up-background-chip').removeClass('selected');
                 dlg.find(`#up_upbringing_chips .up-background-chip[data-upbringing="${upbringing.id}"]`).addClass('selected');
-                state.upbringingId = upbringing.id;
-                state.upbringing = upbringing.name;
+                syncBackgroundField('upbringing');
             }
 
             // Random life event
@@ -2942,8 +2988,7 @@ async function showUltimatePersonaPopup() {
             if (event) {
                 dlg.find('#up_life_event_chips .up-background-chip').removeClass('selected');
                 dlg.find(`#up_life_event_chips .up-background-chip[data-lifeevent="${event.id}"]`).addClass('selected');
-                state.lifeEventId = event.id;
-                state.lifeEvent = event.name;
+                syncBackgroundField('lifeEvent');
             }
 
             // Random motivation
@@ -2951,8 +2996,7 @@ async function showUltimatePersonaPopup() {
             if (motivation) {
                 dlg.find('#up_motivation_chips .up-background-chip').removeClass('selected');
                 dlg.find(`#up_motivation_chips .up-background-chip[data-motivation="${motivation.id}"]`).addClass('selected');
-                state.motivationId = motivation.id;
-                state.motivation = motivation.name;
+                syncBackgroundField('motivation');
             }
 
             // Random secret (50% chance)
@@ -2961,25 +3005,21 @@ async function showUltimatePersonaPopup() {
                 if (secret) {
                     dlg.find('#up_secret_chips .up-background-chip').removeClass('selected');
                     dlg.find(`#up_secret_chips .up-background-chip[data-secret="${secret.id}"]`).addClass('selected');
-                    state.secretId = secret.id;
-                    state.secret = secret.name;
+                    syncBackgroundField('secret');
                 }
             }
         });
 
         // Clear background
         dlg.find('#up_clear_background').on('click', () => {
-            dlg.find('.up-background-chip').removeClass('selected');
-            dlg.find('#up_upbringing_custom, #up_life_event_custom, #up_motivation_custom, #up_secret_custom, #up_background_full').val('');
-            state.upbringing = state.upbringingId = '';
-            state.lifeEvent = state.lifeEventId = '';
-            state.motivation = state.motivationId = '';
-            state.secret = state.secretId = '';
+            clearBackgroundInputs();
+            dlg.find('#up_background_full').val('');
             state.backgroundFull = '';
         });
 
         // Navigate to Dynamic
         dlg.find('#up_next_to_dynamic').on('click', () => {
+            commitBackgroundInputs();
             // Get final background text if provided
             state.backgroundFull = dlg.find('#up_background_full').val().trim();
             updateRelationshipStep();
@@ -3477,13 +3517,10 @@ async function showUltimatePersonaPopup() {
                 state.selectedNegative = new Set();
                 state.hooks = [];
                 // Reset background
-                state.upbringing = state.upbringingId = '';
-                state.lifeEvent = state.lifeEventId = '';
-                state.motivation = state.motivationId = '';
-                state.secret = state.secretId = '';
+                clearBackgroundInputs();
                 state.backgroundFull = '';
                 dlg.find('.up-background-chip').removeClass('selected');
-                dlg.find('#up_upbringing_custom, #up_life_event_custom, #up_motivation_custom, #up_secret_custom, #up_background_full').val('');
+                dlg.find('#up_background_full').val('');
                 dlg.find('.up-step').removeClass('up-visible');
                 dlg.find('.up-progress-step').removeClass('completed');
                 updateStepDisplay();

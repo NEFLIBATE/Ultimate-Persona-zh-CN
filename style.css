@@ -2113,6 +2113,59 @@
     border-color: var(--SmartThemeQuoteColor);
 }
 
+.up-background-custom-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 6px;
+}
+.up-background-custom-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 5px 8px 5px 11px;
+    border: 1px solid var(--SmartThemeQuoteColor);
+    border-radius: 18px;
+    background: rgba(102, 126, 234, 0.15);
+    color: var(--SmartThemeBodyColor);
+    font-size: 0.82em;
+    overflow-wrap: anywhere;
+}
+.up-background-custom-chip-label {
+    min-width: 0;
+}
+.up-background-custom-remove {
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    opacity: 0.65;
+    cursor: pointer;
+}
+.up-background-custom-remove:hover {
+    color: #ef4444;
+    opacity: 1;
+}
+.up-background-input-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+}
+.up-background-input-row .up-background-custom-input {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.up-background-input-row .up-background-enhance,
+.up-background-input-row .up-background-add {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+}
+
 .up-mt-10 {
     margin-top: 10px;
 }
