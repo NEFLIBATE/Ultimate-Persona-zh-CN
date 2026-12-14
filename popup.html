@@ -106,10 +106,11 @@
 
         <div class="up-worldbook-selection">
             <div class="up-worldbook-selection-heading">
-                <h3><i class="fa-solid fa-book-open"></i> 浏览并选择世界书条目</h3>
+                <h3><i class="fa-solid fa-book-open"></i> 世界书条目</h3>
                 <span id="up_worldbook_selected_count" class="up-worldbook-count">正在读取…</span>
             </div>
-            <p class="up-opening-selection-hint">默认全选可用条目。这里只列出角色卡内嵌与角色绑定主世界书中已启用的条目；列表不代表它们当前已被 SillyTavern 触发。勾选内容会发送给当前模型。</p>
+            <select id="up_worldbook_source" class="up-select" aria-label="世界书来源" style="display:none"></select>
+            <p class="up-opening-selection-hint">优先显示绑定的主世界书。只列出已启用且正文非空的条目，默认全选。仅当前列表勾选的内容会用于分析。</p>
             <div class="up-worldbook-toolbar">
                 <div class="up-search-box">
                     <i class="fa-solid fa-search"></i>

@@ -31,50 +31,61 @@ function normalizeEntry(entry) {
     };
 }
 
-/**
- * Load enabled, non-empty entries from a character card's embedded book and
- * the character's linked primary World Info book. This is a catalogue, not a
- * calculation of which entries SillyTavern currently triggers at runtime.
- * @param {object} character Character data selected by the extension.
- * @param {(name: string) => Promise<object|null>} loadWorldInfo SillyTavern context loader.
- * @param {object} options Loading and error handling options.
- * @returns {Promise<Array<{id: string, sourceName: string, entryKey: string, title: string, keys: string[], label: string, content: string}>>}
- */
-export async function loadCharacterWorldBookEntries(character, loadWorldInfo, {
+// Keep the card snapshot separate from the editable primary book. A valid
+// empty book must stay empty even when the snapshot has enabled entries.
+export async function loadCharacterWorldBookSources(character, loadWorldInfo, {
     onLoadError = () => {},
 } = {}) {
     const sources = [];
+    const addSource = (name, book) => {
+        const entries = [];
+        const sourceIndex = sources.length;
+        for (const [entryKey, rawEntry] of getEntries(book)) {
+            const entry = normalizeEntry(rawEntry);
+            if (entry) entries.push({ id: `${sourceIndex}:${entryKey}`, sourceName: name, entryKey, ...entry });
+        }
+        sources.push({ name, entries });
+    };
+
     const embeddedBook = character?.character_book;
-    if (getEntries(embeddedBook).length) {
-        sources.push({ name: '角色卡内嵌世界书', book: embeddedBook });
-    }
+    if (getEntries(embeddedBook).length) addSource('角色卡内嵌世界书', embeddedBook);
 
     const worldName = String(character?.world ?? '').trim();
     if (worldName && typeof loadWorldInfo === 'function') {
         try {
             const linkedBook = await loadWorldInfo(worldName);
-            if (getEntries(linkedBook).length) {
-                sources.push({ name: `角色绑定世界书「${worldName}」`, book: linkedBook });
+            if (linkedBook?.entries && typeof linkedBook.entries === 'object') {
+                addSource(`角色绑定世界书「${worldName}」`, linkedBook);
             }
         } catch (error) {
             onLoadError(error, worldName);
         }
     }
+    // Show the editable book first, preserving the existing IDs for both sources.
+    return sources.reverse();
+}
 
-    const entries = [];
-    sources.forEach((source, sourceIndex) => {
-        getEntries(source.book).forEach(([entryKey, rawEntry]) => {
-            const entry = normalizeEntry(rawEntry);
-            if (!entry) return;
-            entries.push({
-                id: `${sourceIndex}:${entryKey}`,
-                sourceName: source.name,
-                entryKey,
-                ...entry,
-            });
-        });
-    });
-    return entries;
+function contentKey(entry) {
+    return entry.content.replace(/\r\n?/g, '\n');
+}
+
+// The first source takes precedence for cross-book duplicates. Keep all
+// entries within a book, even if two entries share a title or body.
+export function mergeWorldBookSources(sources) {
+    if (sources.length < 2) return sources[0]?.entries ?? [];
+    const [primary, secondary] = sources;
+    const primaryContent = new Set(primary.entries.map(contentKey));
+    return [
+        ...primary.entries,
+        ...secondary.entries.filter(entry => !primaryContent.has(contentKey(entry))),
+    ];
+}
+
+/** Compatibility API for callers requesting a combined catalogue. */
+export async function loadCharacterWorldBookEntries(character, loadWorldInfo, options = {}) {
+    const sources = await loadCharacterWorldBookSources(character, loadWorldInfo, options);
+    // Legacy callers expect embedded entries first. The wizard uses linked-first order.
+    return mergeWorldBookSources(sources.reverse());
 }
 
 /** Filter entries by source, title, keys, or body text. */
@@ -101,12 +112,14 @@ export function formatCharacterWorldBookEntries(entries, selectedIds, {
     let truncated = false;
 
     for (const entry of entries) {
-        if (!selected.has(entry.id) || !entry.content || seenContent.has(entry.content)) continue;
+        if (!selected.has(entry.id) || !entry.content) continue;
+        const key = contentKey(entry);
+        if (seenContent.has(key)) continue;
         if (includedEntries >= maxEntries) {
             truncated = true;
             break;
         }
-        seenContent.add(entry.content);
+        seenContent.add(key);
         includedEntries += 1;
         if (!groups.has(entry.sourceName)) groups.set(entry.sourceName, []);
         groups.get(entry.sourceName).push(`- ${entry.label || '未命名条目'}\n${entry.content}`);

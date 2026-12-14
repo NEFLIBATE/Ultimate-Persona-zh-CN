@@ -3279,6 +3279,7 @@
 }
 
 .up-worldbook-selection-heading {
+    flex-wrap: wrap;
     justify-content: space-between;
     margin-bottom: 6px;
 }

@@ -4,7 +4,7 @@ import { POPUP_TYPE, callGenericPopup, Popup } from '../../../popup.js';
 import { initPersona, getUserAvatars, setUserAvatar, user_avatar } from '../../../personas.js';
 import { power_user } from '../../../power-user.js';
 import { tags, tag_map, addTagsToEntity, getTagKeyForEntity } from '../../../tags.js';
-import { filterCharacterWorldBookEntries, formatCharacterWorldBookEntries, loadCharacterWorldBookEntries } from './worldbook.mjs';
+import { filterCharacterWorldBookEntries, formatCharacterWorldBookEntries, loadCharacterWorldBookSources, mergeWorldBookSources } from './worldbook.mjs';
 import { formatSelectedOpeningMessages, getCharacterGreetingFields, getCharacterOpeningMessages } from './opening-selection.mjs';
 import { ensureFullCharacterAtIndex } from './character-loading.mjs';
 import { getRelationshipProfile, getRelationshipTargets } from './relationship-options.mjs';
@@ -2208,11 +2208,24 @@ async function showUltimatePersonaPopup() {
             return filteredEntries;
         };
 
+        const sourceSelect = dlg.find('#up_worldbook_source');
+        let worldBookSources = [];
+        const showWorldBookSource = () => {
+            const source = worldBookSources[Number(sourceSelect.val())];
+            state.worldBookEntries = source?.entries ?? [];
+            state.selectedWorldBookEntryIds = source?.selectedIds ?? new Set();
+            dlg.find('#up_worldbook_search').val('');
+            renderWorldBookEntryOptions();
+        };
+        sourceSelect.on('change', showWorldBookSource);
+
         let worldBookRenderRequest = 0;
         const renderWorldBookOptions = () => {
             const requestId = ++worldBookRenderRequest;
             const charIndex = Number(state.charIndex);
             const container = dlg.find('#up_worldbook_entry_options').empty();
+            worldBookSources = [];
+            sourceSelect.empty().hide();
             dlg.find('#up_worldbook_search').val('');
 
             if (!Number.isInteger(charIndex) || charIndex < 0) {
@@ -2234,14 +2247,21 @@ async function showUltimatePersonaPopup() {
                     if (requestId !== worldBookRenderRequest || Number(state.charIndex) !== charIndex) return;
                     const charData = getCharacterData(charIndex);
                     const context = getContext();
-                    const entries = await loadCharacterWorldBookEntries(charData,
+                    const sources = await loadCharacterWorldBookSources(charData,
                         typeof context.loadWorldInfo === 'function' ? context.loadWorldInfo.bind(context) : null,
                         { onLoadError: (error, worldName) => console.warn(`[Ultimate Persona] Could not load character World Info "${worldName}":`, error) },
                     );
                     if (requestId !== worldBookRenderRequest || Number(state.charIndex) !== charIndex) return;
-                    state.worldBookEntries = entries;
-                    state.selectedWorldBookEntryIds = new Set(entries.map(entry => entry.id));
-                    renderWorldBookEntryOptions();
+                    worldBookSources = sources.slice();
+                    if (sources.length > 1) {
+                        worldBookSources.push({ name: '合并两本（相同正文去重）', entries: mergeWorldBookSources(sources) });
+                    }
+                    worldBookSources.forEach((source, index) => {
+                        source.selectedIds = new Set(source.entries.map(entry => entry.id));
+                        $('<option></option>').val(index).text(`${source.name} · ${source.entries.length} 条`).appendTo(sourceSelect);
+                    });
+                    sourceSelect.val('0').toggle(sources.length > 1);
+                    showWorldBookSource();
                 } catch (error) {
                     if (requestId !== worldBookRenderRequest || Number(state.charIndex) !== charIndex) return;
                     console.error('[Ultimate Persona] Failed to load character World Book entries:', error);
