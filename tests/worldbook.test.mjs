@@ -4,6 +4,8 @@ import {
     filterCharacterWorldBookEntries,
     formatCharacterWorldBookEntries,
     loadCharacterWorldBookEntries,
+    loadCharacterWorldBookSources,
+    mergeWorldBookSources,
     readCharacterWorldBook,
 } from '../worldbook.mjs';
 
@@ -127,4 +129,51 @@ test('相同正文只保留一次，且超限时标记被省略的内容', async
 
     assert.equal(text.match(/相同正文/g)?.length, 1);
     assert.match(text, /后续内容未纳入分析/);
+});
+
+test('52 条内嵌快照与 54 条绑定条目默认显示绑定版的 54 条，合并也只显示 54 条', async () => {
+    const entries = Array.from({ length: 54 }, (_, i) => ({ comment: '条目' + i, content: '记录' + i + '\n说明' }));
+    const character = {
+        world: '主世界书',
+        character_book: { entries: entries.slice(0, 52).map(e => ({ content: e.content.replace('\n', '\r\n') })) },
+    };
+    const load = async () => ({ entries: { ...entries } });
+    const sources = await loadCharacterWorldBookSources(character, load);
+    assert.deepEqual(sources.map(source => source.entries.length), [54, 52]);
+    assert.equal(sources[0].name, '角色绑定世界书「主世界书」');
+    assert.deepEqual(mergeWorldBookSources(sources), sources[0].entries);
+    assert.equal((await loadCharacterWorldBookEntries(character, load)).length, 54);
+    const selected = sources[0].entries.slice(1).map(entry => entry.id);
+    const prompt = formatCharacterWorldBookEntries(sources[0].entries, selected);
+    assert.equal(prompt.match(/记录/g)?.length, 53);
+    assert.doesNotMatch(prompt, /记录0\n|角色卡内嵌/);
+});
+
+test('主世界书为空、全部停用或正文为空时，保留零条结果，不自动选用旧快照', async () => {
+    const character = { world: '主世界书', character_book: { entries: [{ content: '旧资料' }] } };
+    for (const entries of [{}, [], [{ disable: true, content: '旧资料' }], [{ content: '  ' }]]) {
+        const sources = await loadCharacterWorldBookSources(character, async () => ({ entries }));
+        assert.deepEqual(sources.map(source => source.entries.length), [0, 1]);
+    }
+});
+
+test('默认不带入内嵌旧版，手动合并保留同名不同正文和独有条目', async () => {
+    const character = {
+        world: '主世界书',
+        character_book: { entries: [{ comment: '月港', content: '旧资料' }, { content: '独有资料' }] },
+    };
+    const sources = await loadCharacterWorldBookSources(character, async () => ({
+        entries: { 0: { comment: '月港', content: '新资料' } },
+    }));
+    assert.deepEqual(sources[0].entries.map(entry => entry.content), ['新资料']);
+    assert.deepEqual(mergeWorldBookSources(sources).map(entry => entry.content), ['新资料', '旧资料', '独有资料']);
+});
+
+test('无加载器、找不到主世界书或加载异常时仍可使用内嵌条目', async () => {
+    const character = { world: '主世界书', character_book: { entries: [{ content: '内嵌资料' }] } };
+    for (const load of [null, async () => null, async () => ({}), async () => { throw new Error('未找到'); }]) {
+        const sources = await loadCharacterWorldBookSources(character, load);
+        assert.equal(sources.length, 1);
+        assert.equal(sources[0].entries[0].content, '内嵌资料');
+    }
 });
